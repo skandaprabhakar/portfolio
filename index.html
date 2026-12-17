@@ -239,13 +239,13 @@ html{scroll-behavior:smooth}
 .topbar .me{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em}
 </style>
 <style id="align">
-@media(min-width:861px){.proj{--pad:clamp(28px,4vw,52px)}.proj .txt{justify-content:center;gap:32px;padding:64px var(--pad)}.proj .txt .go{margin-top:8px}.proj .vis{place-items:center;padding:56px 24px}}
+@media(min-width:861px){.proj{--pad:clamp(28px,4vw,52px)}.proj .txt{justify-content:center;gap:32px;padding:64px var(--pad)}.proj .txt .go{margin-top:0}.proj .vis{place-items:center;padding:56px 24px}}
 .proj h3 b{font-weight:700}
-.proj .scan{background:transparent!important;border:0;box-sizing:border-box;height:auto;margin-top:28px;border-radius:0;padding:0;gap:18px;justify-content:center}.proj .scan p{text-align:center}.proj .scan .q{width:86px;height:86px}.proj .scan .q img,.proj .scan .q canvas,.proj .scan .q svg{width:86px!important;height:86px!important}.proj .scan p{font-size:16px}
+.proj .scan{background:transparent!important;border:0;box-sizing:border-box;height:auto;margin-top:32px;border-radius:0;padding:0;gap:18px;justify-content:center}.proj .scan p{text-align:center}.proj .scan .q{width:86px;height:86px}.proj .scan .q img,.proj .scan .q canvas,.proj .scan .q svg{width:86px!important;height:86px!important}.proj .scan p{font-size:16px}
 .proj[data-brand="wa"] .txt,.proj[data-brand="wa"] .txt *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,"Segoe UI",Roboto,Arial,sans-serif!important}.proj[data-brand="wa"] .ttl h3{letter-spacing:-.025em}.proj[data-brand="wa"] .ttl .sub{letter-spacing:-.005em;text-wrap:balance}.proj .ttl{text-align:center}.proj .ttl h3{margin-inline:auto;max-width:none}.proj .ttl .sub{margin-inline:auto!important;margin:14px 0 0;font:400 clamp(18px,1.7vw,22px)/1.4 var(--f-display);color:#4a4f53;max-width:24ch;text-wrap:pretty}
 #workList:focus,#contact:focus{outline:none}
 @media(max-width:480px){nav.top .me,nav.top .links a{white-space:nowrap}nav.top .links{flex-wrap:nowrap;gap:12px;font-size:13px}nav.top .me{font-size:15px}}
-.contactbar .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contactbar .ways{display:grid;grid-template-columns:repeat(3,auto);gap:12px}
 .cpy{position:relative;justify-content:center}
 .cpy::after{content:"Copied \2713";position:absolute;inset:-1px;display:grid;place-items:center;border-radius:inherit;background:#1d2023;border:1px solid #3a3e42;color:var(--ink);font:500 15px var(--f-body);opacity:0;pointer-events:none;transition:opacity .2s ease}
 .cpy.ok::after{opacity:1}
@@ -256,6 +256,8 @@ html{scroll-behavior:smooth}
 .cpy:hover .ci{opacity:1}
 @media(max-width:480px){.contactbar .ways{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.cpy{justify-content:space-between}.cpy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cpy .pre{display:none}}
 @media(max-width:380px){nav.top .links{gap:10px;font-size:12px}nav.top .me{font-size:14px}}
+@media(min-width:861px){.contactbar{grid-template-columns:minmax(0,1fr);gap:20px}.contactbar .ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.contactbar .ways{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -265,7 +267,7 @@ html{scroll-behavior:smooth}
 <div class="wrap">
 <header class="hero">
 <h1 class="say"><span class="nw">Hey<span class="rp ex"><i>!</i></span></span> I'm <span class="nw"><b>Skanda Prabhakar</b><span class="rp cm"><i>,</i></span></span> a&nbsp;UI/UX &amp; product designer in my final year of <span class="nw">CSE<span class="rp dt"><i>.</i></span></span></h1>
-<a class="made" href="#workList">View case study <span aria-hidden="true">↓</span></a>
+<a class="made" href="work/whatsapp.html">View case study <span aria-hidden="true">→</span></a>
 </header>
 </div>
 
@@ -276,7 +278,7 @@ html{scroll-behavior:smooth}
 
 <section class="contactbar" id="contact" aria-label="Contact">
  <div><h2>Contact</h2></div>
- <div class="ways"><button class="cpy" type="button" data-copy="skandaprabhakar22@gmail.com" aria-label="Copy email"><span class="lb">Email</span><small>skandaprabhakar22@gmail.com</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><button class="cpy" type="button" data-copy="https://www.linkedin.com/in/skanda-prabhakar-62241b37a" aria-label="Copy LinkedIn link"><span class="lb">LinkedIn</span><small>in/skanda-prabhakar-62241b37a</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
+ <div class="ways"><button class="cpy" type="button" data-copy="skandaprabhakar22@gmail.com" aria-label="Copy email"><span class="lb">Email</span><small>skandaprabhakar22@gmail.com</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><button class="cpy" type="button" data-copy="https://www.linkedin.com/in/skanda-prabhakar-62241b37a" aria-label="Copy LinkedIn link"><span class="lb">LinkedIn</span><small>in/skanda-prabhakar-62241b37a</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><button class="cpy" type="button" data-copy="https://github.com/skandaprabhakar" aria-label="Copy GitHub link"><span class="lb">GitHub</span><small>github.com/skandaprabhakar</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
 </section>
 </div>
 
