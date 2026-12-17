@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checking a pack today · Skanda Prabhakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../shared/phone.css"><link rel="stylesheet" href="../shared/today.css">
+<style>
+.hd{padding:12px 18px 8px;flex:none}
+.hd small{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#7b8085}
+.hd h1{font-size:20px;margin-top:2px}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots i{flex:1;height:4px;border-radius:4px;background:#d9dcde}
+.dots i.on{background:#4a4f54}
+.stepbody{padding:6px 18px 18px}
+.pack{margin:8px auto 12px;width:210px;height:250px;border-radius:16px;background:linear-gradient(160deg,#8d8f91,#5f6264);color:#fff;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.pack .brand{font:700 20px/1 var(--f-display)}
+.pack .claim{background:#fff;color:#222;border-radius:10px;padding:8px 10px;font:800 17px/1.1 var(--f-display);transform:rotate(-3deg);text-align:center}
+.pack .claim small{display:block;font:600 11px var(--f-body);color:#555}
+.pack .w{font-size:11px;opacity:.85}
+.label{background:#fff;border:1.5px solid #222;border-radius:4px;padding:8px;font-size:10.5px;line-height:1.3;color:#222}
+.label table{width:100%;border-collapse:collapse}
+.label td,.label th{border-bottom:1px solid #999;padding:2px 3px;text-align:right}
+.label td:first-child,.label th:first-child{text-align:left}
+.label .ing{font-size:9.5px;margin-top:6px;color:#333}
+.g{background:#fff;border:1px solid #e0e2e4;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.g .u{font-size:11px;color:#3a7d44}
+.g b{display:block;color:#1a3f8f;font-weight:600;margin:2px 0}
+.g p{color:#555;font-size:12.5px}
+.q{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d5d8db;border-radius:999px;padding:10px 14px;font-size:14px;margin-bottom:10px}
+.rv{border-bottom:1px solid #e6e8ea;padding:10px 0;font-size:13px}
+.rv .s{color:#7b8085;font-size:12px}
+.calc{background:#2b2e31;color:#fff;border-radius:16px;padding:14px;font:500 15px/1.6 ui-monospace,Menlo,monospace}
+.calc .r{text-align:right;font:700 28px var(--f-display)}
+.nav{display:flex;gap:8px;padding:10px 18px 14px;border-top:1px solid #e3e5e7;background:#fff;flex:none}
+.nav button{flex:1;min-height:46px;border-radius:12px;font-weight:700;border:1.5px solid #ccc;background:#fff}
+.nav button.p{background:#4a4f54;border-color:#4a4f54;color:#fff}
+.tally{display:flex;justify-content:space-between;background:#eceeef;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:12px}
+.tally b{font-family:var(--f-display)}
+.ph{background:var(--warn-soft);color:var(--warn);font-weight:700;border-radius:4px;padding:0 4px}
+.end{text-align:center;padding:16px 4px}
+.end h2{font-size:22px;margin-bottom:8px}
+.end p{color:#555;font-size:14px;margin-bottom:14px}
+.btn-red{background:#c8323a;color:#fff}
+</style></head>
+<body class="today-page">
+<div class="stage">
+ <div class="phone"><div class="screen">
+  <div class="redraw"><b>Before FlipSahi.</b> How people check one pack today. Invented product, demo numbers.</div>
+  <div class="hd"><small>Checking one pack, today</small><h1 id="ttl"></h1><div class="dots" id="dots"></div></div>
+  <div class="scroll"><div class="stepbody" id="body"></div></div>
+  <div class="nav"><button id="prev" type="button">Back</button><button id="next" class="p" type="button">Next</button></div>
+ </div></div>
+ <div class="side"><span class="k2">Before vs after · FlipSahi</span><h1>How people check a pack today</h1><p>Five steps, four apps, and you still might get it wrong. Click Next on the phone. Red pins mark where it goes wrong.</p><p>The product is invented. It’s the same granola as in the FlipSahi prototype, so you can compare.</p></div>
+</div>
+<button class="pintoggle" id="pt" type="button">Problems: on</button>
+<script>
+const P=(n,t)=>`<span class="pinnote"><b>${n} ·</b> ${t}</span>`;
+const pin=n=>`<span class="pin" aria-hidden="true">${n}</span>`;
+const STEPS=[
+ ['1 · The front of the pack',`<div class="pack"><div><div class="brand">Morrowcrunch</div><div class="w">Protein Granola · Honey almond</div></div><div class="claim">HIGH PROTEIN<small>16 g protein*</small></div><div class="w">Multigrain goodness · 400 g</div></div>${pin(1)}${P(1,'“16 g protein*”. The star leads to small print on the back: it’s per 100 g, not per bowl.')}`],
+ ['2 · Flip it: the back label',`<div class="label"><b>Nutrition information</b><table><tr><th></th><th>per 100 g</th><th>per serve (50 g)</th></tr><tr><td>Energy (kcal)</td><td>450</td><td>225</td></tr><tr><td>Protein (g)</td><td>16</td><td>8</td></tr><tr><td>Carbohydrate (g)</td><td>62</td><td>31</td></tr><tr><td>of which sugars (g)</td><td>18</td><td>9</td></tr><tr><td>Fat (g)</td><td>15</td><td>7.5</td></tr><tr><td>Fibre (g)</td><td>8</td><td>4</td></tr></table><div class="ing">INGREDIENTS: Rolled oats, soy protein crisps (18%), honey, sugar, palm oil, almonds (4%), raisins, salt.</div></div>
+ <div style="margin-top:10px">${pin(2)}${P(2,'Two columns, two serving sizes. A bowl is 8 g protein and 9 g sugar. Is that “high”? The label doesn’t say what “high” means.')}</div>`],
+ ['3 · Google it',`<div class="q">🔍 is 8g protein per serving high protein</div>
+ <div class="g"><div class="u">fitnessblog.example</div><b>Anything over 10 g is high protein</b><p>As a rule of thumb, aim for 10–15 g per snack…</p></div>
+ <div class="g"><div class="u">nutritionforum.example</div><b>“High protein” has a legal meaning</b><p>In India the claim depends on the share of energy from protein…</p></div>
+ <div class="g"><div class="u">videosite.example</div><b>Top 10 high protein breakfasts (granola is #4!)</b><p>Granola is a great high protein option…</p></div>
+ ${pin(3)}${P(3,'Three answers that disagree. One of them is the actual rule, but it doesn’t give you the number.')}`],
+ ['4 · Read the reviews',`<div class="g" style="display:flex;justify-content:space-between;align-items:center"><b style="margin:0;color:#222">Morrowcrunch Protein Granola</b><span>★ 4.3 · 2,140</span></div>
+ <div class="rv"><b>Tastes amazing with milk</b><div class="s">★★★★★ · “My kids love it”</div></div>
+ <div class="rv"><b>Bit too sweet</b><div class="s">★★★ · “Crunchy, but sweet”</div></div>
+ <div class="rv"><b>Good for the gym</b><div class="s">★★★★★ · “High protein, helps recovery”</div></div>
+ ${pin(4)}${P(4,'Reviews are about taste. The one that mentions protein just repeats the front of the pack.')}`],
+ ['5 · Do the maths yourself',`<div class="calc">8 g protein × 4 kcal = 32 kcal<br>32 ÷ 225 kcal = <div class="r">14%</div><span style="opacity:.7;font-size:12px">…and is 14% “high”? Back to Google.</span></div>
+ ${pin(5)}${P(5,'Most people stop before this step. In a shop aisle, nobody does this for three products.')}
+ <div class="tally"><span>Apps used</span><b>4</b></div><div class="tally"><span>Time it took a tester</span><b><span class="ph">[X] min</span></b></div><div class="tally"><span>Did they get it right?</span><b><span class="ph">[N/5]</span></b></div>`],
+ ['With FlipSahi',`<div class="end"><h2>One scan instead</h2><p>Every front claim next to the label line it depends on, the rule shown, and a verdict: holds, partly, doesn’t hold, or can’t check.</p><a class="btn btn-red" href="flipsahi.html" id="tomine">Open FlipSahi →</a></div>`]];
+let i=0;
+function render(){document.getElementById('ttl').textContent=STEPS[i][0];document.getElementById('body').innerHTML=STEPS[i][1];
+ document.getElementById('dots').innerHTML=STEPS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').textContent=i===STEPS.length-1?'Start again':'Next';
+ const m=document.getElementById('tomine');if(m&&window.parent!==window)m.onclick=e=>{e.preventDefault();parent.postMessage({go:'mine'},'*')};
+ document.querySelector('.scroll').scrollTop=0}
+document.getElementById('next').onclick=()=>{i=i===STEPS.length-1?0:i+1;render()};
+document.getElementById('prev').onclick=()=>{if(i>0){i--;render()}};
+document.getElementById('pt').onclick=()=>{const off=document.body.classList.toggle('nopins');document.getElementById('pt').textContent='Problems: '+(off?'off':'on')};
+render();
+</script>
+</body></html>

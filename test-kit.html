@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test kit · Skanda Prabhakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 80px}
+a.back{font-weight:600;text-decoration:none;font-size:var(--t-s)}
+h1{font-size:var(--t-3xl);margin:18px 0 10px}
+.lead{font-size:var(--t-l);color:var(--ink-2);max-width:64ch}
+h2{font-size:var(--t-xl);margin:36px 0 10px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how .card{padding:16px}.how ol,.how ul{margin:8px 0 0;padding-left:20px;font-size:var(--t-s)}.how li{margin-bottom:5px}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.task{padding:16px;margin-bottom:12px}
+.task h3{font-size:var(--t-m);margin-bottom:4px}
+.task .sum{font-size:var(--t-s);color:var(--soft);margin-bottom:10px}
+.task .sum b{color:var(--ink)}
+.grid{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:11.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+select,input{font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);min-height:36px;width:100%}
+td.n{width:40px;font-weight:700}td.o{width:170px}td.t{width:90px}td.r{width:80px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+textarea{width:100%;min-height:140px;font:12px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:var(--r-m);padding:10px;background:var(--card)}
+</style></head>
+<body>
+<div class="wrap"><a class="back" href="index.html">← Skanda</a>
+<h1>Test kit</h1>
+<p class="lead">Five people per project, on their own phones, one task at a time. Log what happens here; the summary gives the numbers that replace each [X] in the case studies. Results are saved in this browser only.</p>
+<div class="how">
+ <div class="card"><b>Before you start</b><ol><li>“I’m testing my design, not you. There are no wrong answers.”</li><li>Ask before recording the screen or their voice.</li><li>Open the prototype link on <i>their</i> phone.</li><li>Ask them to think out loud.</li></ol></div>
+ <div class="card"><b>During the test</b><ul><li>Read the task exactly as written. Don’t explain the screen.</li><li>If they’re stuck for 30 seconds, ask “What are you looking for?”, then mark “with help”.</li><li>Write down one sentence they say, word for word.</li><li>Time from reading the task to finishing it.</li></ul></div>
+</div>
+<h2>Log results</h2>
+<div class="pick" id="pick" role="group" aria-label="Project"></div>
+<div id="tasks"></div>
+<div class="bar"><button class="btn btn-primary" id="copy">Copy summary</button><button class="btn btn-ghost" id="clear">Clear this project</button></div>
+<p style="font-size:12.5px;color:var(--soft);margin-top:8px" id="msg"></p>
+<textarea id="out" readonly aria-label="Summary text" hidden></textarea>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+const P={cricheroes:{name:'CricHeroes',link:'proto/cricheroes.html',tasks:['You’re free this Sunday evening and you bowl. Find a game near Koramangala and ask to join.','The app wasn’t sure about something you typed. Find it and fix it.','Switch to the map. Which game is closest?','Nothing matches. What would you do next?','What will the captain know about you when you ask? (Rate 1–5: “I’m fine sharing this”)']},
+ flipsahi:{name:'FlipSahi',link:'proto/flipsahi.html',tasks:['Is this shampoo really sulphate-free? How do you know?','Is the granola really high protein?','Compare two or three foods. Which would you buy, and why?','Ask whether the face wash is safe for sensitive skin. (Rate 1–5: trust)','Open the guide. Which claims can’t FlipSahi check, and why?','Save the one you’d buy again.']}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D={};try{D=JSON.parse(localStorage.getItem('testkit')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('testkit',JSON.stringify(D))}catch(e){$('#msg').textContent='This browser isn’t saving. Copy the summary before closing.'}};
+let cur='cricheroes';
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+function cell(t,p){return ((D[cur]||{})[t]||{})[p]||{}}
+function set(t,p,k,v){D[cur]=D[cur]||{};D[cur][t]=D[cur][t]||{};D[cur][t][p]=Object.assign(cell(t,p),{[k]:v});save();sums()}
+function sum(t){const rows=[0,1,2,3,4].map(p=>cell(t,p)).filter(r=>r.o);const first=rows.filter(r=>r.o==='first').length,help=rows.filter(r=>r.o==='help').length;const times=rows.map(r=>+r.t).filter(x=>x>0);const rates=rows.map(r=>+r.r).filter(x=>x>0);
+ return {n:rows.length,first,help,time:times.length?Math.round(times.reduce((a,b)=>a+b)/times.length):null,rate:rates.length?(rates.reduce((a,b)=>a+b)/rates.length).toFixed(1):null}}
+const sumText=s=>s.n?`<b>${s.first}/${s.n}</b> first try · ${s.help} with help${s.time?` · avg <b>${s.time}s</b>`:''}${s.rate?` · rating <b>${s.rate}/5</b>`:''}`:'No results yet';
+function sums(){P[cur].tasks.forEach((_,t)=>{const e=document.getElementById('sum'+t);if(e)e.innerHTML=sumText(sum(t))})}
+function draw(){$('#pick').innerHTML=Object.keys(P).map(k=>`<button class="chip" aria-pressed="${k===cur}" data-p="${k}">${P[k].name}</button>`).join('')+`<a class="btn btn-quiet" style="min-height:32px;font-size:13px" href="${P[cur].link}">Open the prototype</a>`;
+ $('#pick').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cur=b.dataset.p;draw()});
+ $('#tasks').innerHTML=P[cur].tasks.map((task,t)=>`<div class="card task"><h3>Task ${t+1}. ${esc(task)}</h3><div class="sum" id="sum${t}"></div><div class="grid"><table><thead><tr><th>Person</th><th>Outcome</th><th>Time (s)</th><th>Rating</th><th>What they said</th></tr></thead><tbody>${[0,1,2,3,4].map(p=>{const c=cell(t,p);return `<tr><td class="n">P${p+1}</td><td class="o"><select data-t="${t}" data-p="${p}" data-k="o" aria-label="Person ${p+1} outcome"><option value="">—</option><option value="first" ${c.o==='first'?'selected':''}>✓ First try</option><option value="help" ${c.o==='help'?'selected':''}>✓ With help</option><option value="fail" ${c.o==='fail'?'selected':''}>✗ Didn’t finish</option></select></td><td class="t"><input inputmode="numeric" data-t="${t}" data-p="${p}" data-k="t" value="${esc(c.t)}" aria-label="Person ${p+1} time in seconds"></td><td class="r"><input inputmode="numeric" data-t="${t}" data-p="${p}" data-k="r" value="${esc(c.r)}" aria-label="Person ${p+1} rating 1 to 5"></td><td><input data-t="${t}" data-p="${p}" data-k="q" value="${esc(c.q)}" aria-label="Person ${p+1} quote"></td></tr>`}).join('')}</tbody></table></div></div>`).join('');
+ $('#tasks').querySelectorAll('[data-k]').forEach(el=>el.oninput=el.onchange=()=>set(+el.dataset.t,+el.dataset.p,el.dataset.k,el.value));sums()}
+function summary(){const p=P[cur];return `${p.name} test summary\n`+p.tasks.map((task,t)=>{const s=sum(t);const qs=[0,1,2,3,4].map(i=>cell(t,i).q).filter(Boolean);return `\nTask ${t+1}: ${task}\n  ${s.n?`${s.first}/${s.n} first try, ${s.help} with help${s.time?`, avg ${s.time}s`:''}${s.rate?`, rating ${s.rate}/5`:''}`:'no results'}${qs.length?'\n  Quotes: '+qs.map(q=>'“'+q+'”').join(' · '):''}`}).join('\n')}
+$('#copy').onclick=()=>{const txt=summary();const o=$('#out');o.value=txt;navigator.clipboard?.writeText(txt).then(()=>toast('Summary copied'),()=>{o.hidden=false;o.select();toast('Select and copy the text below')})||(o.hidden=false,o.select())};
+let armed=false;$('#clear').onclick=()=>{if(!armed){armed=true;$('#clear').textContent='Tap again to clear '+P[cur].name;setTimeout(()=>{armed=false;$('#clear').textContent='Clear this project'},3000);return}delete D[cur];save();armed=false;$('#clear').textContent='Clear this project';draw();toast('Cleared')};
+draw();
+</script>
+</body></html>

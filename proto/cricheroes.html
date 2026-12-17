@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CricHeroes AI game finder · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../shared/phone.css">
+<script src="../shared/bmap.js"></script>
+<style>
+.mini{background:var(--ink);color:#f4f1ec;font-size:11.5px;line-height:1.35;padding:6px 14px;text-align:center;flex:none}.mini a{color:#fff}
+.head{background:var(--brand);color:#fff;padding:12px 14px 12px;flex:none}
+.head h1{font-size:20px}.head p{font-size:12.5px;opacity:.85;margin-top:2px}
+.ask{display:flex;gap:6px;margin-top:10px}
+.ask input{flex:1;min-width:0;min-height:44px;border:0;border-radius:var(--r-m);padding:0 12px;background:#fff;color:var(--ink)}
+.ask .btn{background:#0b4a37;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.chips .chip{min-height:34px}
+.chips .chip .x{opacity:.6;margin-left:2px}
+.chips .hint{font-size:11.5px;color:var(--soft);width:100%}
+.mode{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;flex:none;background:var(--paper)}
+.seg{display:inline-flex;background:var(--wash);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;min-height:32px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.count{font-size:12.5px;color:var(--soft)}
+.list{padding:0 14px 20px;display:flex;flex-direction:column;gap:10px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:12px;box-shadow:var(--shadow)}
+.g .row1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.g h3{font-size:15.5px}.g .meta{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.g .fee{font:700 17px var(--f-display);white-space:nowrap}.g .fee small{display:block;font:500 10.5px var(--f-body);color:var(--soft);text-align:right}
+.need{display:inline-flex;gap:6px;align-items:center;margin-top:8px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:12.5px;border-radius:8px;padding:5px 9px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.why{margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--ink-2);border-left:3px solid var(--brand);padding:2px 0 2px 8px}.why b{color:var(--brand)}.why .cant{display:block;color:#8a5a00;margin-top:3px}
+.rk{display:inline-block;min-width:18px;margin-right:3px;font-weight:800}
+.g .cta{display:flex;gap:8px;margin-top:10px}.g .cta .btn{flex:1;min-height:40px;font-size:14px}
+.mapwrap{position:absolute;inset:0}
+.pin{transform:translate(-50%,-100%);border:0;background:var(--brand);color:#fff;font:700 12px var(--f-body);padding:5px 8px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);position:relative;min-height:28px}
+.pin:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:inherit;border-bottom:0}
+.pin{border-top-color:var(--brand)}
+.pin.full{background:#7a817c;border-top-color:#7a817c}
+.pin[aria-pressed="true"]{background:var(--ink);border-top-color:var(--ink);transform:translate(-50%,-100%) scale(1.12);z-index:3}
+.pin.warn{outline:2px dashed #f0b43a;outline-offset:1px}
+.me{width:16px;height:16px;border-radius:50%;background:#2f6fd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,214,.2);transform:translate(-50%,-50%)}
+.ring{border:2px dashed rgba(15,107,79,.5);border-radius:50%;transform:translate(-50%,-50%);background:rgba(15,107,79,.05)}
+.mapcard{position:absolute;left:10px;right:10px;bottom:10px;z-index:5}
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(10,15,12,.45);display:flex;align-items:flex-end}
+.sheet .in{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:14px 16px 22px;max-height:88%;overflow:auto}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet h2{font-size:19px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-m);padding:12px;font-weight:600}
+.opts button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.opts small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.statcard{border:1px solid var(--line);border-radius:var(--r-l);padding:12px;margin-top:12px;background:var(--paper)}
+.statcard .who{display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 15px var(--f-display)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
+.sgrid b{font:700 17px var(--f-display);display:block}.sgrid span{font-size:10.5px;color:var(--soft)}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:var(--r-m);padding:10px;min-height:64px;margin-top:10px;resize:none;background:var(--card)}
+.done{text-align:center;padding:10px 6px}
+.done .big{font:700 26px var(--f-display);color:var(--brand);margin:6px 0}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r-l);padding:18px;text-align:center}
+.empty b{display:block;margin-bottom:6px}
+.empty .btn{margin-top:8px;width:100%}
+.body{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+</style></head>
+<body data-brand="cric">
+<div class="stage">
+ <div class="phone"><div class="screen">
+  <div class="status" aria-hidden="true" style="background:var(--brand);color:#fff"><span>9:41</span><span>●●● 5G ▮</span></div>
+  <div class="mini">Concept feature by Skanda Prabhakar. Not made by or for CricHeroes. Demo games and players. <a href="../work/cricheroes.html">Case study</a></div>
+  <header class="head"><h1>Ask CricHeroes</h1><p>Say the game you want. The AI ranks the ones near you and says why.</p>
+   <form class="ask" id="ask"><input id="q" aria-label="Say what game you want" value="T20 this Sunday evening near Koramangala, I bowl" autocomplete="off"><button class="btn">Find</button></form></header>
+  <div class="chips" id="chips" aria-label="Your search, as filters"></div>
+  <div class="mode"><div class="seg" role="group" aria-label="View"><button id="vl" aria-pressed="true">List</button><button id="vm" aria-pressed="false">Map</button></div><span class="count" id="count"></span></div>
+  <div class="body"><div class="scroll" id="sc" style="height:100%"><div class="list" id="list"></div></div><div class="mapwrap" id="mapw" hidden><div id="map" style="position:absolute;inset:0"></div><div class="mapcard" id="mapcard"></div></div></div>
+  <div id="sheet"></div>
+ </div></div>
+ <aside class="side"><div class="k2">Prototype · AI-led redesign · CricHeroes</div><h1>Ask CricHeroes for a game</h1>
+  <p>Type what you want in plain words. The AI turns it into filters you can see and fix, ranks the games that are one player short, and says why each one is where it is, on a map or a list.</p>
+  <div class="k2" style="margin:16px 0 8px">Try this</div>
+  <ol><li>Read the line under each game: <b>why the AI ranked it there</b>, and what it couldn’t check.</li><li>Look at the two <b>dashed chips</b>: the app wasn’t sure what “this Sunday” and “evening” meant. Tap one to fix it.</li><li>Switch to <b>Map</b> and tap a pin.</li><li>Ask to join a game and see what the captain sees about you.</li><li>Remove the <b>T20</b> chip, or set distance to 2 km to see the empty state.</li></ol>
+  <p class="note">No WhatsApp groups, no payments in the app. Fees are paid at the ground; both sides build a record of showing up and paying.</p>
+ </aside>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HOME=BMap.places;
+/* Demo games. Teams, grounds and records are invented. Today is Sun 6 Dec 2026. */
+const G=[
+ {id:'g1',kind:'Match',title:'HSR Strikers vs Agara XI',ground:'Agara Lake turf',at:[12.922,77.641],day:'sun13',time:16.5,fmt:'T20',ball:'Leather ball',fee:350,need:'bowler',needT:'1 fast bowler',org:'HSR Strikers',rec:[22,23],pin:'checked',left:1},
+ {id:'g2',kind:'Match',title:'Koramangala CC practice match',ground:'St. John’s ground (back gate)',at:[12.941,77.616],day:'sun13',time:6,fmt:'T20',ball:'Leather ball',fee:200,need:'bowler',needT:'2 bowlers',org:'Koramangala CC',rec:[9,9],pin:'unchecked',left:2},
+ {id:'g3',kind:'Tournament',title:'BTM Box Cricket League',ground:'BTM sports arena, court 2',at:[12.916,77.611],day:'sun13',time:19,fmt:'Box',ball:'Tennis ball',fee:400,need:'any',needT:'Teams of 6 · 2 spots left',org:'BTM Arena',rec:[14,16],pin:'checked',left:2},
+ {id:'g4',kind:'Team',title:'Indiranagar Royals need a keeper',ground:'HAL ground',at:[12.966,77.646],day:'sat12',time:15,fmt:'T20',ball:'Leather ball',fee:300,need:'keeper',needT:'1 wicketkeeper',org:'Indiranagar Royals',rec:[31,31],pin:'checked',left:1},
+ {id:'g5',kind:'Match',title:'Jayanagar Juniors vs Sunday Sixers',ground:'Jayanagar 4th Block ground',at:[12.927,77.596],day:'sun13',time:17,fmt:'T20',ball:'Tennis ball',fee:250,need:'bowler',needT:'1 spinner',org:'Sunday Sixers',rec:[3,7],pin:'unchecked',left:1},
+ {id:'g6',kind:'Match',title:'Whitefield Warriors friendly',ground:'Brigade ground, Whitefield',at:[12.9698,77.75],day:'sun13',time:16,fmt:'T20',ball:'Leather ball',fee:500,need:'bowler',needT:'1 bowler',org:'Whitefield Warriors',rec:[18,19],pin:'checked',left:1},
+ {id:'g7',kind:'Match',title:'Bellandur Blasters vs Lake XI',ground:'Bellandur lake ground',at:[12.926,77.66],day:'sun13',time:17.5,fmt:'T20',ball:'Leather ball',fee:300,need:'bowler',needT:'1 bowler',org:'Bellandur Blasters',rec:[12,12],pin:'checked',left:0},
+ {id:'g8',kind:'Match',title:'Sunday evening tape-ball',ground:'Koramangala 6th Block park',at:[12.936,77.619],day:'sun6',time:17,fmt:'T20',ball:'Tape ball',fee:150,need:'bowler',needT:'1 bowler',org:'6th Block Boys',rec:[40,41],pin:'checked',left:1}
+];
+const DAYS={sun6:'Today, Sun 6 Dec',sat12:'Sat 12 Dec',sun13:'Sun 13 Dec'};
+const F={fmt:{v:'T20',sure:true},day:{v:'sun13',sure:false},time:{v:'after4',sure:false},near:{v:'Koramangala',km:5,sure:true},role:{v:'bowler',sure:true}};
+const S={view:'list',sel:null,joined:{},waitlist:{}};
+const ME={name:'Skanda P.',ab:'SP',style:'Right-arm medium',m:42,w:51,eco:6.8,best:'4/18',paid:[18,18]};
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
+const km=g=>BMap.km(HOME[F.near.v]||HOME.Koramangala,g.at);
+const tlabel=h=>{const H=Math.floor(h),m=Math.round((h-H)*60),ap=H<12?'AM':'PM';return `${H%12||12}${m?':'+String(m).padStart(2,'0'):''} ${ap}`};
+function match(g){if(F.fmt&&g.fmt!==F.fmt.v)return false;if(F.day&&g.day!==F.day.v)return false;
+ if(F.time){if(F.time.v==='after4'&&g.time<16)return false;if(F.time.v==='morning'&&g.time>=12)return false}
+ if(F.role&&g.need!=='any'&&g.need!==F.role.v)return false;if(F.near&&km(g)>F.near.km)return false;return true}
+/* AI ranking: every game shown already fits the filters; the order says which fits best, and each card says why. */
+const RV={bowler:'bowl',keeper:'keep wicket',batter:'bat'},RN={bowler:'bowler',keeper:'keeper',batter:'batter'};
+function score(g){const r=g.rec[0]/g.rec[1];return (g.left>0?100:0)+(F.role&&g.need===F.role.v?3:0)+r*4+Math.max(0,3-km(g)*.5)+(g.pin==='checked'?1:0)}
+const results=()=>G.filter(match).sort((a,b)=>score(b)-score(a)||km(a)-km(b));
+function why(g,list){const i=list.findIndex(x=>x.id===g.id),d=km(g),r=g.rec[0]/g.rec[1],open=list.filter(x=>x.left>0),b=[];
+ if(g.left===0)return `<div class="why"><b>Ranked last:</b> it’s full. Join the waitlist if you want first ask when someone drops out.</div>`;
+ if(F.role&&g.need===F.role.v)b.push(`they need a ${RN[g.need]} and you ${RV[F.role.v]}`);else if(g.need==='any')b.push('open to any role');
+ const closest=open.length>1&&open.every(x=>km(x)>=d);b.push(`${d.toFixed(1)} km away${closest?', the closest':''}`);
+ if(r<.9)b.push(`<span style="color:#8a5a00">only happened as listed ${g.rec[0]} of ${g.rec[1]} times, so it’s lower</span>`);else b.push('a reliable record');
+ const lead=i===0?'Best fit':`#${i+1}`;
+ return `<div class="why"><b>${lead} · why:</b> ${b.join(' · ')}.${g.pin!=='checked'?'<span class="cant">I can’t check this one: the ground pin hasn’t been confirmed, so the distance may be off.</span>':''}</div>`}
+/* plain words -> filters. Anything it can't pin down becomes a dashed "unsure" chip. */
+function parse(q){const L=q.toLowerCase();const n={};
+ const f=L.match(/\b(t20|t10|box)\b/);if(f)n.fmt={v:f[1].toUpperCase().replace('BOX','Box'),sure:true};
+ if(/this sunday|sunday/.test(L))n.day={v:'sun13',sure:false};else if(/today/.test(L))n.day={v:'sun6',sure:true};else if(/saturday/.test(L))n.day={v:'sat12',sure:true};
+ if(/evening/.test(L))n.time={v:'after4',sure:false};else if(/morning/.test(L))n.time={v:'morning',sure:false};
+ const pl=Object.keys(HOME).find(p=>L.includes(p.toLowerCase()));n.near={v:pl||'Koramangala',km:5,sure:!!pl};
+ if(/\bbowl/.test(L))n.role={v:'bowler',sure:true};else if(/keep/.test(L))n.role={v:'keeper',sure:true};else if(/\bbat/.test(L))n.role={v:'batter',sure:true};
+ return n}
+const CH={
+ fmt:{label:x=>x.v,opts:[['T20','T20'],['T10','T10'],['Box','Box cricket']]},
+ day:{label:x=>x.sure?DAYS[x.v]:'This Sunday = '+DAYS[x.v].replace('Today, ','')+'?',opts:[['sun6','Today, Sun 6 Dec','“This Sunday” could mean today'],['sun13','Sun 13 Dec','Next Sunday'],['sat12','Sat 12 Dec','']],q:'Which Sunday did you mean?'},
+ time:{label:x=>x.sure?{after4:'After 4 PM',morning:'Before noon'}[x.v]:{after4:'Evening = after 4 PM?',morning:'Morning = before noon?'}[x.v],opts:[['after4','After 4 PM','Most evening games start 4–6 PM'],['morning','Before noon','']],q:'What does “evening” mean for you?'},
+ near:{label:x=>`Within ${x.km} km of ${x.v}`,opts:[[2,'2 km'],[5,'5 km'],[10,'10 km'],[15,'15 km']]},
+ role:{label:x=>({bowler:'I bowl',keeper:'I keep wicket',batter:'I bat'})[x.v],opts:[['bowler','I bowl'],['batter','I bat'],['keeper','I keep wicket']]}
+};
+function chips(){const k=Object.keys(F).filter(k=>F[k]);const unsure=k.filter(x=>!F[x].sure).length;
+ $('#chips').innerHTML=k.map(x=>`<button class="chip ${F[x].sure?'':'unsure'}" data-c="${x}" aria-label="${esc(CH[x].label(F[x]))}${F[x].sure?'':' (not sure, tap to check)'}">${F[x].sure?'':'? '}${esc(CH[x].label(F[x]))}<span class="x" data-rm="${x}" aria-hidden="true">✕</span></button>`).join('')+
+ (unsure?`<span class="hint">Dashed = I wasn’t sure what you meant. Tap to check.</span>`:'')+(k.length<5?`<button class="chip" id="addf">+ Add filter</button>`:'');
+ $('#chips').querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{if(e.target.dataset.rm){delete F[e.target.dataset.rm];draw();return}pick(b.dataset.c)});
+ const a=$('#addf');if(a)a.onclick=()=>{const miss=['fmt','day','time','near','role'].find(x=>!F[x]);F[miss]=miss==='near'?{v:'Koramangala',km:5,sure:true}:{v:CH[miss].opts[0][0],sure:true};draw();pick(miss)}}
+function pick(k){const c=CH[k],cur=F[k];
+ sheet(`<h2>${c.q||{fmt:'Format',near:'How far will you travel?',role:'What do you play?'}[k]}</h2><div class="opts">${c.opts.map(([v,l,s])=>`<button data-v="${v}" aria-pressed="${(k==='near'?cur.km:cur.v)==v}">${l}${s?`<small>${s}</small>`:''}</button>`).join('')}</div><button class="btn btn-quiet" style="width:100%;margin-top:10px" id="rmf">Remove this filter</button>`,
+ el=>{el.querySelector('#rmf').onclick=()=>{delete F[k];closeSheet();draw()};el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(k==='near')F.near.km=+b.dataset.v;else F[k].v=b.dataset.v;F[k].sure=true;closeSheet();draw()})})}
+function sheet(h,wire){$('#sheet').innerHTML=`<div class="sheet" id="sh"><div class="in" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`;$('#sh').onclick=e=>{if(e.target.id==='sh')closeSheet()};wire&&wire($('#sh'))}
+function closeSheet(){$('#sheet').innerHTML=''}
+function card(g,compact){const d=km(g),full=g.left===0,low=g.rec[0]/g.rec[1]<.8,j=S.joined[g.id];
+ return `<article class="g"><div class="row1"><div><span class="tag mute" style="margin-bottom:5px">${g.kind}</span><h3>${esc(g.title)}</h3><div class="meta">${DAYS[g.day]} · ${tlabel(g.time)} · ${g.fmt} · ${esc(g.ball)}</div><div class="meta">${esc(g.ground)} · <b>${d.toFixed(1)} km</b></div></div><div class="fee">₹${g.fee}<small>per player</small></div></div>
+ <div class="need">${full?'Full now':'Need: '+esc(g.needT)}</div>
+ ${why(g,results())}
+ <div class="tags"><span class="tag ${low?'warn':'ok'}">${low?'⚠':'✓'} Game happened as listed ${g.rec[0]} of ${g.rec[1]} times</span>${g.pin==='checked'?'<span class="tag ok">✓ Ground pin checked</span>':'<span class="tag warn">? Ground pin not checked yet</span>'}</div>
+ ${compact?'':`<div class="cta">${j?`<button class="btn btn-quiet" disabled>${j==='in'?'✓ You’re in':'Request sent'}</button>`:full?`<button class="btn btn-ghost" data-wait="${g.id}">${S.waitlist[g.id]?'✓ On waitlist':'Join waitlist'}</button>`:`<button class="btn btn-primary" data-join="${g.id}">Ask to join</button>`}</div>`}</article>`}
+function draw(){chips();const r=results();$('#count').textContent=r.length?`${r.length} game${r.length>1?'s':''}`:'No games';
+ const widen=F.near&&F.near.km<15;
+ $('#list').innerHTML=r.length?r.map(g=>card(g)).join(''):`<div class="empty"><b>No games match all of these.</b><span style="font-size:13px;color:var(--soft)">Nobody near you is short ${F.role?'a '+({bowler:'bowler',keeper:'keeper',batter:'batter'})[F.role.v]:'a player'} for this. Try loosening one filter.</span>
+ ${widen?`<button class="btn btn-primary" id="w15">Look within 15 km</button>`:''}${F.fmt?`<button class="btn btn-ghost" id="anyf">Any format</button>`:''}<button class="btn btn-quiet" id="alert">Tell me when one appears</button></div>`;
+ $('#list').querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>join(b.dataset.join));
+ $('#list').querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{S.waitlist[b.dataset.wait]=true;toast('You’re on the waitlist. If someone drops out, you get first ask.');draw()});
+ const w=$('#w15');if(w)w.onclick=()=>{F.near.km=15;draw()};const af=$('#anyf');if(af)af.onclick=()=>{delete F.fmt;draw()};const al=$('#alert');if(al)al.onclick=()=>toast('Done. You’ll get a CricHeroes notification, not a WhatsApp forward.');
+ if(S.view==='map')drawMap()}
+let map,pins=[],me,ring;
+function drawMap(){const c0=HOME[F.near?F.near.v:'Koramangala'];if(!map){map=BMap($('#map'),{center:[c0[0]-.03,c0[1]],span:.09})}if(drawMap.last!==c0){drawMap.last=c0;map.view(c0[0]-.03,c0[1],.09,0)}
+ pins.forEach(p=>map.remove(p));pins=[];if(me)map.remove(me);if(ring)map.remove(ring);
+ const c=HOME[F.near?F.near.v:'Koramangala'];const r=results();
+ if(F.near){const d=document.createElement('div');d.className='ring';d.setAttribute('aria-hidden','true');ring=map.add(c[0],c[1],d,{pe:'none'});map.onmove&&0;const sz=()=>{const px=F.near.km/111*3000*map.scale()*2;d.style.width=d.style.height=px+'px'};sz();map.onmove(sz)}
+ const m=document.createElement('div');m.className='me';m.setAttribute('aria-label','You');me=map.add(c[0],c[1],m,{pe:'none'});
+ r.forEach((g,i)=>{const b=document.createElement('button');b.className='pin'+(g.left===0?' full':'')+(g.pin!=='checked'?' warn':'');b.textContent=g.left===0?'Full':(i+1)+' · ₹'+g.fee;b.setAttribute('aria-label',`Ranked ${i+1}: ${g.title}, ${km(g).toFixed(1)} km, ₹${g.fee}`);b.setAttribute('aria-pressed',S.sel===g.id);b.onclick=()=>{S.sel=g.id;drawMap()};pins.push(map.add(g.at[0],g.at[1],b))});
+ const sel=r.find(g=>g.id===S.sel);
+ $('#mapcard').innerHTML=sel?card(sel):r.length?`<div class="g" style="text-align:center;font-size:13px;color:var(--ink-2)">Tap a pin to see the game. Dashed pins: ground location not checked yet.</div>`:`<div class="g" style="text-align:center;font-size:13px">No games in this area. Switch to List to loosen a filter.</div>`;
+ $('#mapcard').querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>join(b.dataset.join));
+ $('#mapcard').querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{S.waitlist[b.dataset.wait]=true;toast('You’re on the waitlist.');drawMap()});
+ map.place()}
+function join(id){const g=G.find(x=>x.id===id);
+ sheet(`<h2>Ask to join</h2><p style="font-size:13px;color:var(--ink-2);margin-top:4px">${esc(g.org)} · ${DAYS[g.day]}, ${tlabel(g.time)}</p>
+ <div class="statcard"><div style="font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">The captain sees this</div><div class="who"><span class="av">${ME.ab}</span><div><b>${ME.name}</b> <span class="tag mute">demo player</span><div style="font-size:12.5px;color:var(--soft)">${ME.style}</div></div></div>
+ <div class="sgrid"><div><b>${ME.m}</b><span>matches</span></div><div><b>${ME.w}</b><span>wickets</span></div><div><b>${ME.eco}</b><span>economy</span></div><div><b>${ME.best}</b><span>best</span></div></div>
+ <div class="tags" style="justify-content:center"><span class="tag ok">✓ Paid fees on time ${ME.paid[0]} of ${ME.paid[1]}</span></div></div>
+ <label style="display:block;font-size:13px;font-weight:600;margin-top:12px">A line for the captain (optional)<textarea id="note" placeholder="Can bowl the death overs. Bringing my own whites."></textarea></label>
+ <button class="btn btn-primary" style="width:100%;margin-top:10px" id="send">Send request</button><p style="font-size:11.5px;color:var(--soft);text-align:center;margin-top:8px">Fee ₹${g.fee}, paid to the captain at the ground. No payment in the app.</p>`,
+ el=>el.querySelector('#send').onclick=()=>{S.joined[id]='sent';el.querySelector('.in').innerHTML=`<div class="grab"></div><div class="done" aria-live="polite"><div style="font-size:30px">⏳</div><b>Request sent to ${esc(g.org)}</b><p style="font-size:13px;color:var(--soft);margin-top:4px">Captains here usually reply within 20 minutes.</p></div>`;
+  setTimeout(()=>{S.joined[id]='in';el.querySelector('.in').innerHTML=`<div class="grab"></div><div class="done" aria-live="polite"><div style="font-size:30px">🏏</div><div class="big">You’re in!</div><p><b>${esc(g.title)}</b></p><p style="font-size:13px;color:var(--ink-2);margin-top:6px">${DAYS[g.day]}, ${tlabel(g.time)}<br>${esc(g.ground)}</p>
+  <div class="note" style="text-align:left;margin-top:12px">Bring ₹${g.fee} for the captain. When they mark it paid, your on-time record goes to ${ME.paid[0]+1} of ${ME.paid[1]+1}.</div>
+  <p style="font-size:12px;color:var(--soft);margin-top:10px">Match chat opens in the CricHeroes team chat. No WhatsApp group needed.</p><button class="btn btn-primary" style="width:100%;margin-top:12px" id="ok">Done</button></div>`;el.querySelector('#ok').onclick=()=>{closeSheet();draw()}},1600)})}
+function setView(v){S.view=v;$('#vl').setAttribute('aria-pressed',v==='list');$('#vm').setAttribute('aria-pressed',v==='map');$('#sc').hidden=v==='map';$('#mapw').hidden=v!=='map';if(v==='map')drawMap()}
+$('#vl').onclick=()=>setView('list');$('#vm').onclick=()=>setView('map');
+$('#ask').onsubmit=e=>{e.preventDefault();const n=parse($('#q').value);for(const k of Object.keys(F))delete F[k];Object.assign(F,n);S.sel=null;draw();if(Object.values(F).some(x=>!x.sure))toast('A few words were unclear. Check the dashed chips.')};
+draw();
+</script>
+</body></html>

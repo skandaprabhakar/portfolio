@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CricHeroes · Skanda Prabhakar</title>
+<meta name="claude:search" content="A CricHeroes case study told as an AI-led redesign: a built-in AI that turns plain words into filters, ranks games one player short and says why, shows what it is unsure of, and puts the shortlist on a map. Green boxes mark what UX Anudeep's videos ask for, yellow boxes are suggestions; all text is a draft.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+/* CricHeroes case study, laid out on UX Anudeep's principles, still unfilled.
+   Green box = Anudeep's videos ask for this (video number on the tag). Yellow box = my suggestion, not confirmed by him.
+   Inside each box: what goes there, and a grey example. Real screenshots are from the app, redacted. */
+:root{color-scheme:light;--g:#1f7a4d;--g-bg:#eef8f2;--g-ink:#123d2b;--y:#9a6400;--y-bg:#fff8e6;--y-ink:#4a3500;--pin:#c8323a}
+body{background:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px)) 14px max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);font-size:14px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600}.nav .me{font:700 18px/1 var(--f-display)}
+.legend{position:sticky;top:0;z-index:20;background:#15181a;color:#fff;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:9px max(16px,env(safe-area-inset-left,0px)) 9px max(16px,env(safe-area-inset-right,0px));font-size:13px}
+.legend .k{display:inline-flex;gap:7px;align-items:center}.legend .k i{width:14px;height:14px;border-radius:4px;border:2px dashed;display:inline-block}
+.legend .k.g i{border-color:#6fd19f;background:#1f4a36}.legend .k.y i{border-color:#f2c45a;background:#4a3a12}
+.legend label{margin-left:auto;display:flex;gap:7px;align-items:center;cursor:pointer}
+.page{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px))}
+.zone{margin:56px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-bottom:2px solid #15181a;padding-bottom:8px}
+.zone b{font:700 13px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase}.zone span{color:var(--soft);font-size:14px}
+section{padding:34px 0 8px}
+h1,h2{font-family:var(--f-display);letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(22px,2.8vw,30px)}
+p{max-width:68ch}
+/* the two kinds of box */
+.bx{border:2px dashed;border-radius:12px;padding:14px 16px;margin:12px 0}
+.bx.g{border-color:var(--g);background:var(--g-bg);color:var(--g-ink)}
+.bx.y{border-color:var(--y);background:var(--y-bg);color:var(--y-ink)}
+.tag{display:inline-block;font:700 11px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.g>.tag,.tag.g{color:var(--g)}.y>.tag,.tag.y{color:var(--y)}
+.what{display:block;font-weight:600}
+.eg{display:block;color:#6b6b6b;font-style:italic;margin-top:5px}
+.why{display:block;font-size:13px;margin-top:6px;opacity:.85}
+body.clean .tag,body.clean .why{display:none}
+.big{font:700 clamp(28px,4.6vw,50px)/1.06 var(--f-display);letter-spacing:-.02em;margin:2px 0}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start;margin-top:18px}
+.phone{aspect-ratio:9/19;border-radius:32px;border:9px solid #15181a;display:grid;place-items:center;text-align:center;padding:16px;font-size:13.5px}
+.phone.g{background:var(--g-bg);color:var(--g-ink)}.phone.y{background:var(--y-bg);color:var(--y-ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles div{background:#fff;border-radius:10px;padding:10px}.tiles b{display:block;font:700 22px/1 var(--f-display)}.tiles small{display:block;color:#6b6b6b;font-size:12.5px;margin-top:5px}
+.titles{margin:6px 0 0;padding-left:18px}.titles li{margin:5px 0}
+.scanline{margin-top:28px;border-top:2px dashed #15181a;padding-top:8px;font-size:13px;color:var(--soft)}
+/* real screenshots */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.shot{margin:0}.shot .im{position:relative;border-radius:16px;overflow:hidden;background:#000}.shot img{display:block;width:100%;height:auto}
+.shot .im.crop{aspect-ratio:1/1}.shot .im.crop img{height:100%;object-fit:cover}
+.shot figcaption{font-size:13px;margin-top:8px}
+.pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--pin);color:#fff;font:700 12px/24px var(--f-display);text-align:center;box-shadow:0 0 0 3px #fff;transform:translate(-50%,-50%)}
+.pin.ok{background:var(--g)}
+.pl{list-style:none;margin:0;padding:0}.pl li{display:flex;gap:8px;margin:4px 0}
+.pl li::before{content:attr(data-n);flex:none;width:18px;height:18px;border-radius:50%;background:var(--pin);color:#fff;font:700 11px/18px var(--f-display);text-align:center}
+.pl.ok li::before{background:var(--g)}
+/* decision stories */
+.story h2{margin-bottom:4px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.steps .bx{margin:8px 0}.steps .bx .tag{margin-bottom:2px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.ba .lb{font:700 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--soft)}
+.ba .im{aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;border:6px solid #15181a}.ba .im img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ba .phone{border-width:6px;border-radius:18px;aspect-ratio:9/16;font-size:12.5px;padding:10px}
+.paths{display:grid;gap:7px;margin:8px 0 2px}.path{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px}
+.path span{background:#fff;border-radius:6px;padding:4px 8px}.path em{font-style:normal;color:var(--pin);font-weight:600}
+/* depth */
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:600 20px/1 var(--f-display)}details[open] summary::after{content:"–"}
+summary small{display:block;font-weight:400;color:var(--soft)}
+details .in{padding:0 16px 16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.thumbs figure{margin:0;font-size:11.5px}.thumbs img{width:100%;border-radius:10px;display:block;margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font-weight:600}.foot a{color:var(--ink)}
+@media (max-width:860px){.hero,.sgrid{grid-template-columns:minmax(0,1fr)}.hero .phone{max-width:240px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid>.ba{max-width:340px}}
+@media (max-width:520px){.tiles,.shots{grid-template-columns:minmax(0,1fr)}.legend label{margin-left:0}}
+
+.kick{font:600 13px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.draftnote{background:#15181a0d;border-radius:8px;padding:8px 12px;font-size:13px;margin-top:14px}
+.hdev{width:260px}.hdev .bez{border:9px solid #15181a;border-radius:34px;overflow:hidden;background:#000}.hdev .clip{overflow:hidden;position:relative}
+.hdev iframe{border:0;transform-origin:0 0;display:block}.hdev small{display:block;text-align:center;color:var(--soft);font-size:12.5px;margin-top:8px}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:12px}
+.journey figure{margin:0}.journey .im{border:6px solid #15181a;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:390/700}.journey img{width:100%;display:block}
+.journey figcaption{font-size:13.5px;margin-top:8px}.journey figcaption b{display:block;font-family:var(--f-display);font-size:15px;margin-bottom:2px}
+.us{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.us li{background:#fff;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.us li i{font-style:normal;color:var(--soft);font-size:12.5px;display:block;margin-top:3px}
+.ba .im.p{aspect-ratio:390/700}
+.ph2{aspect-ratio:9/16;border-radius:18px;border:6px dashed var(--y);background:var(--y-bg);color:var(--y-ink);display:grid;place-items:center;text-align:center;padding:10px;font-size:12.5px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}.kpi div{background:#fff;border-radius:10px;padding:10px;font-size:13.5px}.kpi b{display:block;font-family:var(--f-display);font-size:15px;margin-bottom:3px}
+@media (max-width:860px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav class="nav"><a class="me" href="../index.html">Skanda.</a><a href="../index.html#work">All work</a></nav>
+<div class="legend"><span class="k g"><i></i>Green: Anudeep asks for this</span><span class="k y"><i></i>Yellow: my suggestion, not confirmed</span><span>All words are Claude’s drafts. Rewrite them in your voice.</span><label><input type="checkbox" id="cl"> Hide labels</label></div>
+
+<div class="page">
+<!-- ============ THE SCAN ============ -->
+<div class="zone"><b>The scan</b><span>What a recruiter sees in about 30 seconds</span></div>
+<section style="padding-top:14px">
+ <div class="hero"><div>
+  <div class="bx g"><span class="tag">Anudeep · videos 17, 12 · real name, say it’s a concept</span><div class="kick" style="margin:0">CricHeroes · AI-led redesign · Concept, not made by or for CricHeroes · 2026</div></div>
+  <div class="bx g"><span class="tag">Anudeep · videos 27, 06 · for an AI-led redesign, the title is the AI</span>
+   <div class="big">Ask CricHeroes for a game. It ranks the ones near you and tells you why.</div>
+   <span class="why">Draft headline. He says “revamp the app” isn’t the story; the AI is (27, 26:00). Keep it specific and curious (06).</span></div>
+  <div class="bx y"><span class="tag">My suggestion · one line under the title</span><span class="what" style="font-weight:400">I redesigned CricHeroes around a built-in AI: say “T20 this Sunday evening near Koramangala, I bowl”, and it finds games one player short, ranks them, says why, and shows what it wasn’t sure of.</span></div>
+  <div class="bx y"><span class="tag">My suggestion · fill only from real tests</span>
+   <div class="tiles"><div><b>__ → __</b><small>taps to find a Sunday game, official app vs mine (I predict)</small></div><div><b>__ / 5</b><small>players joined a game without help</small></div><div><b>5 → 1</b><small>places to find a game, from the real app</small></div></div></div>
+  <div class="bx y"><span class="tag">My suggestion · the story titles, as links</span>
+   <ol class="titles"><li><a href="#s1">Why I redesigned the whole app, not just added an AI search</a></li><li><a href="#s2">Why the AI ranks games and says why, instead of only filtering</a></li><li><a href="#s3">Why the AI shows what it wasn’t sure of</a></li><li><a href="#s4">Why the shortlist sits on a map, pinned at grounds, never homes</a></li></ol></div>
+ </div>
+ <div><div class="bx g" style="padding:12px"><span class="tag">Anudeep · videos 06, 10 · the solution first</span>
+  <div class="hdev"><div class="bez"><div class="clip"><iframe src="../proto/cricheroes.html" title="CricHeroes AI game finder: working prototype" loading="lazy"></iframe></div></div><small>Live prototype. Tap around in it.<br><a href="../proto/cricheroes-whatsapp.html"><b>Trial: the same AI working through WhatsApp →</b></a></small></div>
+  <span class="why">Later: swap for a 2-minute phone-in-hand video that teases this first (24, 27).</span></div></div>
+ </div>
+ <div class="scanline">The scan ends about here</div>
+</section>
+
+<!-- ============ THE STORY ============ -->
+<div class="zone"><b>The story</b><span>Solution first, then why. Not the order I worked in.</span></div>
+
+<section id="journey">
+ <div class="bx g"><span class="tag">Anudeep · videos 27, 32, 41 · show the solution journey first</span>
+  <h2>How it works, in four steps</h2>
+  <div class="journey">
+   <figure><div class="im"><img src="img/ch-ai-1-list.jpg" alt="Prototype: plain words turned into filter chips, best-fit game first"></div><figcaption><b>1 · Say it in your words</b>“T20 this Sunday evening near Koramangala, I bowl” becomes filters you can see and fix.</figcaption></figure>
+   <figure><div class="im"><img src="img/ch-ai-2-list2.jpg" alt="Prototype: ranked games, each with a line saying why"></div><figcaption><b>2 · See the ranking, and why</b>Each game says why it’s where it is, and what the AI couldn’t check.</figcaption></figure>
+   <figure><div class="im"><img src="img/ch-ai-3-map.jpg" alt="Prototype: ranked games on a map, pins at grounds"></div><figcaption><b>3 · See them on a map</b>Pins are numbered by rank and sit at the ground, never at someone’s home.</figcaption></figure>
+   <figure><div class="im"><img src="img/ch-ai-4-join.jpg" alt="Prototype: ask to join, captain sees your stats and fee record"></div><figcaption><b>4 · Ask to join</b>The captain sees your CricHeroes stats and that you pay fees on time.</figcaption></figure>
+  </div>
+  <span class="why">Real screens from the working prototype (demo games and players). The Figma versions replace these later.</span></div>
+</section>
+
+<section id="stories-us">
+ <div class="bx g"><span class="tag">Anudeep · video 27 · user stories come before decision stories</span>
+  <h2>Who it’s for</h2>
+  <ul class="us">
+   <li>As a player who’s free this Sunday, I want to say the game I want in my own words, so I don’t scroll 40 posts that all say “Bengaluru”.</li>
+   <li>As a bowler, I want the games that need a bowler first, and a reason for each, so I pick one I’ll actually get to bowl in.</li>
+   <li>As someone joining strangers, I want to know if the game really happens and what it costs before I travel, so I don’t go for nothing.</li>
+   <li>As a captain who is one player short, I want requests from players whose stats and fee record I can see, so I’m not chasing people on WhatsApp.<i>Captain side not built yet.</i></li>
+  </ul></div>
+</section>
+
+<section id="good">
+ <div class="bx g"><span class="tag">Anudeep · videos 27, 18 · appreciate what already works</span>
+  <h2>What CricHeroes already gets right, and what I kept</h2>
+  <span class="what" style="margin-top:8px;font-weight:400">Scoring, stats and live matches are why people open the app, and they work. I kept them, and used the stats as each player’s introduction.</span>
+  <div class="shots" style="margin-top:12px">
+   <figure class="shot"><div class="im crop"><img style="object-position:50% 55%" src="img/ch-03-live-match.jpg" alt="Real CricHeroes live match, cropped to the scorecard"><span class="pin ok" style="left:8%;top:48%">1</span></div><figcaption><ul class="pl ok"><li data-n="1">Live scoring is clear and fast. Kept as it is.</li></ul></figcaption></figure>
+   <figure class="shot"><div class="im crop"><img style="object-position:50% 75%" src="img/ch-16-poster-profile.jpg" alt="Real CricHeroes player pop-up, cropped to the stats"><span class="pin ok" style="left:8%;top:71%">1</span></div><figcaption><ul class="pl ok"><li data-n="1">Stats already introduce a stranger. The AI uses them.</li></ul></figcaption></figure>
+   <figure class="shot"><div class="im crop"><img style="object-position:50% 45%" src="img/ch-08-tournaments-near-me.jpg" alt="Real CricHeroes tournaments near me, cropped to one card"><span class="pin ok" style="left:70%;top:67%">1</span></div><figcaption><ul class="pl ok"><li data-n="1">Near me shows distance. Every card in mine does too.</li></ul></figcaption></figure>
+  </div></div>
+</section>
+
+<div id="stories"></div>
+
+<section id="business">
+ <div class="bx g"><span class="tag">Anudeep · videos 24, 27, 25 · the company’s business and one KPI</span>
+  <h2>Why CricHeroes would want this</h2>
+  <span class="what" style="margin-top:8px;font-weight:400">Every game someone finds through the app is a match scored in the app, which means more stats, more live viewers and more reasons to pay for PRO. A game found on WhatsApp is a match CricHeroes may never see.</span>
+  <div class="kpi"><div><b>Main KPI</b>Games joined through the app, per player, per month</div><div><b>Watch</b>Share of join requests a captain accepts</div><div><b>Guardrail</b>Games that happened as listed (no-shows must not rise)</div></div>
+  <div class="bx y" style="margin-bottom:0"><span class="tag">To check</span><span class="what" style="font-weight:400">How CricHeroes really earns (PRO, tournament tools, streaming, ads) is my guess from the app. Check it before you claim it.</span></div></div>
+</section>
+
+<section id="scope">
+ <div class="bx g"><span class="tag">Anudeep · videos 12, 26 · the ideal version and the one you can ship</span>
+  <h2>What I built, and what I left for later</h2>
+  <span class="what" style="margin-top:8px;font-weight:400"><b>Ideal:</b> one AI you can ask for anything in CricHeroes: find a game, fill your team, book a ground, explain your stats. <b>What I built:</b> the player side of finding a game. No payments in the app (fees are paid at the ground) and no WhatsApp group needed.</span></div>
+</section>
+
+<section id="failed">
+ <div class="bx g"><span class="tag">Anudeep · video 06 · show where you lost</span>
+  <h2>The idea that failed: a map on top of the old posts</h2>
+  <span class="what" style="margin-top:8px;font-weight:400">My first try put the existing “Looking for” posts on a map. Nothing could be pinned: the posts only say the city, with no ground, fee or day. That’s when I saw the problem wasn’t a missing map but where the information lives.</span>
+  <span class="why">Keep this only if it really happened to you. If not, write the real one.</span></div>
+</section>
+
+<section id="result">
+ <div class="bx g"><span class="tag">Anudeep · videos 27, 03 · for a concept, predict the result</span>
+  <h2>What I expect, and how I’ll check it</h2>
+  <span class="what" style="margin-top:8px;font-weight:400">I predict a player finds and asks to join a Sunday game in under __ taps, down from __ across 5 screens today. I’ll check it by timing the same task on the real app and on mine, with 5 people who play cricket and use CricHeroes.</span></div>
+ <div class="bx y"><span class="tag">My suggestion · your idea, kept short</span><h2>Next: the same card, in WhatsApp</h2><span class="what" style="margin-top:8px;font-weight:400">A “need 1 player” post in a group opens as a CricHeroes game card with the fee, ground and time.</span></div>
+</section>
+
+<!-- ============ THE DEPTH ============ -->
+<div class="zone"><b>The depth</b><span>Folded. For the interview, when someone wants to dig in.</span></div>
+<section id="depth">
+ <div class="bx g"><span class="tag">Anudeep · video 43 · don’t open with everything</span><span class="what">Research and everything else go after the decisions, folded.</span></div>
+ <details><summary><span>Every screen I studied<small>23 real CricHeroes screens</small></span></summary><div class="in"><div class="thumbs" id="thumbs"></div></div></details>
+ <details><summary><span>AI persona test<small>An AI played a first-time player on the prototype (video 08)</small></span></summary><div class="in">2 fixes and 1 gap: [list them in your words]</div></details>
+ <details><summary><span>Tap counts<small>The same tasks, official vs mine</small></span></summary><div class="in">[Table from the tap-count session]</div></details>
+ <details><summary><span>All my decisions<small>20 to 30, with what I turned down</small></span></summary><div class="in">[Decision log: chose / instead of / because]</div></details>
+ <details><summary><span>Sketches and versions I threw away<small>Paper to Figma</small></span></summary><div class="in">[Photos of your hand sketches]</div></details>
+ <details><summary><span>Reviews and research<small>720 Play Store reviews since 2018</small></span></summary><div class="in">[Review counts, quotes, sources]</div></details>
+ <details><summary><span>Test notes<small>5 people who play cricket and use CricHeroes</small></span></summary><div class="in">[Tasks, what each person did, where they got stuck]</div></details>
+</section>
+<div class="foot"><a href="../index.html#work">← All work</a><a href="flipsahi.html">FlipSahi →</a></div>
+</div>
+
+<script>
+{
+// Decision stories (video 01): title, hook, before, decision, after, result. Each tied to a user goal and a business goal (24).
+const D=[
+ {tag:'Anudeep · videos 01, 27 · strategic: why rebuild, like his IRCTC example',title:'Why I redesigned the whole app, not just added an AI search',
+  hook:'Finding a game in CricHeroes today means picking one of five doors, and none of them tells you where, when, how far or how much.',
+  before:'Five ways in, under three names. Each shows part of the answer.',paths:true,pins:true,
+  dec:'One “Ask CricHeroes” bar on the home screen, and a layout rebuilt around the four things players open the app for: scoring, stats, live matches and finding a game. Looking for, Find cricketers and Matches near me fold into it. I gave up the separate “Looking for” feed.',
+  after:'The AI has one home. Every game card says the need, fee, day and distance.',
+  res:'I predict finding a Sunday game goes from __ taps across 5 screens to __. Business: more games found in the app, more matches scored in it.',
+  img:'ch-18-search.jpg',ia:'Real CricHeroes search, a third way into Looking for',after_img:null},
+ {title:'Why the AI ranks games and says why, instead of only filtering',hook:'Filters cut 40 posts down to 8. I still couldn’t tell which one to pick.',
+  before:'“Looking for” lists every post in the city, newest first. Nothing says which one suits you.',
+  dec:'The AI ranks only games that fit, by: they need your role, distance, whether the game happened as listed before, and whether the ground is confirmed. One line under each game says why. A game that often doesn’t happen drops, and says so.',
+  after:'“Best fit · why: they need a bowler and you bowl · 2.3 km away, the closest · a reliable record.”',
+  res:'I predict __ of 5 testers pick the top game, and can say why.',
+  img:'ch-12-looking.jpg',ia:'Real CricHeroes Looking for list',after_img:'ch-ai-1-list.jpg',aa:'Prototype: best-fit game with its why line'},
+ {title:'Why the AI shows what it wasn’t sure of',hook:'Today is Sunday. So does “this Sunday” mean today, or next week?',
+  before:'The real filters only ask for a city, picked from every town in India.',
+  dec:'Anything the AI can’t pin down becomes a dashed chip you tap to fix. When it can’t check something, like a ground pin nobody has confirmed, it says “I can’t check this one” instead of guessing.',
+  after:'“This Sunday = Sun 13 Dec?” and “Evening = after 4 PM?” sit dashed until you confirm them.',
+  res:'I predict __ of 5 testers find and fix a dashed chip without help.',
+  img:'ch-13-looking-filters.jpg',ia:'Real CricHeroes filters',after_img:'ch-ai-2-list2.jpg',aa:'Prototype: a game the AI ranked lower and could not fully check'},
+ {title:'Why the shortlist sits on a map, pinned at grounds, never homes',hook:'“Bengaluru, open ground” doesn’t tell you if you can get there by 4:30.',
+  before:'Matches near me shows games already live or finished. You can’t join them.',
+  dec:'A map of only the ranked games, numbered by rank. Pins sit at the ground, never at a player’s home. Unconfirmed grounds get a dashed pin.',
+  after:'Tap pin 1 and the same card, with its why, slides up.',
+  res:'I predict __ of 5 testers use the map to choose between the top two.',
+  img:'ch-20-matches-near-me.jpg',ia:'Real CricHeroes matches near me',after_img:'ch-ai-3-map.jpg',aa:'Prototype: ranked games on a map'}
+];
+const step=(k,v)=>`<div class="bx g"><span class="tag">${k}</span><span class="what" style="font-weight:400">${v}</span></div>`;
+const paths=`<div class="paths">${[['More','Looking','posts, city only'],['+ button','Looking for','make a post'],['Search','Looking for','same posts, third way in'],['Search','Matches near me','live or finished, can’t join'],['Cricket','Tournaments → Join','no fee or distance']].map(p=>`<div class="path"><span>${p[0]}</span>→<span>${p[1]}</span><em>${p[2]}</em></div>`).join('')}</div>`;
+const pins=`<div class="shots" style="margin-top:10px">
+ <figure class="shot"><div class="im"><img loading="lazy" src="img/ch-12-looking.jpg" alt="Real CricHeroes Looking for list"><span class="pin" style="left:20%;top:19%">1</span><span class="pin" style="left:80%;top:31%">2</span><span class="pin" style="left:80%;top:62%">3</span></div><figcaption><ul class="pl"><li data-n="1">The only filter is a city</li><li data-n="2">No ground, distance or fee</li><li data-n="3">The same team posts again and again</li></ul></figcaption></figure>
+ <figure class="shot"><div class="im"><img loading="lazy" src="img/ch-10b-tournament-page.jpg" alt="Real CricHeroes tournament details"><span class="pin" style="left:6%;top:41.5%">1</span><span class="pin" style="left:6%;top:80.5%">2</span></div><figcaption><ul class="pl"><li data-n="1">The ₹6000 fee is three scrolls down</li><li data-n="2">Rules say “red hard ball”, details say tennis</li></ul></figcaption></figure>
+ <figure class="shot"><div class="im"><img loading="lazy" src="img/ch-13-looking-filters.jpg" alt="Real CricHeroes filters"><span class="pin" style="left:24%;top:31%">1</span><span class="pin" style="left:93%;top:44%">2</span></div><figcaption><ul class="pl"><li data-n="1">No day, distance, role or fee</li><li data-n="2">Every town in India, A to Z</li></ul></figcaption></figure>
+</div><span class="why">Research sits on the screens as notes (video 06). Real recording of this goes in the video (video 15).</span>`;
+document.getElementById('stories').innerHTML=D.map((d,i)=>`<section class="story" id="s${i+1}"><div class="bx g">
+ <span class="tag">${d.tag||'Anudeep · video 01 · decision story'}</span>
+ <h2>${d.title}</h2>
+ <div class="sgrid"><div class="steps">
+  ${step('Hook',d.hook)}
+  <div class="bx g"><span class="tag">Before</span><span class="what" style="font-weight:400">${d.before}</span>${d.paths?paths:''}${i===0?'<span class="why">Your rough sketches go inside this story, not in a section of their own (video 01).</span>':''}</div>
+  ${step('Decision',d.dec)}${step('After',d.after)}${step('Result (a prediction until tested)',d.res)}
+ </div>
+ <div class="ba"><div><div class="lb">Before · real app</div><div class="im"><img loading="lazy" src="img/${d.img}" alt="${d.ia}"></div></div>
+  <div><div class="lb">After · mine</div>${d.after_img?`<div class="im p"><img loading="lazy" src="img/${d.after_img}" alt="${d.aa}"></div>`:'<div class="ph2"><div><b>New home screen</b><br>from Figma, to design</div></div>'}</div></div></div>
+ ${d.pins?pins:''}
+</div></section>`).join('');
+const S=[['01-home','Home'],['02-home-scroll','Home, further down'],['02-home-3','Home feed'],['03-live-match','Live match'],['04-cricket','Your cricket'],['05-my-tournaments','Your tournaments'],['06-my-teams','Your teams'],['07-my-stats','Your stats'],['08-tournaments-near-me','Tournaments near me'],['09-tournaments-join','Tournaments to join'],['10-tournament-page','Tournament page'],['10b-tournament-page','Tournament details'],['11-more','More'],['11b-more','More, further down'],['12-looking','Looking for'],['13-looking-filters','Filters'],['14-looking-post','What are you looking for?'],['15-post-form-teams-to-join','Post form'],['16-poster-profile','Poster pop-up'],['17-plus-menu','+ menu'],['18-search','Search'],['19-find-cricketers','Find cricketers'],['20-matches-near-me','Matches near me']];
+document.getElementById('thumbs').innerHTML=S.map(([f,n])=>`<figure><img loading="lazy" src="img/ch-${f}.jpg" alt="Real CricHeroes: ${n}">${n}<br><span style="color:var(--y)">[your note]</span></figure>`).join('');
+const cl=document.getElementById('cl');cl.onchange=()=>document.body.classList.toggle('clean',cl.checked);
+function fit(){const c=document.querySelector('.hdev .clip'),f=c&&c.querySelector('iframe');if(!f)return;const w=c.parentElement.clientWidth,sc=w/390;f.style.width='390px';f.style.height='800px';f.style.transform=`scale(${sc})`;c.style.height=(800*sc)+'px'}
+fit();addEventListener('resize',fit);
+}
+</script>
+</body></html>

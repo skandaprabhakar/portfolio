@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FlipSahi · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../shared/phone.css">
+<style>
+.mini{background:var(--ink);color:#f4f1ec;font-size:11.5px;line-height:1.35;padding:6px 14px;text-align:center;flex:none}
+.mini a{color:#fff}
+.pad{padding:14px 16px 28px}
+.logo{font:700 24px/1 var(--f-display);letter-spacing:-.02em}.logo em{font-style:normal;color:var(--brand)}
+.tagline{font-size:var(--t-s);color:var(--soft);margin-top:4px}
+.searchbox{display:flex;gap:8px;margin-top:14px}
+.searchbox input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:var(--r-m);padding:0 12px;background:var(--card)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ways .btn{min-height:48px}
+.cats{display:flex;gap:6px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.cats .chip[disabled]{opacity:.6;cursor:not-allowed}
+.sec{font:600 var(--t-xs)/1 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--soft);margin:20px 0 8px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);text-align:left;width:100%}
+.pack{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font:700 13px var(--f-display);color:#fff}
+.prow b{display:block;font-size:var(--t-s)}.prow small{color:var(--soft);font-size:12px}
+.demo{font-size:10.5px;font-weight:700;color:var(--soft);background:var(--wash);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card);flex:none}
+.top .t{font:600 var(--t-m) var(--f-display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{border:0;background:var(--wash);width:40px;height:40px;border-radius:12px;font-size:17px;display:grid;place-items:center;flex:none}
+.hero{display:flex;gap:12px;align-items:center}
+.hero .pack{width:64px;height:64px;font-size:16px;border-radius:14px}
+.hero h2{font-size:var(--t-l)}
+.bottom{margin-top:14px;padding:14px;border-radius:var(--r-l);background:var(--ink);color:#fff}
+.bottom .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:600}
+.bottom p{margin-top:6px;font-size:var(--t-m);line-height:1.45}
+.bottom .trade{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:var(--t-s);opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:9px 8px}
+.stat b{font:700 18px/1.1 var(--f-display);display:block}.stat span{font-size:11px;color:var(--soft);line-height:1.25;display:block;margin-top:2px}
+.claim{border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);padding:11px 12px;margin-bottom:8px}
+.claim .q{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.claim .q b{font-size:var(--t-s)}
+.claim .why{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.45}
+.claim .src{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.ing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ing:last-child{border-bottom:0}
+.ing b{font-size:var(--t-s)}.ing p{grid-column:1/-1;font-size:12.5px;color:var(--ink-2)}
+.missing{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1.5px dashed #cfc6b8;border-radius:var(--r-m);font-size:12.5px;color:var(--ink-2);margin-bottom:6px;background:var(--card)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ask{margin-top:6px}
+.qa{display:flex;flex-wrap:wrap;gap:6px}
+.ans{margin-top:10px;background:var(--wash);border-radius:var(--r-m);padding:11px 12px;font-size:12.5px;line-height:1.5}
+.ans .src{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-weight:700;font-size:12px}
+.cmp thead th div{overflow-wrap:anywhere;font-size:11.5px;line-height:1.2}
+.cmp td.best{background:var(--ok-soft);font-weight:700}
+.cmp .rowh{color:var(--soft);font-weight:600;width:28%}
+.empty{text-align:center;padding:40px 12px;color:var(--soft)}
+.empty b{display:block;color:var(--ink);font-size:var(--t-m);margin-bottom:6px}
+.bud{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.bud .n{font:700 15px var(--f-display);color:var(--soft)}
+.bud .g{font:700 18px var(--f-display);text-align:right}.bud .g small{display:block;font:500 11px var(--f-body);color:var(--soft)}
+.bar{height:6px;border-radius:3px;background:var(--wash);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.cam{position:relative;height:300px;border-radius:var(--r-l);background:#1b1d1f;overflow:hidden;display:grid;place-items:center}
+.cam .frame{width:220px;height:120px;border:3px solid #fff;border-radius:14px;opacity:.85;position:relative}
+.cam .line{position:absolute;left:8px;right:8px;top:50%;height:2px;background:var(--brand);box-shadow:0 0 12px var(--brand);animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:20%}to{top:80%}}
+.cam p{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#ddd;font-size:12px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.packs button{border:1px solid var(--line);background:var(--card);border-radius:var(--r-m);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600}
+.saveline{font-size:12px;color:var(--soft);margin-top:8px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{position:absolute;top:-4px;right:18%;background:var(--brand);color:#fff;border-radius:999px;font-size:10px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
+.tabs button{position:relative}
+</style></head>
+<body data-brand="flip">
+<div class="stage">
+ <div class="phone"><div class="screen">
+  <div class="status" aria-hidden="true"><span>9:41</span><span>●●● 5G ▮</span></div>
+  <div class="mini">Concept by Skanda Prabhakar. Demo brands and numbers are made up. <a href="../work/flipsahi.html">Case study</a></div>
+  <div id="bar"></div>
+  <div class="scroll" id="sc"><div id="app"></div></div>
+  <nav class="tabs" id="tabs" aria-label="Main"></nav>
+ </div></div>
+ <aside class="side"><div class="k2">Prototype · food, personal care, household</div><h1>FlipSah<span style="color:var(--brand)">!</span></h1>
+  <p>See the other side of the pack before you buy. Scan, search or paste a link, and FlipSahi checks the front-of-pack claims against the back of the pack, in any aisle.</p>
+  <div class="k2" style="margin:16px 0 8px">Try this</div>
+  <ol><li>Open <b>Kesha onion shampoo</b>. Its “sulphate-free” claim doesn’t hold.</li><li>Open <b>Morrowcrunch granola</b>. “High protein” doesn’t hold either.</li><li>Open <b>Guide</b>: which claims can FlipSahi check, and which can’t it?</li><li>On the face wash, ask “Is this safe for sensitive skin?” and see what the AI refuses to do.</li><li>Compare two foods, then try adding the shampoo.</li></ol>
+  <p class="note">All brands, prices and labels here are invented for the prototype. The claim rules are demo rules, not the legal wording of the food or cosmetics rules.</p>
+ </aside>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=n=>'₹'+(Math.round(n*10)/10).toLocaleString('en-IN');
+const CAT={food:'Food',care:'Personal care',home:'Household'};
+/* Demo data. Every brand and number below is invented. */
+const P=[
+ {id:'kesha',cat:'care',name:'Kesha Onion Shampoo',sub:'Hair fall control · 250 ml',col:'#7b2d4a',ab:'KS',price:299,size:250,unit:'ml',
+  claims:[{t:'Sulphate-free',v:'bad',why:'Sodium laureth sulfate, a sulphate, is the 2nd ingredient.',src:['ingredient list']},
+   {t:'With red onion extract',v:'warn',why:'It’s in the list, but after the fragrance. Ingredients are listed from most to least, so it’s likely a small amount.',src:['ingredient list']},
+   {t:'Reduces hair fall by 90%',v:'mute',why:'A results claim needs a study. None is linked on the pack or the page.',src:['nothing to check against']}],
+  ing:[['Aqua (water)','filler','The base.'],['Sodium laureth sulfate','second','The main cleanser. It is a sulphate.'],['Cocamidopropyl betaine','filler','Foaming agent.'],['Sodium chloride','filler','Salt. Thickens it.'],['Glycol distearate','filler','Makes it look pearly.'],['Fragrance (parfum)','second','Scent.'],['Allium cepa (red onion) extract','useful','The onion. Listed after the fragrance.'],['Methylchloroisothiazolinone','second','Preservative. Can irritate sensitive skin.']],
+  missing:['How much onion extract: not on label'],
+  bottom:'A regular sulphate shampoo with a little onion extract. “Sulphate-free” doesn’t hold.',trade:'Trade-off: ₹120 per 100 ml for a shampoo whose front describes it wrongly.'},
+ {id:'morrow',cat:'food',name:'Morrowcrunch Protein Granola',sub:'Honey almond · 400 g pack',col:'#b07a1f',ab:'MC',price:450,size:400,unit:'g',sugar:18,
+  claims:[{t:'High protein',v:'bad',why:'Only 32 of 225 kcal in a bowl come from protein (14%). That’s a “source of protein”, not “high”. Demo rule for “high”: at least 20%.',src:['nutrition table','demo rule']},
+   {t:'Made with real honey',v:'ok',why:'Honey is the 3rd ingredient. It is also added sugar.',src:['ingredient list']},
+   {t:'Multigrain goodness',v:'mute',why:'Not a claim anyone can measure. FlipSahi can’t check it.',src:['no rule for this']}],
+  ing:[['Rolled oats','useful','Whole grain, most of the pack.'],['Soy protein crisps (18%)','useful','Where most of the protein comes from.'],['Honey','second','Added sugar.'],['Sugar','second','More added sugar. Two sweeteners in the top four.'],['Palm oil','second','Common, cheap fat.'],['Almonds (4%)','useful','Small amount.'],['Raisins','useful','Natural sugar, some fibre.'],['Salt','filler','For taste.']],
+  missing:['Added sugar per bowl: not on label'],
+  bottom:'More breakfast cereal than protein food. The front says “high protein”; the back says 8 g a bowl.',trade:'Trade-off: tastes like a treat, but 9 g sugar in every 50 g bowl.'},
+ {id:'clear',cat:'care',name:'Clearwave Salicylic Face Wash',sub:'For oily skin · 100 ml',col:'#2f6f8f',ab:'CW',price:349,size:100,unit:'ml',
+  claims:[{t:'Paraben-free',v:'ok',why:'No parabens (methylparaben, propylparaben or others) in the ingredient list.',src:['ingredient list']},
+   {t:'Fragrance-free',v:'bad',why:'Fragrance (parfum) is the 9th ingredient.',src:['ingredient list']},
+   {t:'2% salicylic acid',v:'warn',why:'Salicylic acid is in the ingredient list, but the back doesn’t say how much. Only the front says 2%.',src:['ingredient list','front of pack']},
+   {t:'Dermatologist tested',v:'mute',why:'No test report on the pack or the page. Ask the brand for it.',src:['nothing to check against']}],
+  ing:[['Aqua (water)','filler','The base.'],['Sodium cocoyl isethionate','useful','Gentle cleanser, from coconut.'],['Glycerin','useful','Stops skin drying out.'],['Cocamidopropyl betaine','filler','Mild foaming agent.'],['Salicylic acid','useful','Unclogs pores. How much isn’t stated.'],['Niacinamide','useful','Calms redness.'],['Sodium chloride','filler','Salt. Thickens the gel.'],['Phenoxyethanol','second','Preservative. Common and allowed; some skin reacts to it.'],['Fragrance (parfum)','second','Scent, although the front says fragrance-free.']],
+  missing:['Salicylic acid %: only on the front, not on the back'],
+  bottom:'A gentle cleanser with salicylic acid. “Fragrance-free” is wrong: fragrance is in the list.',trade:'Trade-off: ₹349 per 100 ml, and the 2% on the front can’t be checked from the back.'},
+ {id:'pebble',cat:'food',name:'Pebblebar Protein Bar',sub:'Choco almond · 60 g bar',col:'#6b3e2e',ab:'PB',price:110,size:60,unit:'g',sugar:5,
+  claims:[{t:'20 g protein',v:'ok',why:'Label says 20 g protein per 60 g bar.',src:['back label: nutrition table']},
+   {t:'High protein',v:'ok',why:'80 of 232 kcal come from protein (34%). Demo rule for “high”: at least 20%.',src:['nutrition table','demo rule']},
+   {t:'No added sugar',v:'warn',why:'True: no sugar, honey or jaggery in the ingredients. But it is sweetened with maltitol, a sugar alcohol that still has calories and can upset your stomach in large amounts.',src:['ingredient list']}],
+  ing:[['Milk protein isolate','useful','The main protein. Milk-based, so not for vegans.'],['Maltitol','second','Sweetener (sugar alcohol). Not counted as sugar on the label.'],['Whey protein concentrate','useful','Second protein, also from milk.'],['Cocoa butter','filler','Fat for texture.'],['Almonds (8%)','useful','Real nuts, small amount.'],['Polydextrose','filler','Added fibre that bulks the bar up.'],['Soy lecithin','filler','Helps ingredients mix. Soy allergy note.'],['Flavour','second','Label doesn’t say which flavour.']],
+  missing:['How much maltitol: not on label'],
+  bottom:'A real high-protein bar. “No added sugar” is true, but the sweetness comes from maltitol.',trade:'Trade-off: ₹183 per 100 g, the priciest food here.'},
+ {id:'glimmo',cat:'home',name:'Glimmo Lemon Dish Gel',sub:'Dishwash liquid · 750 ml',col:'#9a8a12',ab:'GL',price:155,size:750,unit:'ml',
+  claims:[{t:'No phosphates',v:'ok',why:'No phosphates in the ingredient list.',src:['ingredient list']},
+   {t:'Plant-based formula',v:'warn',why:'Coco glucoside is plant-based. The label doesn’t say where the main cleaner, sodium laureth sulfate, comes from, so this only partly checks out.',src:['ingredient list']},
+   {t:'Power of 100 lemons',v:'mute',why:'Not something a label can show. Lemon extract is the last ingredient.',src:['no rule for this']}],
+  ing:[['Aqua (water)','filler','The base.'],['Sodium laureth sulfate','useful','The main grease cutter.'],['Coco glucoside','useful','Plant-based cleaner, from coconut and corn.'],['Sodium chloride','filler','Thickens the gel.'],['Fragrance (lemon)','filler','The lemon smell.'],['Methylisothiazolinone','second','Preservative. Can irritate skin; rinse your hands or wear gloves.'],['Colour (CI 19140)','filler','Makes it yellow.'],['Citrus limon (lemon) extract','useful','Real lemon, listed last, so a small amount.']],
+  missing:['Where the sodium laureth sulfate comes from: not on label'],
+  bottom:'A normal dish gel. “No phosphates” holds; the lemons are mostly fragrance and colour.',trade:'Trade-off: cheap at ₹21 per 100 ml, but “100 lemons” is marketing.'},
+ {id:'sun',cat:'food',name:'Sunpress Mixed Fruit Juice',sub:'1 litre carton',col:'#d9822b',ab:'SP',price:120,size:1000,unit:'ml',sugar:11,
+  claims:[{t:'No added sugar',v:'warn',why:'True: no sugar in the ingredient list. But fruit juice concentrate brings 11 g sugar per 100 ml, so a 200 ml glass has 22 g.',src:['ingredient list','nutrition table']},
+   {t:'Rich in vitamin C',v:'ok',why:'Label says 18 mg vitamin C per 100 ml. Demo rule for “rich in”: at least 15 mg.',src:['nutrition table','demo rule']},
+   {t:'Boosts immunity',v:'mute',why:'A health claim. A label can’t prove it, and FlipSahi doesn’t judge health effects.',src:['no rule for this']}],
+  ing:[['Water','filler','Added back to the concentrate.'],['Mixed fruit juice concentrate (apple, orange, pineapple)','useful','The fruit. Also where all the sugar comes from.'],['Acidity regulator (INS 330)','filler','Citric acid, for sharpness.'],['Vitamin C (INS 300)','useful','Added vitamin C.'],['Flavour','second','Label doesn’t say which flavour.']],
+  missing:['How much of each fruit: not on label'],
+  bottom:'Mostly reconstituted juice. “No added sugar” is true, but a glass still has 22 g of sugar.',trade:'Trade-off: ₹12 per 100 ml, but it’s fruit sugar without the fibre of whole fruit.'}
+];
+const V={ok:['ok','Holds'],warn:['warn','Holds, with a catch'],bad:['bad','Doesn’t hold'],mute:['mute','Can’t check']};
+const per100=p=>p.price/p.size*100;
+const held=p=>p.claims.filter(c=>c.v==='ok').length;
+const cant=p=>p.claims.filter(c=>c.v==='mute').length;
+const get=id=>P.find(p=>p.id===id);
+let saved=[];try{saved=JSON.parse(localStorage.getItem('flipsahi-saved')||'[]').filter(get)}catch(e){}
+const persist=()=>{try{localStorage.setItem('flipsahi-saved',JSON.stringify(saved))}catch(e){}};
+const S={tab:'home',view:'home',id:null,cmp:[],ans:null,cat:'all'};
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+const pack=p=>`<span class="pack" style="background:${p.col}" aria-hidden="true">${p.ab}</span>`;
+function tabs(){const t=[['home','⌂','Home'],['cmp','⇄','Compare'],['guide','?','Guide'],['saved','♡','Saved']];
+ $('#tabs').innerHTML=t.map(([k,i,l])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><span class="ic" aria-hidden="true">${i}</span>${l}${k==='cmp'&&S.cmp.length?`<span class="badge">${S.cmp.length}</span>`:''}${k==='saved'&&saved.length?`<span class="badge">${saved.length}</span>`:''}</button>`).join('');
+ $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.view=b.dataset.tab;render()})}
+function bar(title,back){$('#bar').innerHTML=title?`<div class="top">${back?`<button class="icon" id="back" aria-label="Back">←</button>`:''}<div class="t">${title}</div></div>`:'';if(back)$('#back').onclick=back}
+function render(){tabs();({home,scan,product,cmp,guide,saved:savedV}[S.view])();$('#sc').scrollTop=0}
+function row(p){return `<button class="prow" data-open="${p.id}">${pack(p)}<div><b>${esc(p.name)}<span class="demo">DEMO</span></b><small>${CAT[p.cat]} · ${esc(p.sub)}</small></div><span aria-hidden="true">›</span></button>`}
+function wire(){document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open))}
+function open(id){S.view='product';S.id=id;S.ans=null;render()}
+function home(){bar('');const list=P.filter(p=>S.cat==='all'||p.cat===S.cat);
+ $('#app').innerHTML=`<div class="pad"><div class="logo">FlipSah<em>!</em></div><p class="tagline">See the other side of the pack before you buy.</p>
+ <form class="searchbox" id="sf"><input id="q" placeholder="Search a product or paste a link" aria-label="Search a product or paste a link" autocomplete="off"><button class="btn btn-primary">Go</button></form>
+ <div class="ways"><button class="btn btn-ghost" id="scanb">▣ Scan a barcode</button><button class="btn btn-ghost" id="paste">⧉ Paste a shop link</button></div>
+ <div class="cats" aria-label="Aisles">${[['all','All']].concat(Object.entries(CAT)).map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${S.cat===k}">${l}</button>`).join('')}</div>
+ <div id="res"></div>
+ <div class="sec">${S.cat==='all'?'Popular right now':'Popular in '+CAT[S.cat].toLowerCase()}</div><div class="plist">${list.map(row).join('')}</div>
+ <p class="saveline">FlipSahi checks the claims a back label can prove: numbers, and “free from” or “contains”. Everything else gets “Can’t check”.</p></div>`;
+ wire();
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;home()});
+ $('#scanb').onclick=()=>{S.view='scan';render()};
+ $('#paste').onclick=()=>{$('#q').value='https://shop.example/kesha-onion-shampoo-250ml';$('#q').focus();toast('Demo link pasted. Tap Go.')};
+ $('#sf').onsubmit=e=>{e.preventDefault();find($('#q').value)};
+}
+function find(q){q=q.trim().toLowerCase();if(!q)return;
+ const isLink=/^https?:|www\.|\.com|\.example|\.in\//.test(q);
+ const hits=P.filter(p=>(p.name+' '+p.sub+' '+p.id+' '+CAT[p.cat]).toLowerCase().split(/\W+/).some(w=>w.length>2&&q.includes(w)));
+ if(hits.length===1){open(hits[0].id);if(isLink)toast('Read the product from the link.');return}
+ $('#res').innerHTML=hits.length?`<div class="sec">${hits.length} matches</div><div class="plist">${hits.map(row).join('')}</div>`:
+  `<div class="missing" style="margin-top:14px"><span aria-hidden="true">?</span><div><b>${isLink?'Couldn’t read that link.':'Nothing found for “'+esc(q)+'”.'}</b><br>${isLink?'Some shops hide the label. Try scanning the barcode instead.':'This demo has 6 products. Try “granola”, “shampoo” or “face wash”.'}</div></div>`;wire()}
+function scan(){bar('Scan a barcode',()=>{S.view='home';render()});
+ $('#app').innerHTML=`<div class="pad"><div class="cam" aria-label="Camera view (simulated)"><div class="frame"><div class="line"></div></div><p>Camera is simulated in this prototype</p></div>
+ <div class="sec">Tap a pack to “scan” it</div><div class="packs">${P.map(p=>`<button data-open="${p.id}">${pack(p)}${esc(p.name.split(' ')[0])}</button>`).join('')}</div>
+ <p class="saveline">No barcode? Search by name, or photograph the back label (coming next).</p></div>`;wire()}
+const QS={food:['Why is this flagged?','What’s the main ingredient?','Is this safe for diabetes?'],care:['Why is this flagged?','What does the main ingredient do?','Is this safe for sensitive skin?'],home:['Why is this flagged?','What’s the main cleaning ingredient?','Is this safe around kids?']};
+function product(){const p=get(S.id);const isS=saved.includes(p.id),inC=S.cmp.includes(p.id);
+ bar(esc(p.name),()=>{S.view=S.tab;render()});
+ const counts=Object.keys(V).map(k=>[k,p.claims.filter(c=>c.v===k).length]).filter(x=>x[1]);
+ $('#app').innerHTML=`<div class="pad"><div class="hero">${pack(p)}<div><h2>${esc(p.name)} <span class="demo">DEMO</span></h2><div style="font-size:12.5px;color:var(--soft)">${CAT[p.cat]} · ${esc(p.sub)} · ${rs(p.price)}</div></div></div>
+ <div class="bottom"><div class="k">The other side, in one line</div><p>${esc(p.bottom)}</p><div class="trade">${esc(p.trade)}</div></div>
+ <div class="stats"><div class="stat"><b>${held(p)} of ${p.claims.length}</b><span>claims on the front fully hold</span></div><div class="stat"><b>₹${Math.round(per100(p))}</b><span>per 100 ${p.unit}</span></div><div class="stat"><b>${p.missing.length}</b><span>${p.missing.length===1?'gap':'gaps'} on the label</span></div></div>
+ <div class="actions"><button class="btn ${isS?'btn-quiet':'btn-ghost'}" id="sv">${isS?'♥ Saved':'♡ Save'}</button><button class="btn ${inC?'btn-quiet':'btn-primary'}" id="cp">${inC?'✓ In compare':'⇄ Compare'}</button></div>
+ <div class="sec">What the front says vs the back</div><div class="legend">${counts.map(([k,n])=>`<span class="tag ${V[k][0]}">${n} ${V[k][1].toLowerCase()}</span>`).join('')}</div>
+ ${p.claims.map(c=>`<div class="claim"><div class="q"><b>“${esc(c.t)}”</b><span class="tag ${V[c.v][0]}">${V[c.v][1]}</span></div><p class="why">${esc(c.why)}</p><div class="src">${c.src.map(s=>`<span class="tag mute">from ${esc(s)}</span>`).join('')}</div></div>`).join('')}
+ ${p.missing.length?`<div class="sec">Not on the label</div>${p.missing.map(m=>`<div class="missing"><span aria-hidden="true">∅</span><span>${esc(m)}. FlipSahi shows a gap instead of guessing.</span></div>`).join('')}`:''}
+ <div class="sec">Ingredients, in plain words</div><p style="font-size:12px;color:var(--soft);margin:-2px 0 8px">Listed from most to least, as on the pack. Second look = not bad by itself, but worth knowing before you buy.</p><div class="card" style="padding:2px 12px">${p.ing.map(([n,t,d])=>`<div class="ing"><b>${esc(n)}</b><span class="tag ${{useful:'ok',filler:'mute',second:'warn'}[t]}">${{useful:'Useful',filler:'Filler',second:'Second look'}[t]}</span><p>${esc(d)}</p></div>`).join('')}</div>
+ <div class="sec">Ask about this product <span class="tag info" style="margin-left:4px">AI</span></div>
+ <div class="qa">${QS[p.cat].map(q=>`<button class="chip" data-q="${esc(q)}">${q}</button>`).join('')}</div>
+ <div id="ans">${S.ans||''}</div>
+ <p class="saveline">Answers come only from this label and the demo rules. Health and skin questions go to a doctor.</p></div>`;
+ $('#sv').onclick=()=>{saved=isS?saved.filter(x=>x!==p.id):[...saved,p.id];persist();toast(isS?'Removed from saved':'Saved. Find it in the Saved tab.');product();tabs()};
+ $('#cp').onclick=()=>{if(inC)S.cmp=S.cmp.filter(x=>x!==p.id);else{if(S.cmp.length&&get(S.cmp[0]).cat!==p.cat){toast(`Compare works within one aisle. It has ${CAT[get(S.cmp[0]).cat].toLowerCase()} now.`);return}if(S.cmp.length>=3){toast('Compare holds 3. Remove one first.');return}S.cmp.push(p.id)}toast(inC?'Removed from compare':`Added. ${S.cmp.length} of 3 in Compare.`);product();tabs()};
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answer(p,b.dataset.q));
+}
+function answer(p,q){const src=(...x)=>`<div class="src">${x.map(s=>`<span class="tag mute">from ${s}</span>`).join('')}</div>`;let h;
+ const look=p.ing.filter(i=>i[1]==='second').map(i=>i[0]);
+ if(/safe|diabet|sensitive|kid|child|pregnan|allerg|doctor/i.test(q)){
+  if(p.cat==='food'){const sw=p.ing.filter(i=>/maltitol|sucralose|sugar|honey|concentrate/i.test(i[0])).map(i=>i[0].toLowerCase());
+   h=`<b>I can’t tell you if it’s safe for you.</b> That depends on your health, and a doctor should answer it. What the label says: ${p.sugar} g sugar per 100 ${p.unit}${sw.length?', sweetened with '+sw.join(' and '):''}. Show this screen to your doctor.${src('the label')}`}
+  else if(p.cat==='care')h=`<b>I can’t tell you how your skin will react.</b> A dermatologist can, and a patch test on your arm helps. What the label says: ${look.map(x=>x.toLowerCase()).join(', ')} ${look.length>1?'are':'is'} in the list.${src('ingredient list')}`;
+  else h=`<b>I can’t judge that for your home.</b> Follow the warning printed on the back, and keep it out of children’s reach. What the label says: ${look.map(x=>x.toLowerCase()).join(', ')} ${look.length>1?'are':'is'} in the list.${src('ingredient list')}`}
+ else if(/flag/i.test(q)){const f=p.claims.filter(c=>c.v!=='ok');h=f.length?f.map(c=>`<b>“${esc(c.t)}”</b>: ${esc(c.why)}`).join('<br><br>')+src('the label','demo rule'):`Nothing is flagged. Every claim on the front matches the back.${src('the label')}`}
+ else{const m=p.ing.find(i=>!/^(aqua|water)\b/i.test(i[0]));h=`The biggest ingredient${/^(aqua|water)/i.test(p.ing[0][0])?' after water':''} is <b>${esc(m[0])}</b>: ${esc(m[2])} Ingredients are listed from most to least, so it’s the main one. I’m reading this from the ingredient list only; it doesn’t say how well it works for you.${src('ingredient list')}`}
+ S.ans=`<div class="ans" role="status"><div style="font-size:11px;color:var(--soft);margin-bottom:4px">You asked: ${esc(q)}</div>${h}</div>`;$('#ans').innerHTML=S.ans}
+function cmp(){bar(S.cmp.length?'Compare · '+CAT[get(S.cmp[0]).cat].toLowerCase():'Compare');
+ if(S.cmp.length<2){const pool=S.cmp.length?P.filter(p=>p.cat===get(S.cmp[0]).cat&&!S.cmp.includes(p.id)):P;
+  $('#app').innerHTML=`<div class="pad"><div class="empty"><b>${S.cmp.length?'Add one more from the same aisle':'Pick 2 or 3 products from one aisle'}</b>Open a product and tap ⇄ Compare.</div><div class="plist">${pool.map(row).join('')}</div></div>`;wire();return}
+ const ps=S.cmp.map(get);const u=ps.every(p=>p.unit===ps[0].unit)?ps[0].unit:'g or ml';
+ const rows=[['Price per 100 '+u,p=>'₹'+Math.round(per100(p)),p=>-per100(p)],['Claims that fully hold',p=>`${held(p)} of ${p.claims.length}`,p=>held(p)/p.claims.length],['Claims it can’t check',p=>cant(p),p=>-cant(p)],['Gaps on the label',p=>p.missing.length,p=>-p.missing.length]];
+ if(ps[0].cat==='food')rows.push(['Sugar per 100 g or ml',p=>p.sugar+' g',p=>-p.sugar]);
+ const best=f=>{const v=ps.map(f);const m=Math.max(...v);return v.map(x=>x===m)};
+ const win=f=>{const b=best(f);return b.every(Boolean)?'all tied':ps[b.indexOf(true)].name.split(' ')[0]};
+ $('#app').innerHTML=`<div class="pad"><div style="overflow-x:auto"><table class="cmp"><thead><tr><th class="rowh"></th>${ps.map(p=>`<th>${pack(p).replace('48px','32px')}<div style="margin-top:4px">${esc(p.name.split(' ')[0])}</div><button class="btn btn-quiet" style="min-height:28px;font-size:11px;padding:0 8px;margin-top:4px" data-rm="${p.id}">Remove</button></th>`).join('')}</tr></thead>
+ <tbody>${rows.map(([l,f,sc])=>{const b=best(sc);return `<tr><th class="rowh" scope="row">${l}</th>${ps.map((p,i)=>`<td class="${b[i]?'best':''}">${f(p)}${b[i]?' <span aria-hidden="true">★</span><span class="sr">(best)</span>':''}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ <p style="font-size:11.5px;color:var(--soft);margin-top:6px">★ and green = best in that row. Prices are per 100 ${u}, because packs come in different sizes.</p>
+ <div class="bottom"><div class="k">The trade-off</div><p>Cheapest per 100 ${u}: <b>${win(p=>-per100(p))}</b>. Most claims that fully hold: <b>${win(p=>held(p)/p.claims.length)}</b>. Fewest gaps on the label: <b>${win(p=>-p.missing.length)}</b>.</p><div class="trade">No single winner is the point. FlipSahi shows the trade-off; you pick what matters to you.</div></div></div>`;
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.cmp=S.cmp.filter(x=>x!==b.dataset.rm);render()});
+}
+const G=[
+ {h:'Numbers',can:true,d:'Checked against the nutrition table, or a percentage printed on the back.',items:[['High protein','At least 20% of calories from protein (demo rule).'],['Zero sugar, sugar-free','Under 0.5 g sugar per 100 g or ml (demo rule).'],['Rich in vitamin C','At least 15 mg per 100 g or ml (demo rule).'],['2% salicylic acid','The % has to be printed on the back too, not only the front.']]},
+ {h:'“Free from” and “contains”',can:true,d:'Checked against the ingredient list, using every name an ingredient goes by. Ingredients are listed from most to least, so where it sits matters.',items:[['Sulphate-free','No sodium lauryl sulfate, sodium laureth sulfate, ammonium lauryl sulfate or other sulphates.'],['Paraben-free','No methylparaben, propylparaben, butylparaben or other parabens.'],['Fragrance-free','No fragrance, parfum or perfume.'],['No added sugar','No sugar, honey, jaggery or syrups added. Sugar from fruit still shows on the label.'],['No phosphates, no palm oil','The named ingredient isn’t in the list.'],['With onion extract, made with ragi','It’s in the list, and how far down.']]},
+ {h:'Claims it can’t check',can:false,d:'They need a test report, or they’re opinions. FlipSahi says so instead of guessing.',items:[['Dermatologist tested, clinically proven','Needs a report that the pack doesn’t show.'],['Boosts immunity, reduces hair fall by 90%','Health and results claims need a study.'],['Natural, guilt-free, power of 100 lemons','Not something anyone can measure.']]}];
+function guide(){bar('Claim guide');
+ $('#app').innerHTML=`<div class="pad"><p style="font-size:var(--t-s);color:var(--ink-2)">What the words on the front should mean, and which ones a back label can prove.</p>
+ ${G.map(g=>`<div class="sec">${g.h} <span class="tag ${g.can?'ok':'mute'}" style="margin-left:4px">${g.can?'Can check':'Can’t check'}</span></div><p style="font-size:12px;color:var(--soft);margin:-2px 0 8px">${g.d}</p>${g.items.map(([t,d])=>`<div class="claim"><div class="q"><b>“${esc(t)}”</b></div><p class="why">${esc(d)}</p></div>`).join('')}`).join('')}
+ <p class="saveline">Demo rules are placeholders. The food (FSSAI) and cosmetics labelling rules are to be confirmed before launch.</p></div>`}
+function savedV(){bar('Saved');const ps=saved.map(get).filter(Boolean);
+ $('#app').innerHTML=`<div class="pad">${ps.length?`<div class="plist">${ps.map(row).join('')}</div><p class="saveline">Saved on this phone only.</p>`:'<div class="empty"><b>Nothing saved yet</b>Tap ♡ Save on a product you buy often, so you can check it again in the shop.</div>'}</div>`;wire()}
+render();
+</script>
+</body></html>

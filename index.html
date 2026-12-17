@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skanda Prabhakar · UI/UX</title>
+<meta name="claude:search" content="A UI/UX design portfolio: WhatsApp @where, a group feature concept for picking a fair place to meet, with a tappable phone prototype, a case study and the decisions behind it.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<script src="shared/stories.js"></script>
+<style>
+:root{--red:#1d2124;--red-deep:#0b0d0e}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.draft{background:#fff3c4;color:#5a4400;font-size:13px;padding:8px 16px;text-align:center;border-bottom:1px solid #ecd98a}
+.ph{background:var(--warn-soft);color:var(--warn);font-weight:700;border-radius:4px;padding:0 4px}
+
+
+/* ---------- home ---------- */
+nav.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px}
+nav.top .me{font:700 19px var(--f-display);text-decoration:none}
+nav.top .me i{font-style:normal;color:var(--thread)}
+nav.top .links{display:flex;gap:16px;font-size:var(--t-s);font-weight:600;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav.top .links a{text-decoration:none}
+nav.top .links button{background:none;border:1.5px solid var(--thread);color:var(--thread);border-radius:999px;padding:5px 12px;font-weight:600;font-size:var(--t-s)}
+@media(max-width:560px){nav.top .links .hide-s{display:none}}
+.hero{padding-block:40px 30px}
+.hero .k{font:600 var(--t-xs) var(--f-body);text-transform:uppercase;letter-spacing:.09em;color:var(--thread)}
+.hero h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 18px;max-width:15ch}
+.hero h1 .hand{font:600 1.05em/1 var(--f-hand);color:var(--thread);letter-spacing:0}
+.hero p{font-size:var(--t-l);color:var(--ink-2);max-width:58ch}
+.hero .opener{font:600 clamp(24px,3vw,34px)/1.25 var(--f-display);color:var(--ink);max-width:30ch;margin-top:14px;letter-spacing:-.015em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn-red{background:var(--thread);color:#fff}
+.btn-red:hover{background:#a82a31}
+.proof{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:var(--t-s);color:var(--ink-2)}
+.proof b{font:700 22px var(--f-display);color:var(--ink);display:block}
+h2.sec{font-size:var(--t-2xl);margin:56px 0 6px}
+.sec-lead{color:var(--ink-2);margin-bottom:18px;max-width:62ch}
+/* why band: the red thread, full width */
+.band{background:linear-gradient(135deg,#1d2124,#0b0d0e);color:#fff;margin-top:28px}
+.band .wrap{padding-block:34px}
+.band h2{font-size:var(--t-xl);margin-bottom:4px}
+.band .l{opacity:.85;font-size:var(--t-s);margin-bottom:18px}
+.whys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.whys{grid-template-columns:minmax(0,1fr)}}
+.whys .w{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;text-decoration:none;color:#fff}
+.whys .w:hover{background:rgba(255,255,255,.14)}
+.whys .w small{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.whys .w b{display:block;font:700 18px var(--f-display);margin:2px 0}
+.whys .w p{font-size:13px;line-height:1.4;opacity:.92}
+.whys .w .src{font-size:11.5px;opacity:.65;margin-top:4px}
+.whys .ph{background:rgba(255,227,154,.2);color:#ffe39a}
+/* project cards: two projects, three layers — skim, try, go deeper */
+.work{display:flex;flex-direction:column;gap:22px}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden;border-top:4px solid var(--brand)}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj .txt{padding:26px;align-self:center}
+.proj .n{font:600 var(--t-xs) var(--f-body);color:var(--thread);letter-spacing:.08em;text-transform:uppercase}
+.proj h3{font-size:clamp(24px,3vw,32px);margin:8px 0 14px}
+.skim{display:grid;gap:8px;margin-bottom:16px}
+.skim div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:var(--t-s);color:var(--ink-2)}
+.skim div span{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding-top:2px}
+.go{display:flex;gap:8px;flex-wrap:wrap}
+.proj .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px;margin-top:4px}.proj .go .btn{justify-content:center}.proj .go .btn:only-child{grid-column:1/2}
+.deeper{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:14px;font-size:var(--t-s);align-items:center}
+.deeper .lbl{color:var(--soft);font-weight:600}
+.deeper a{font-weight:600;color:var(--thread);text-decoration:none;border-bottom:1.5px solid currentColor}
+.deeper .off{color:var(--soft);border-bottom:1.5px dashed var(--soft)}
+.vis{background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px}
+.mock{background:var(--card);border-radius:18px;box-shadow:var(--shadow);width:min(100%,330px);padding:16px;font-size:13px}
+.mock .dark{background:#1c2340;color:#fff;border-radius:12px;padding:12px}
+.mock .dark .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.mock .dark .b{font:700 21px/1.15 var(--f-display);margin:4px 0}
+.mock .row{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:8px}
+.mock .clock{font:700 24px var(--f-display);color:var(--ok)}
+.proj .one{font-size:var(--t-m);color:var(--ink-2);margin-bottom:8px;max-width:52ch}
+.proj .res1{font-size:var(--t-s);color:var(--ink-2);margin-bottom:16px;max-width:52ch}.proj .res1 b{color:var(--ink)}
+.pdev{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pdev .bez{background:#17191b;border-radius:34px;padding:8px;box-shadow:0 20px 50px -24px rgba(0,0,0,.45)}
+.pdev .clip{overflow:hidden;border-radius:27px;background:var(--card)}
+.pdev iframe{border:0;transform-origin:0 0;display:block}
+.pdev small{color:var(--soft);font-size:12px}
+.qrbox{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px 10px 10px;box-shadow:var(--shadow);width:min(100%,330px)}
+.qrbox .q{width:84px;height:84px;flex:none;display:grid;place-items:center}
+.qrbox .q img,.qrbox .q canvas{width:84px!important;height:84px!important}
+.qrbox b{font:600 14px var(--f-display);display:block}
+.qrbox small{color:var(--soft);font-size:12px;line-height:1.35;display:block}
+.qr-off{font-size:10.5px;line-height:1.3;color:var(--soft);text-align:center;border:1.5px dashed var(--line);border-radius:8px;padding:6px;width:84px;height:84px;display:grid;place-items:center}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+.how .card{padding:18px;border-top:3px solid var(--thread)}.how b{font:600 var(--t-l) var(--f-display);display:block;margin-bottom:6px}.how p{font-size:var(--t-s);color:var(--ink-2)}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{color:var(--ink-2);max-width:62ch;font-size:var(--t-l)}
+.contact{padding:20px}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:10px 0 0;font-size:var(--t-s)}
+.contact dt{color:var(--soft)}.contact dd{margin:0;font-weight:600}
+footer{padding-block:48px 64px;color:var(--soft);font-size:var(--t-s)}
+.soon{border:2px dashed var(--brand,#b5541c);background:var(--brand-soft,#fbeee4);border-radius:28px;width:min(260px,100%);aspect-ratio:9/16;display:grid;align-content:center;gap:8px;padding:20px;text-align:center;margin:0 auto}.soon b{font:700 var(--t-l) var(--f-display);color:var(--brand,#b5541c)}.soon small{color:var(--ink-2)}
+
+/* ---------- dark home, 13 Dec: black page; each project card is its own "plate" ---------- */
+:root{color-scheme:dark;--paper:#0b0c0d;--card:#151719;--ink:#f3f1ec;--ink-2:#c4c7c9;--soft:#8d9396;--line:#2a2d30;--wash:#1d2023;--thread:#f3f1ec;
+ --warn:#ffd37a;--warn-soft:rgba(255,211,122,.14);--ok:#7fe0a8;--ok-soft:rgba(127,224,168,.14);--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -20px rgba(0,0,0,.8);--focus:#9ec5ff}
+body{background:var(--paper);color:var(--ink)}
+.draft{background:#2a2410;color:#ffe39a;border-bottom-color:#4a3f17}
+.btn-red{background:#f3f1ec;color:#0b0c0d}.btn-red:hover{background:#d9d6d0}
+.btn-ghost{border-color:#3a3e42;color:var(--ink)}.btn-ghost:hover{background:#1d2023}
+.hero h1 .hand{color:#f3f1ec}
+.band{background:#111315;border-block:1px solid var(--line)}
+.whys .w{background:#16181b;border-color:#2a2d30;border-left:4px solid var(--brand)}
+.whys .w[data-brand="wa"]{--brand:#25d366}.whys .w[data-brand="jh"]{--brand:#b48cff}
+.how .card{border-top-color:#3a3e42}
+footer a{color:var(--ink-2)}
+
+/* WhatsApp card: a piece of whatsapp.com dropped onto the dark page (cream, mint, green pills, Inter Tight) */
+.proj[data-brand="wa"]{--card:#f7ecdd;--ink:#111b21;--ink-2:#1c1e21;--soft:#5e5e5e;--line:#cdd0d5;--brand:#25d366;--brand-ink:#111b21;--brand-soft:#d9fdd3;--warn:#8a5a00;--warn-soft:#fff0c8;
+ background:#f7ecdd;color:#111b21;border:0;border-radius:32px;box-shadow:none}
+.proj[data-brand="wa"] .n{color:#103928}
+.proj[data-brand="wa"] h3{font:400 clamp(28px,3.4vw,40px)/1.08 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.02em;color:#111b21}
+.proj[data-brand="wa"] .btn{border-radius:25px;border:1px solid #111b21;font-weight:500}
+.proj[data-brand="wa"] .btn-primary{background:#25d366;color:#111b21}.proj[data-brand="wa"] .btn-primary:hover{background:#43cd66}
+.proj[data-brand="wa"] .btn-ghost{background:transparent;color:#111b21}.proj[data-brand="wa"] .btn-ghost:hover{background:#fff}
+.proj[data-brand="wa"] .deeper .off{color:#5e5e5e;border-color:#5e5e5e}
+.proj[data-brand="wa"] .vis{background:#25d366}
+.proj[data-brand="wa"] .pdev .bez{background:#111b21}
+.proj[data-brand="wa"] .qrbox{background:#fff;border-radius:24px;box-shadow:none}
+.proj[data-brand="wa"] .pdev small{color:#103928}
+
+/* Jharokha card: same layout as before, only the colour changes (purple) */
+.proj[data-brand="jh"]{--card:#f7ecdd;--ink:#1f1430;--ink-2:#2c2140;--soft:#6b5f7a;--line:#d9cbe8;--brand:#b48cff;--brand-ink:#1f1430;--brand-soft:#e6dcff;--warn:#8a5a00;--warn-soft:#fff0c8;color:#1f1430;border:0;border-top:0}
+.proj[data-brand="jh"] .n{color:#5b3d8f}
+.proj[data-brand="jh"] h3{color:#1f1430}
+.proj[data-brand="jh"] .btn{border-radius:25px;border:1px solid #1f1430;font-weight:500}
+.proj[data-brand="jh"] .btn-primary{background:#b48cff;color:#1f1430}
+.proj[data-brand="jh"] .btn-ghost{background:transparent;color:#1f1430}.proj[data-brand="jh"] .btn-ghost:hover{background:#fff}
+.proj[data-brand="jh"] .vis{background:#e6dcff}
+.proj[data-brand="jh"] .pdev .bez{background:#1f1430}
+.proj[data-brand="jh"] .qrbox{background:#fff;border-radius:24px;box-shadow:none}
+.proj[data-brand="jh"] .pdev small{color:#3d2a5c}
+.proj[data-brand="jh"] .btn-primary:hover{background:#c7a8ff}
+.proj[data-brand="jh"] .ph,.proj[data-brand="wa"] .ph{color:var(--warn);background:var(--warn-soft)}
+
+/* ---------- 14 Dec rebuild: grain page, big-name hero, clean cards, contact footer ---------- */
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#0b0c0d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;opacity:1}
+body{background:transparent}
+html{background:#0b0c0d}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(11,12,13,.93)}
+.hero{padding-block:clamp(48px,9vh,96px) clamp(40px,7vh,72px)}
+.hero .hey{font:500 clamp(20px,2.4vw,28px)/1.2 var(--f-body);color:var(--soft);margin:0;max-width:none}
+.hero .name{font:700 clamp(52px,9.5vw,124px)/.95 var(--f-display);letter-spacing:-.045em;margin:10px 0 18px;max-width:none;color:var(--ink)}
+.hero .role{font:500 clamp(18px,2vw,24px)/1.35 var(--f-body);color:var(--ink-2);margin:0;max-width:none}
+.hero .made{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(28px,5vh,48px);font:600 clamp(17px,1.6vw,20px) var(--f-body);color:var(--ink);text-decoration:none;border-bottom:1.5px solid #3a3e42;padding-bottom:6px;transition:border-color .2s}
+.hero .made:hover{border-color:var(--ink)}
+.hero .made span{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.hero .made:hover span{transform:translateY(3px)}
+.work{gap:28px}
+.proj{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border-radius:32px!important;border:0!important;box-shadow:none!important;position:relative}
+.proj .txt{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(28px,4vw,52px);padding-top:clamp(92px,9vw,120px)}
+.proj h3{margin:0;max-width:16ch}
+.proj[data-brand="jh"] h3{font:400 clamp(28px,3.4vw,40px)/1.08 var(--f-display);letter-spacing:-.02em}
+.proj .go{max-width:none;margin:0}
+.proj .go .btn{min-height:52px;font-size:16px;white-space:nowrap;padding-inline:14px}
+/* press motion from whatsapp.com (Skanda's recording): a dark dome rises from the bottom, the label rolls up to white; on release the dome sinks and the label fades back */
+.proj .go .btn{position:relative;overflow:hidden;isolation:isolate;--dk:#111b21}
+.proj[data-brand="jh"] .go .btn{--dk:#1f1430}
+.proj .go .btn .dome{position:absolute;left:-12%;width:124%;top:100%;height:260%;border-radius:50%;background:var(--dk);z-index:-1;pointer-events:none;transition:transform .3s cubic-bezier(.45,0,.35,1)}
+.proj .go .btn.hov .dome{transform:translateY(-67.5%);transition:transform .34s cubic-bezier(.45,0,.2,1)}
+.proj .go .btn .tr{transition:transform 0s,opacity .38s cubic-bezier(.33,0,.2,1) .22s}
+.proj .go .btn.hov .tr{transform:translateY(-1.3em);transition:transform .34s cubic-bezier(.45,0,.2,1)}
+/* 15 Dec, from Skanda's download-button recording: label never moves, it cross-fades; on leave the dark dome keeps rising out the top so the colour comes back up from below */
+.proj .go .btn .tr,.proj .go .btn.hov .tr{transform:none!important;transition:none}.proj .go .btn .rl .tr{display:grid!important}
+.proj .go .btn .rl .tr i{grid-area:1/1}
+.proj .go .btn .tr i:first-child{transition:opacity .16s ease-in}
+.proj .go .btn.hov .tr i:first-child{opacity:0;transition:opacity .12s ease-in}
+.proj .go .btn .tr i+i{opacity:0;transition:opacity .18s ease-out}
+.proj .go .btn.hov .tr i+i{opacity:1;transition:opacity .24s ease-out .14s}
+.proj .go .btn.lv .dome{transform:translateY(-175%);transition:transform .36s cubic-bezier(.45,0,.2,1)}
+.proj .go .btn.lv .tr i:first-child{opacity:1;transition:opacity .24s ease-out .12s}
+.proj .go .btn.rs .dome{transition:none!important}
+@media(prefers-reduced-motion:reduce){.proj .go .btn .dome,.proj .go .btn .tr{transition:none!important}}
+.proj .go .btn .rl{display:block;overflow:hidden;height:1.3em;line-height:1.3em}
+.proj .go .btn .rl .tr,.proj .go .btn .rl i{display:block;font-style:normal}.proj .go .btn .rl i+i{color:#fff}
+.proj[data-brand] .go .btn-ghost:hover{background:transparent}
+.proj[data-brand="wa"] .go .btn-primary:hover{background:#25d366}.proj[data-brand="jh"] .go .btn-primary:hover{background:#b48cff}
+.proj .scan{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px;border-radius:20px;background:rgba(255,255,255,.7)}
+.proj .scan .q{width:64px;height:64px;flex:none;display:grid;place-items:center}
+.proj .scan .q img,.proj .scan .q canvas{width:64px!important;height:64px!important}
+.proj .scan p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.proj .vis{position:relative;overflow:hidden;display:grid;place-items:center;padding:44px 24px}
+.proj .pdev{display:block;width:max-content;margin:0 auto}
+.proj .pdev .bez{padding:9px;border-radius:44px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.proj .pdev .clip{border-radius:35px;clip-path:inset(0 round 35px);isolation:isolate}
+.proj .pdev .bez{overflow:hidden;clip-path:inset(0 round 44px)}
+.ribbon{position:absolute;top:53px;left:-52px;width:240px;height:30px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transform:rotate(-45deg);background:#e5484d;color:#fff;text-align:center;font:800 12px/1 "Geist","Inter",sans-serif;letter-spacing:0;text-indent:0;text-transform:none;padding:9px 0;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);z-index:2;pointer-events:none}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr);min-height:0}.proj .vis{order:-1;padding:56px 20px 40px}.proj .txt{gap:24px;padding-top:28px}}
+@media(max-width:480px){.proj .go{grid-template-columns:minmax(0,1fr)}.proj .scan{display:none}.ribbon{top:47px;left:-50px;width:220px;height:26px;font-size:11px;padding:0}.proj .vis{padding-top:104px}}
+.contactbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;padding:32px 0 64px;border-top:1px solid #2a2d30;margin-top:72px}
+.contactbar h2{font:700 clamp(22px,2.6vw,30px)/1.15 var(--f-display);margin:0;letter-spacing:-.02em}
+.contactbar .open{color:var(--soft);margin:6px 0 0;font-size:15px}
+.contactbar .ways{display:flex;flex-wrap:wrap;gap:10px}
+.cpy{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid #3a3e42;background:transparent;color:var(--ink);font:500 15px var(--f-body);cursor:pointer}
+.cpy:hover{background:#1d2023}.cpy small{color:var(--soft);font-size:13px}
+@media(max-width:700px){.contactbar{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:8px 56px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,12,13,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.06);padding-top:env(safe-area-inset-top,0px)}
+.topbar nav.top{margin:0;padding-block:16px}
+#workList{scroll-margin-top:102px}#contact{scroll-margin-top:84px}
+</style><style id="vt">@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .3s cubic-bezier(.7,0,.84,0) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.16,1,.3,1) both}
+html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-d}
+html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-d}
+@keyframes vt-out{to{transform:translateY(-48px);opacity:0}}
+@keyframes vt-in{from{transform:translateY(72px);opacity:0}}
+@keyframes vt-out-d{to{transform:translateY(48px);opacity:0}}
+@keyframes vt-in-d{from{transform:translateY(-72px);opacity:0}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html{scroll-behavior:auto}}
+</style><script>addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const a=window.navigation&&navigation.activation;if(/(\/index\.html|\/)$/.test(location.pathname)||(a&&a.navigationType==='traverse'))e.viewTransition.types.add('back')})</script>
+<style>/* hero C in Geist (user pick, 14 Dec) */
+:root{--f-display:"Geist","Inter",system-ui,sans-serif}
+.hero .say{font:500 clamp(34px,5.2vw,64px)/1.08 var(--f-display);letter-spacing:-.035em;color:#7d8387;margin:0;max-width:20ch;text-wrap:balance}
+.hero .say b{color:#f3f1ec;font-weight:600}
+/* round dots for ! , . (the face's own are square); the real characters stay underneath for copy and screen readers */
+.hero .say .nw{white-space:nowrap}
+.proj .go .btn b,.proj .scan p b{font-weight:700}
+.hero .say .rp{display:inline-block;position:relative;height:0;vertical-align:baseline;--pc:#7d8387;--d:.128em}
+.hero .say .rp i{position:absolute;left:0;bottom:-.02em;color:transparent;font-style:normal}
+.hero .say .rp:after{content:"";position:absolute;bottom:0;width:var(--d);height:var(--d);border-radius:50%;background:var(--pc)}
+.hero .say .ex{width:.26em;margin-left:.05em}
+.hero .say .ex:after{left:.054em}
+.hero .say .ex i{color:var(--pc);left:0;bottom:-.187em;clip-path:inset(0 0 .38em 0)}/* the font's own stem (sharp top); its square dot is clipped off and the round one drawn */
+.hero .say .cm{width:.2em}
+.hero .say .cm:after{left:.02em}
+.hero .say .cm:before{content:"";position:absolute;left:0;bottom:-.173em;width:.2em;height:.213em;background:var(--pc);clip-path:polygon(.087em 0,.146em 0,.14em .05em,.078em .213em,.022em .213em,.075em .04em)}/* round head like the full stop + the font's slanted tail */
+.hero .say .dt{width:.2em;margin-left:.045em}
+.hero .say .dt:after{left:.02em}
+
+.topbar .me{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em}
+</style>
+<style id="align">
+@media(min-width:861px){.proj{--pad:clamp(28px,4vw,52px)}.proj .txt{justify-content:center;gap:32px;padding:64px var(--pad)}.proj .txt .go{margin-top:8px}.proj .vis{place-items:center;padding:56px 24px}}
+.proj h3 b{font-weight:700}
+.proj .scan{background:transparent!important;border:0;box-sizing:border-box;height:auto;margin-top:28px;border-radius:0;padding:0;gap:18px;justify-content:center}.proj .scan p{text-align:center}.proj .scan .q{width:86px;height:86px}.proj .scan .q img,.proj .scan .q canvas,.proj .scan .q svg{width:86px!important;height:86px!important}.proj .scan p{font-size:16px}
+.proj[data-brand="wa"] .txt,.proj[data-brand="wa"] .txt *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,"Segoe UI",Roboto,Arial,sans-serif!important}.proj[data-brand="wa"] .ttl h3{letter-spacing:-.025em}.proj[data-brand="wa"] .ttl .sub{letter-spacing:-.005em;text-wrap:balance}.proj .ttl{text-align:center}.proj .ttl h3{margin-inline:auto;max-width:none}.proj .ttl .sub{margin-inline:auto!important;margin:14px 0 0;font:400 clamp(18px,1.7vw,22px)/1.4 var(--f-display);color:#4a4f53;max-width:24ch;text-wrap:pretty}
+#workList:focus,#contact:focus{outline:none}
+@media(max-width:480px){nav.top .me,nav.top .links a{white-space:nowrap}nav.top .links{flex-wrap:nowrap;gap:12px;font-size:13px}nav.top .me{font-size:15px}}
+.contactbar .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cpy{position:relative;justify-content:center}
+.cpy::after{content:"Copied \2713";position:absolute;inset:-1px;display:grid;place-items:center;border-radius:inherit;background:#1d2023;border:1px solid #3a3e42;color:var(--ink);font:500 15px var(--f-body);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.cpy.ok::after{opacity:1}
+.cpy{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lb ci" "vl ci";align-items:center;row-gap:3px;column-gap:16px;text-align:left;min-height:68px;padding:12px 22px 12px 26px!important;justify-content:stretch!important}
+.cpy .lb{grid-area:lb;font-size:12.5px;color:var(--soft);letter-spacing:.02em}
+.cpy small{grid-area:vl;font-size:15.5px!important;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpy .ci{grid-area:ci;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.55;transition:opacity .2s}
+.cpy:hover .ci{opacity:1}
+@media(max-width:480px){.contactbar .ways{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.cpy{justify-content:space-between}.cpy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cpy .pre{display:none}}
+@media(max-width:380px){nav.top .links{gap:10px;font-size:12px}nav.top .me{font-size:14px}}
+</style>
+</head>
+<body>
+
+
+<div class="topbar"><div class="wrap"><nav class="top" aria-label="Main"><a class="me" href="#">Skanda Prabhakar</a><div class="links"><a href="#workList">Case studies</a><a href="#contact">Contact</a><a href="resume.pdf">Resume</a></div></nav></div></div>
+<div class="wrap">
+<header class="hero">
+<h1 class="say"><span class="nw">Hey<span class="rp ex"><i>!</i></span></span> I'm <span class="nw"><b>Skanda Prabhakar</b><span class="rp cm"><i>,</i></span></span> a&nbsp;UI/UX &amp; product designer in my final year of <span class="nw">CSE<span class="rp dt"><i>.</i></span></span></h1>
+<a class="made" href="#workList">View case studies <span aria-hidden="true">↓</span></a>
+</header>
+</div>
+
+
+<div class="wrap">
+<div class="work" id="workList"></div>
+
+
+<section class="contactbar" id="contact" aria-label="Contact">
+ <div><h2>Contact</h2></div>
+ <div class="ways"><button class="cpy" type="button" data-copy="skandaprabhakar22@gmail.com" aria-label="Copy email"><span class="lb">Email</span><small>skandaprabhakar22@gmail.com</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><button class="cpy" type="button" data-copy="https://www.linkedin.com/in/skanda-prabhakar-62241b37a" aria-label="Copy LinkedIn link"><span class="lb">LinkedIn</span><small>in/skanda-prabhakar-62241b37a</small><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
+</section>
+</div>
+
+<script>
+(function(){
+const S=window.STORIES, O=window.STORY_ORDER;
+const ph=s=>String(s).replace(/\[(X|N|X%|X min|N\/5|N)\]/g,'<span class="ph">[$1]</span>');
+
+// project cards
+document.getElementById('workList').innerHTML=O.map(k=>{const p=S[k];return `<article class="card proj" data-brand="${p.brand}" id="p-${k}"><div class="ribbon">Concept by Skanda</div>
+ <div class="txt">${p.sub?`<div class="ttl"><h3>${p.name.replace('@where','<b>@where</b>')}</h3><p class="sub">${p.title}.</p></div>`:`<h3>${p.name.replace('@where','<b>@where</b>')}: ${p.title.charAt(0).toLowerCase()+p.title.slice(1)}</h3>`}
+  <div><div class="go"><a class="btn btn-primary" href="${p.work}">Read the case study</a><a class="btn btn-ghost" href="${p.proto}">Try ${p.name.includes('@where')?'<b>@where</b>':p.name}</a><a class="btn btn-ghost" href="work/${k}-deck.html">Skim the highlights</a></div>
+  <div class="scan"><div class="q" data-qr="${p.proto}" data-qr-light="transparent"></div><p>Scan to try ${p.name.includes('@where')?'<b>@where</b>':p.name}<br>on your phone</p></div></div></div>
+ <div class="vis"><div class="pdev"><div class="bez"><div class="clip"><iframe src="${p.proto}" title="${p.name}: live prototype" loading="lazy"></iframe></div></div></div></div></article>`}).join('');
+function fitCards(){document.querySelectorAll('.pdev .clip').forEach(c=>{const f=c.querySelector('iframe');const big=/proto\/where\//.test(f.getAttribute('src')||''),FW=big?440:390,FH=big?956:844;const w=Math.min(270,c.closest('.vis').clientWidth-48);const sc=w/FW;f.style.width=FW+'px';f.style.height=FH+'px';f.style.transform=`scale(${sc})`;c.style.width=FW*sc+'px';c.style.height=Math.round(FH*sc)+'px'})}
+// inside the card the phone has its own Concept tag, so hide the prototype's text banner there
+document.querySelectorAll('.pdev iframe').forEach(f=>f.addEventListener('load',()=>{try{f.contentDocument.documentElement.classList.add('embed');f.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.copy;const done=()=>{b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1400)};const pick=()=>{const r=document.createRange();r.selectNodeContents(b.querySelector('small'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,pick);else pick()}));
+fitCards();addEventListener('resize',fitCards);
+document.querySelectorAll('[data-qr]').forEach(el=>drawQR(el,el.dataset.qr));
+// card buttons: dark dome rises, label cross-fades; on leave the dome exits upward (Skanda's download-button recording, 15 Dec).
+// CSS transitions (not stacked animations) so a quick in/out reverses from wherever it is and can't get stuck half-rolled.
+(()=>{document.querySelectorAll('.proj .go .btn').forEach(b=>{const t=b.innerHTML;b.innerHTML=`<span class="dome" aria-hidden="true"></span><span class="rl"><span class="tr"><i>${t}</i><i aria-hidden="true">${t}</i></span></span>`;
+ const into=()=>{clearTimeout(b._lv);if(b.classList.contains('lv')){b.classList.remove('lv');b.classList.add('rs');void b.offsetWidth;b.classList.remove('rs')}b.classList.add('hov')};
+ const out=()=>{if(!b.classList.contains('hov'))return;b.classList.remove('hov');b.classList.add('lv');clearTimeout(b._lv);b._lv=setTimeout(()=>{b.classList.add('rs');b.classList.remove('lv');void b.offsetWidth;b.classList.remove('rs')},400)};
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')into()});b.addEventListener('pointerleave',out);
+ b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')into()});b.addEventListener('pointercancel',out);
+ b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))into()});b.addEventListener('blur',out);
+ addEventListener('pageshow',()=>{b.classList.remove('hov','rs','lv')})})})();
+
+window.introStop=()=>{}; // kept so the build-log snapshot script still runs
+})();
+</script>
+<script id="velvet">
+// Velvety in-page scroll: soft start, long gentle landing; off for reduced motion.
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
+const ease=t=>1-Math.pow(1-t,4); // ease-out quart: moves on the first frame, long soft landing
+const stop=()=>{cancelAnimationFrame(raf);raf=0};
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const id=a.getAttribute('href').slice(1),el=id?document.getElementById(id):null;if(id&&!el)return;e.preventDefault();
+ const m=el?parseFloat(getComputedStyle(el).scrollMarginTop)||0:0;
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const to=Math.max(0,Math.min(max,el?el.getBoundingClientRect().top+scrollY-m:0)),from=scrollY,d=to-from;
+ const go=y=>window.scrollTo({top:y,behavior:'instant'});
+ const done=()=>{if(el){if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}};
+ if(rm.matches||Math.abs(d)<2){go(to);done();return}
+ const dur=Math.min(1100,Math.max(700,450+Math.abs(d)*.35)),t0=performance.now();stop();
+ const step=now=>{const t=Math.min(1,(now-t0)/dur);go(from+d*ease(t));if(t<1)raf=requestAnimationFrame(step);else{raf=0;done()}};
+ raf=requestAnimationFrame(step)});})();
+</script>
+<script>
+// "Case studies" lands with the same gap under the header as between the two project cards
+(function(){const w=document.getElementById('workList'),t=document.querySelector('.topbar');if(!w||!t)return;
+ const set=()=>{w.style.scrollMarginTop=(t.getBoundingClientRect().height+(parseFloat(getComputedStyle(w).rowGap)||0))+'px'};
+ set();addEventListener('resize',set);document.fonts&&document.fonts.ready.then(set)})();
+</script>
+</body></html>

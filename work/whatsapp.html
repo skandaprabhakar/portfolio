@@ -1,0 +1,302 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WhatsApp @where · Skanda Prabhakar</title>
+<!-- WhatsApp @where case study (renamed from @plan on 13 Dec), SKELETON in whatsapp.com's visual language (13 Dec 2026).
+     Colours and sizes read from whatsapp.com's own CSS: cream #FCF5EB, mint #D9FDD3, green #25D366, ink #111B21 / #1C1E21, deep green #103928, pill buttons 25px.
+     WhatsApp's brand font is WhatsApp Sans (Meta-owned, not free to use). User chose SF Pro (San Francisco), the iOS system font WhatsApp uses in chats, for this page and the prototype. Loaded as the system font, never embedded: Apple devices show SF Pro, others fall back to Helvetica/Segoe/Roboto. No WhatsApp logo: the nav carries Skanda's name and the concept line, so it can't pass as an official Meta page.
+     Order and rules: UX Anudeep's PDF guide + videos (anudeep-transcripts/notes/RULES.txt, section K).
+     Status: Real = from the decision log or a source. Draft = Claude's words, rewrite. Empty = needs Skanda or a test. -->
+<style>
+:root{color-scheme:light;--cream:#f7ecdd;--mint:#d9fdd3;--mint2:#e6ffda;--g:#25d366;--g2:#43cd66;--deep:#103928;--ink:#111b21;--ink2:#1c1e21;--soft:#5e5e5e;--line:#111b21;--hair:#cdd0d5;--ok:#0f7a3c;--dr:#8a5a00;--no:#b3261e;
+ --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,"Segoe UI",Roboto,Arial,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--cream);color:var(--ink2);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.in{margin-left:clamp(0px,16vw,260px)}
+/* builder bar */
+.bb{background:var(--ink);color:#fff;font-size:12.5px}
+.bb .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-block:7px}
+.bb .k{display:inline-flex;gap:6px;align-items:center}.bb .k i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.bb .ok i{background:#6fd19f}.bb .dr i{background:#f2c45a}.bb .no i{background:#ff8a80}
+.bb b{font-weight:600}.bb label{margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer}
+/* nav, like whatsapp.com */
+.nav{position:sticky;top:0;z-index:30;background:var(--cream);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.me{font:600 17px/1 var(--fd);text-decoration:none;color:var(--ink);white-space:nowrap}.me span{color:#1daa61}
+.links{display:flex;gap:22px;margin:0 auto;font-size:13.5px}.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:25px;padding:9px 18px;font:500 13.5px/1 var(--f);text-decoration:none;border:1px solid var(--ink);white-space:nowrap}
+.btn.o{background:transparent}.btn.p{background:var(--g);color:var(--ink)}
+.btn.o:hover{background:#fff}.btn.p:hover{background:var(--g2)}
+.concept{font-size:12.5px;color:var(--soft);padding:10px 0;border-bottom:1px solid var(--hair)}
+/* sections */
+.sec{padding:84px 0 72px}
+.sec.mint{background:var(--mint)}.sec.white{background:#fff}.sec.cream{background:var(--cream)}
+.sec.round{border-radius:0 0 40px 40px}
+.lab{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:12px}
+.num{font:600 11.5px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);border-radius:25px;padding:6px 10px}
+.st{font:600 11px/1 var(--f);letter-spacing:.05em;text-transform:uppercase;border-radius:25px;padding:6px 10px}
+.st.ok{background:#c9f2d4;color:var(--ok)}.st.dr{background:#fff0c8;color:var(--dr)}.st.no{background:#ffe1de;color:var(--no)}
+.how{font-size:13px;color:var(--soft);max-width:78ch;margin:0 0 22px}.how b{color:var(--ink2);font-weight:600}
+body.clean .lab,body.clean .how,body.clean .builder{display:none}
+.kick{font:500 13px/1.4 var(--f);color:var(--deep);margin-bottom:14px}
+h1{font:400 clamp(38px,5.2vw,68px)/1.04 var(--fd);letter-spacing:-.025em;margin:0 0 22px;color:var(--ink);max-width:16ch}
+h2{font:400 clamp(32px,3.8vw,48px)/1.08 var(--fd);letter-spacing:-.02em;margin:0 0 18px;color:var(--ink);max-width:20ch}
+h3{font:500 19px/1.3 var(--fd);margin:34px 0 12px;color:var(--ink)}
+h1,h2,h3{text-wrap:balance}
+p{max-width:62ch;margin:0 0 12px;text-wrap:pretty}
+.lead{font-size:18px;max-width:46ch}
+.u{text-decoration:underline;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:5px;font-weight:500;font-size:14px}
+.ph{background:#ffe1de;color:var(--no);font-weight:600;border-radius:4px;padding:0 4px}
+.empty{border:1.5px dashed #d79a94;background:#fff6f5;color:#6b2420;border-radius:20px;padding:18px 20px;font-size:14.5px;max-width:760px}
+.empty b{display:block;font:500 17px/1.3 var(--fd);margin-bottom:4px;color:var(--no)}
+.empty ul{margin:6px 0 0;padding-left:18px}.empty li{margin:3px 0}
+.note{border:1.5px dashed #d6b35a;background:#fffaf0;border-radius:20px;padding:16px 18px;font-size:14.5px;max-width:560px;margin-top:22px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px;max-width:460px}.cta .btn{justify-content:center;padding-block:13px}
+.dev{width:300px}.bez{border:10px solid var(--ink);border-radius:42px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(16,57,40,.18)}.clip{overflow:hidden;position:relative}
+.dev iframe{border:0;transform-origin:0 0;display:block}.dev small{display:block;text-align:center;margin-top:12px}
+/* fact rows (like their feature list) */
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:6px}
+.facts div{padding:14px 16px 14px 0;font-size:14.5px;border-bottom:1px solid var(--line)}
+.facts b{display:block;font:600 11.5px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin-bottom:8px}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.proof div{background:#fff;border-radius:24px;padding:22px 24px;font-size:15px}
+.proof b{display:block;font:500 20px/1.25 var(--fd);margin-bottom:8px;color:var(--ink)}
+/* journey carousel, like "Keep the conversation going" cards */
+.carhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}.arrows button{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:16px;cursor:pointer;color:var(--ink)}
+.arrows button:hover{background:#fff}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(250px,26vw,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 8px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.tile{scroll-snap-align:start;background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tile .top{background:var(--g);height:300px;display:grid;place-items:center}
+.tile .ph2{width:128px;height:262px;border:6px solid var(--ink);border-radius:24px;background:var(--cream);display:grid;place-items:center;text-align:center;font:500 11.5px/1.3 var(--f);color:var(--soft);padding:8px}
+.tile .bot{padding:18px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:14px}
+.tile .bot b{font:500 20px/1.2 var(--fd);color:var(--ink)}
+.tile .bot i{font-style:normal;color:var(--soft);font-size:13px}
+/* decision rows, like their accordion list */
+.funnel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:13.5px}
+.funnel span{border:1px solid var(--ink);border-radius:25px;padding:6px 12px}.funnel em{font-style:normal}
+.rows{border-top:1px solid var(--line);max-width:760px}
+.rows details{border-bottom:1px solid var(--line)}
+.rows summary{list-style:none;cursor:pointer;padding:18px 0;font:400 19px/1.3 var(--fd);color:var(--ink);display:flex;justify-content:space-between;gap:16px}
+.rows summary::-webkit-details-marker{display:none}.rows summary::after{content:"›";font-size:22px;transform:rotate(90deg);transition:transform .2s}
+.rows details[open] summary::after{transform:rotate(-90deg)}
+.rows .body{padding:0 0 18px;font-size:15px;color:#3b4a54}.rows .body p{max-width:70ch}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:22px;max-width:900px}
+.six div{border:1px dashed var(--ink);border-radius:16px;padding:10px;font-size:12.5px;color:var(--soft);min-height:62px}.six b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
+.six .key{background:var(--mint);border-style:solid}
+/* rounds */
+.rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.rounds>div{background:#fff;border-radius:24px;padding:22px 22px 20px;font-size:14.5px;display:flex;flex-direction:column}
+.rounds .rt{font:500 22px/1.2 var(--fd);color:var(--ink)}
+.rounds small{display:block;color:var(--soft);margin:4px 0 10px;font-size:13px}
+.rounds ul{margin:0 0 14px;padding-left:18px;flex:1}.rounds li{margin:5px 0}
+.rounds .k{text-decoration:line-through;text-decoration-color:#d23a2f;color:var(--soft)}
+/* ui system */
+.ui{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ui div{background:var(--cream);border-radius:24px;padding:20px;font-size:14px}
+.ui b{display:block;font:500 19px/1.2 var(--fd);color:var(--ink);margin-bottom:8px}
+.sw{display:flex;gap:6px;margin-top:10px}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--hair);display:inline-block}
+/* audits, like their FAQ */
+.faq{max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.faq ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--hair)}
+.faq li{padding:11px 0 11px 26px;border-bottom:1px solid var(--hair);font-size:14.5px;position:relative}
+.faq li::before{content:"";position:absolute;left:0;top:14px;width:13px;height:13px;border:1.5px solid var(--ink);border-radius:3px}
+.src{font-size:13.5px;color:var(--soft);max-width:900px}.src a{color:var(--ink2)}
+/* footer */
+footer{background:var(--ink);color:#fff;padding:84px 0 30px;margin-top:-40px}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:30px}
+.fgrid h4{font:400 12px/1 var(--f);color:#aebac1;margin:0 0 16px}
+.fgrid a{display:block;color:#fff;text-decoration:none;font-size:14.5px;margin:0 0 11px}
+.fgrid a:hover{text-decoration:underline}
+.fname{font:500 22px/1.1 var(--fd)}
+.fbot{border-top:1px solid #33463f;margin-top:40px;padding-top:20px;font-size:12px;color:#aebac1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:980px){.in{margin-left:0}.links{display:none}.hero{grid-template-columns:minmax(0,1fr)}.dev{margin:0 auto}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.proof,.rounds,.faq{grid-template-columns:minmax(0,1fr)}.ui{grid-template-columns:repeat(2,minmax(0,1fr))}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bb label{margin-left:0}}
+@media (max-width:560px){.nav .btn.o{display:none}.ui{grid-template-columns:minmax(0,1fr)}.sec{padding:60px 0 52px}}
+</style><style id="vt">@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .3s cubic-bezier(.7,0,.84,0) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.16,1,.3,1) both}
+html:active-view-transition-type(back)::view-transition-old(root){animation-name:vt-out-d}
+html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-in-d}
+@keyframes vt-out{to{transform:translateY(-48px);opacity:0}}
+@keyframes vt-in{from{transform:translateY(72px);opacity:0}}
+@keyframes vt-out-d{to{transform:translateY(48px);opacity:0}}
+@keyframes vt-in-d{from{transform:translateY(-72px);opacity:0}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html{scroll-behavior:auto}}
+</style><script>addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const a=window.navigation&&navigation.activation;if(/(\/index\.html|\/)$/.test(location.pathname)||(a&&a.navigationType==='traverse'))e.viewTransition.types.add('back')})</script>
+</head><body>
+
+
+<nav class="nav"><div class="wrap">
+ <a class="me" href="../index.html">Skanda Prabhakar</a>
+ <a class="btn o" href="../index.html#workList">All work</a>
+ <a class="btn p" href="../proto/where/index.html">Try @where ↗</a>
+</div></nav>
+
+<!-- 1 HERO -->
+<section class="sec mint" id="s1">
+ <div class="wrap"><div class="concept" style="border:0;padding:0 0 18px">Concept by Skanda Prabhakar · not made by or for WhatsApp or Meta</div>
+  <div class="hero"><div>
+   <div class="kick">New feature · UX/UI · Dec 2026</div>
+   <h1>WhatsApp <b>@where</b></h1>
+   <p class="sub" style="font-size:clamp(19px,2vw,24px);line-height:1.35;margin:10px 0 18px;max-width:26ch">To help find a fair place to meet for the whole group.</p>
+   <p class="lead">Type <b>@where</b> in a group. Everyone shares only a starting point. Meta AI ranks places so nobody gets the long trip. The person who started it picks one, the card says when to leave, and every shared location is deleted when the <b>@where</b> closes.</p>
+   <div class="cta"><a class="btn p" href="../proto/where/index.html">Try @where ↗</a><a class="btn o" href="#s6">Read the decisions</a></div>
+  </div>
+  <div><div class="dev"><div class="bez"><div class="clip"><iframe src="../proto/where/index.html" title="WhatsApp @where prototype" loading="lazy"></iframe></div></div><small>Live prototype. Tap it.</small></div></div>
+ </div></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="sec white" id="s2">
+ <div class="wrap"><div class="in">
+  <h2>Deciding <i>where</i> is the part WhatsApp doesn’t help with</h2>
+  <p class="lead">Groups already plan in WhatsApp. Events handles who is coming and when. But “where” is still a long argument in the chat, and it usually ends with the place that suits whoever spoke first, while one friend travels an hour each way.</p>
+  <p>The problem isn’t finding places. Maps does that. It’s that nobody in the group can see what’s fair for everyone, because nobody knows where everyone else is starting from, and most people don’t want to say.</p>
+  <h3>Context</h3>
+  <div class="facts">
+   <div><b>Product</b>WhatsApp, one new feature</div>
+   <div><b>Duration</b>7–17 Dec 2026</div>
+   <div><b>Platform</b>iOS, in WhatsApp’s own UI</div>
+   <div><b>Role</b>Solo designer. I made every decision; Claude (AI) built the prototype from them</div>
+   <div><b>Constraints</b>No WhatsApp data, no partner deals, no real users yet</div>
+  </div>
+  <h3>What I found first</h3>
+  <div class="proof">
+   <div style="background:var(--cream)"><b>Events leaves “where” blank</b>WhatsApp Events covers who and when, with RSVPs and reminders. Its location is an optional box the host types by hand (WhatsApp iOS 2.26.48, Dec 2026).</div>
+   <div style="background:var(--cream)"><b>People already look for this</b>“Meet in the middle” apps exist: midPoint, Meet Between, Let’s Tango, Somewhere in the Middle. Each needs every friend to install an app and type an address. The group is already in WhatsApp.</div>
+   <div style="background:var(--cream)"><b>Location is sensitive</b>Live location is all or nothing, and it shows exactly where you are. People will share a rough starting point for one plan; they won’t hand over a live dot.</div>
+   <div style="background:var(--cream)"><b>Why Meta would build it</b>Plans get decided and kept inside the group instead of leaking to other apps, and Meta AI does something people can feel: it settles an argument fairly.</div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 3 JOURNEY -->
+<section class="sec cream" id="s5">
+ <div class="wrap"><div class="in">
+  <div class="carhead"><h2 style="margin:0">Planning Sunday football, step by step</h2><div class="arrows"><button aria-label="Back" data-d="-1">‹</button><button aria-label="Next" data-d="1">›</button></div></div>
+ </div>
+ <div class="in"><div class="car" id="car"></div></div></div>
+</section>
+
+<!-- 4 DECISIONS -->
+<section class="sec mint" id="s6">
+ <div class="wrap"><div class="in">
+  <h2>The decisions behind it</h2>
+  <p>Six of the calls that shaped <b>@where</b>. Each one had a simpler or more obvious option that I turned down.</p>
+  <div class="rows" id="rows"></div>
+ </div></div>
+</section>
+
+<!-- 5 ROUNDS -->
+<section class="sec cream" id="s7">
+ <div class="wrap"><div class="in">
+  <h2>Five rounds. Each one killed something.</h2>
+  <div class="rounds">
+   <div><span class="rt">Round 1</span><small>7 Dec · an AI-suggested version, built so I had something to react to</small>
+    <ul><li class="k">An AI chip that spots “football” and offers to plan</li><li class="k">Book the turf through its WhatsApp Business account</li><li class="k">One person pays, then UPI split requests</li><li>Area only, never an exact pin</li><li class="k">Sports turfs only</li></ul>
+    <a class="u" href="../proto/whatsapp-plans-round1.html">Round 1 prototype</a></div>
+   <div><span class="rt">Round 2</span><small>8 Dec · my own decisions, 23 logged</small>
+    <ul><li>Type it like an @mention (then called @plan)</li><li class="k">7 of 8 people plus a deadline, not “wait for everyone”</li><li class="k">Neighbourhood circles on a shared map</li><li>Balance travel time and distance</li><li class="k">Book on a sports app, then a pay-back tracker</li></ul>
+    <a class="u" href="../proto/whatsapp-plans.html">Round 2 prototype</a></div>
+   <div><span class="rt">Round 3</span><small>8–13 Dec · stress-tested against WhatsApp Events and my own phone</small>
+    <ul><li>Renamed <b>@where</b>: it names the gap Events leaves</li><li>Only people who say they’re in count</li><li class="k">Fair = the longest trip is as short as possible</li><li class="k">Booking: needed partner deals</li><li>Any place to eat, play or meet</li></ul></div>
+   <div><span class="rt">Rounds 4–5</span><small>13–17 Dec · the prototype you can try</small>
+    <ul><li>Nobody sees anyone’s location, only that they shared</li><li>Fair = the smallest gap between everyone’s trips</li><li class="k">A group poll, then a WhatsApp Event</li><li>The starter picks; the card says when to leave</li><li>A close time is required; locations are deleted then</li><li>Late joins and changes after the pick need approval</li><li>Seen from 3 sides: starter, member, outsider</li></ul>
+    <a class="u" href="../proto/where/index.html">Current prototype</a></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 6 UI -->
+<section class="sec white" id="s8">
+ <div class="wrap"><div class="in">
+  <h2>Built from WhatsApp’s own parts</h2>
+  <p>I rebuilt the screens from screenshots of WhatsApp on my own iPhone, so <b>@where</b> reads as part of the app, not a bolt-on.</p>
+  <div class="ui">
+   <div><b>Type</b>SF Pro, the iOS system font WhatsApp uses in chats, in the prototype and on this page.</div>
+   <div><b>Colour</b>Chat wallpaper, white incoming, green outgoing, WhatsApp green, plus a dark mode tuned to my phone’s real dark screenshots.<div class="sw"><i style="background:#efeae2"></i><i style="background:#fff"></i><i style="background:#d9fdd3"></i><i style="background:#25d366"></i><i style="background:#0a0a0a"></i></div></div>
+   <div><b>Patterns reused</b>The + tray tile, the @ list, poll-style faces and sent times, iOS sheets and dialogs, the real press animation on Send.</div>
+   <div><b>One card, every state</b>Invite → “4 out of 7 locations shared” → places ready → picked, with “Leave by” → closed, locations deleted.</div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 7 REFLECTION -->
+<section class="sec cream" id="s9">
+ <div class="wrap"><div class="in">
+  <h2>What’s still open, and what I’d do next</h2>
+  <div class="proof">
+   <div style="background:#fff"><b>Test it with real groups</b>Nothing here has been tested with real users yet. Next: run a real plan with my own friends’ group, time how long they take to agree, and count how many messages it saves.</div>
+   <div style="background:#fff"><b>Exact times can reveal a home</b>Everyone sees everyone’s exact trip time. With enough places, someone could work out roughly where a friend lives. I chose exact times for now because ranges make picking harder, and I’m tracking it as a known risk.</div>
+   <div style="background:#fff"><b>Approvals vs keeping it simple</b>Approvals stop a picked place quietly becoming unfair, but they add work for the starter. Running an <b>@where</b> must never feel like a job, so the next step is approving automatically when a change hurts nobody.</div>
+   <div style="background:#fff"><b>Questions I haven’t settled</b>“Not coming” vs “coming but not sharing”. Several <b>@wheres</b> open in one group. What “current location” means for a plan on Sunday. What happens if the starter goes quiet.</div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 8 CLOSING -->
+<section class="sec mint round" id="s10">
+ <div class="wrap"><div class="in">
+  <h2>Try it from all three sides</h2>
+  <p>Switch between Skanda (who starts it), Aarav (in the group) and Elton (invited from outside) in the prototype.</p>
+  <div class="cta"><a class="btn p" href="../proto/where/index.html">Try @where ↗</a><a class="btn o" href="../index.html#contact">Get in touch</a></div>
+ </div></div>
+</section>
+
+<section class="sec cream" id="sources">
+ <div class="wrap"><div class="in">
+  <h3 style="margin-top:0">Sources</h3>
+  <p class="src"><a href="https://about.fb.com/news/2026/01/whatsapp-group-chats-member-tags-text-stickers-event-reminders/">Meta: group chats and event reminders (Jan 2026)</a> · <a href="https://www.iphoneincanada.ca/2026/11/05/whatsapp-just-made-planning-group-hangouts-a-whole-lot-easier/">WhatsApp Events update (Nov 2026)</a> · <a href="https://apps.apple.com/us/app/midpoint/id1063918902">midPoint</a> · <a href="https://apps.apple.com/au/app/meet-between/id1562946934">Meet Between</a> · <a href="https://apps.apple.com/us/app/lets-tango/id1462553665">Let’s Tango</a> · <a href="https://apps.apple.com/us/app/-/id6741797806">Somewhere in the Middle</a></p>
+ </div></div>
+</section>
+
+<footer><div class="wrap"><div class="fbot" style="border:0;margin:0;padding:0"><span>© 2026 Skanda Prabhakar · <a href="../index.html#contact" style="color:#fff">Get in touch</a></span><span>An unofficial concept. Not made by, for or with WhatsApp or Meta. WhatsApp is a trademark of Meta.</span></div></div></footer>
+
+<script>
+const S=[['Start it','Type @where in the group, or tap Where in the + tray next to Poll and Event.'],
+['Say what it’s for','Search or tap a chip: football turf, dinner, coffee. A name is optional; it fills itself in, like “Football on Sunday”.'],
+['Choose who’s in','The whole group or a few people. Invite someone outside the group in a private chat.'],
+['Set when it closes','Required before Send: after the arrive-by time, after the place is picked, or on a set date. That’s when locations are deleted.'],
+['Share a starting point','Home, College, where you are now, or a pin on the map. One point, never live tracking. Or decline.'],
+['Watch it fill up','The card shows “4 out of 7 locations shared” with faces, like a poll. Places update as more people share.'],
+['See the fairest places','Ranked by the smallest gap between everyone’s trip times or distances. Each place shows every trip on a timeline.'],
+['Give priority','The starter can put someone first, like a friend coming from furthest away, and everyone sees who got priority.'],
+['Pick, and leave on time','The starter picks. The card shows “Leave by 6:25 AM · 34 min” for each person.'],
+['It closes itself','At the close time the @where shuts and every shared location is deleted.']];
+document.getElementById('car').innerHTML=S.map(([t,c],i)=>`<article class="tile"><div class="top" style="height:150px"><span style="font:400 64px/1 var(--fd);color:var(--ink)">${String(i+1).padStart(2,'0')}</span></div><div class="bot"><b>${t}</b>${c}</div></article>`).join('');
+document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{const c=document.getElementById('car');c.scrollBy({left:+b.dataset.d*c.firstElementChild.offsetWidth*1.05,behavior:'smooth'})});
+const C=[
+['Share a starting point, not a live location',
+ 'Live location shows exactly where you are, all the time, to everyone. Friends won’t switch that on just to choose a café.',
+ 'A shared map with neighbourhood circles (round 2) · live location · one starting point that only the system sees',
+ 'One starting point per person: Home, College, where I am now, or a pin. Others only see that you’ve shared, plus your trip time to each place. The point goes to Maps to work out routes and is deleted when the @where closes. People invited from outside the group see no names at all.'],
+['Fair means the smallest gap, not the shortest total',
+ 'The obvious ranking, “shortest total travel”, happily sends one person on a 60-minute trip if five others save a little. That’s exactly the argument @where should end.',
+ 'Shortest total · the longest trip as short as possible (round 3) · the smallest gap between everyone’s trips',
+ 'Places where someone’s trip is far worse than their best option drop out first. The rest are ranked by the smallest gap between trip times, then the shortest longest trip. Friends who live far away still count; leaving them out would make the “fair” place unfair for them. Time or Distance is one toggle, because traffic makes the two disagree.'],
+['I removed the group poll and the WhatsApp Event',
+ 'Round 3 ended in a poll and then an Event. That’s three rounds of tapping for one plan, and the Event copied what the card already said.',
+ 'Poll then Event · poll only · the starter picks, with everyone’s trips in view',
+ 'The person who started it picks. Everyone can see the same ranked list and say what they think in the chat. The card then becomes the plan: where, “Leave by” for you, and how long everyone’s trip is.'],
+['Closing is required, and closing deletes everything',
+ 'If an @where never closes, everyone’s starting points sit in the chat forever. A privacy promise is worthless if it depends on someone remembering to tap “end”.',
+ 'An optional end button · auto-close after a fixed time · a required close time',
+ 'You can’t send an @where without choosing when it closes: after the arrive-by time, after the place is picked, or on a set date. The card says when locations will be deleted, and the closed card says “Shared locations deleted.”'],
+['After the pick, changes need the starter’s OK',
+ 'Once a place is picked, a late joiner or someone changing their starting point could quietly make it unfair. Before the pick, the same change is harmless: the ranking just updates.',
+ 'Let anything change at any time · lock everything after the pick · ask the starter only after the pick',
+ 'Before the pick, joining and changing location apply at once. After it, they become a request: “Asked to change location: trip to the turf 22 → 41 min”, without showing where they moved. The starter taps Approve or Not now. My next step is to approve automatically when nobody’s trip gets worse.'],
+['One prototype, seen from three sides',
+ 'A group feature is different for each person. A starter-only prototype hides what a friend, or someone outside the group, actually sees.',
+ 'Separate prototypes per person · a video · one prototype with a switch',
+ 'A switch between Skanda (starts it), Aarav (in the group, dark mode) and Elton (invited from outside). The switch uses WhatsApp’s own splash screen so it feels like opening the app on another phone. On phones it’s a “Viewing as” pill.']];
+document.getElementById('rows').innerHTML=C.map(([t,p,o,d],i)=>`<details${i===0?' open':''}><summary>${t}</summary><div class="body"><p><b style="color:var(--ink)">The problem.</b> ${p}</p><p><b style="color:var(--ink)">Options.</b> ${o}</p><p style="margin:0"><b style="color:var(--ink)">What I chose, and why.</b> ${d}</p></div></details>`).join('');
+function fit(){const c=document.querySelector('.clip'),f=c&&c.querySelector('iframe');if(!f)return;const w=c.parentElement.clientWidth,sc=w/440;f.style.width='440px';f.style.height='956px';f.style.transform=`scale(${sc})`;c.style.height=(956*sc)+'px'}
+fit();addEventListener('resize',fit);
+</script>
+</body></html>

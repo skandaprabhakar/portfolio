@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CricHeroes × WhatsApp game finder · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body{min-height:100vh}
+.concept{position:sticky;top:0;z-index:40}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 40px}
+/* step panel */
+.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;margin-bottom:18px}
+.k2{font-size:var(--t-xs);color:var(--soft);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.panel h1{font-size:clamp(22px,2.6vw,30px);margin:6px 0 6px}
+.panel .when{font:600 13px var(--f-body);color:var(--brand)}
+.panel p.ex{color:var(--ink-2);max-width:68ch;margin-top:6px}
+.panel p.ex b{color:var(--ink)}
+.dec{margin-top:10px;max-width:68ch;font-size:var(--t-s);border-left:3px solid var(--brand);background:var(--brand-soft);padding:8px 12px;border-radius:0 10px 10px 0}
+.nav{display:flex;gap:8px;align-items:center}
+.dots{display:flex;gap:5px;margin-right:6px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);padding:0}
+.dots button[aria-current="step"]{background:var(--brand);width:22px;border-radius:6px}
+/* phones */
+.phones{display:flex;gap:40px;justify-content:center;align-items:flex-start}
+.ph{display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .25s ease}
+.ph.dim{opacity:.45}
+.ph .lab{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.app{font:700 11px var(--f-body);padding:4px 8px;border-radius:999px;letter-spacing:.02em}
+.app.wa{background:#d9fdd3;color:#0b5c3b}.app.ch{background:var(--brand);color:#fff}.app.lk{background:var(--wash);color:var(--soft)}
+.phone{width:350px;height:660px;border-radius:42px;background:#111;padding:9px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:#efeae2;position:relative}
+.status{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:600 12.5px var(--f-body);background:#fff;color:#111}
+/* chat app (generic, WhatsApp-like) */
+.wh{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid #e5e0d8}
+.wh .bk{font-size:20px;color:#0b5c3b;width:14px}
+.wh .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-display);color:#fff;flex:none}
+.wh b{display:block;font-size:15px;line-height:1.2}.wh small{font-size:11.5px;color:var(--soft)}
+.tick{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#1fa463;color:#fff;font-size:9px;margin-left:3px;vertical-align:1px}
+.msgs{flex:1;overflow-y:auto;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.day{align-self:center;background:#fff;color:var(--soft);font-size:11px;font-weight:600;padding:3px 9px;border-radius:8px;margin:4px 0}
+.b{max-width:86%;padding:7px 9px 5px;border-radius:10px;font-size:13.5px;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.08);background:#fff;align-self:flex-start;position:relative}
+.b.me{align-self:flex-end;background:#d9fdd3}
+.b .who{font-size:12px;font-weight:700;margin-bottom:1px}
+.b .t{display:block;text-align:right;font-size:10.5px;color:#7b827d;margin-top:2px}
+.b .fw{font-size:11.5px;color:#7b827d;font-style:italic;margin-bottom:2px}
+.b.new{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.b.bot{background:#fff;border-top-left-radius:2px}
+.btns{display:flex;flex-direction:column;gap:4px;align-self:flex-start;width:86%}
+.btns.row{flex-direction:row}
+.btns button{flex:1;min-height:38px;border:0;background:#fff;border-radius:10px;color:#0a7cff;font-weight:600;font-size:13.5px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.btns button.go{animation:pulse 1.4s ease-in-out infinite;box-shadow:0 0 0 2px #0a7cff}
+.btns button.done{color:#7b827d;background:#f5f3ef}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(10,124,255,.18)}}
+.poll{min-width:230px}
+.poll .q{font-weight:700;margin-bottom:6px}
+.poll .o{display:flex;justify-content:space-between;font-size:12.5px;margin-top:5px}
+.poll .bar{height:5px;border-radius:3px;background:#e9e6e0;margin-top:3px}.poll .bar i{display:block;height:100%;border-radius:3px;background:#1fa463}
+.sum{border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:6px;font-size:12.5px;background:#fbfaf7}
+.sum div{display:flex;gap:6px;padding:2px 0}.sum span{color:var(--soft);width:62px;flex:none}
+.unsure{border:1.5px dashed var(--warn);background:var(--warn-soft);border-radius:7px;padding:1px 6px;color:#6d4700}
+.pc{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px;background:#fff}
+.pc .top{display:flex;gap:8px;align-items:center}
+.pc .av2{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 12px var(--f-display);flex:none}
+.pc b{font-size:13.5px}.pc small{display:block;font-size:11.5px;color:var(--soft)}
+.pc .why{margin-top:6px;font-size:12px;line-height:1.4;color:var(--ink-2);border-left:3px solid var(--brand);padding-left:7px}.pc .why b{font-size:12px;color:var(--brand)}
+.pc .why.cant{border-color:var(--warn)}.pc .why.cant b{color:var(--warn)}
+.rk{font:800 13px var(--f-display);color:var(--brand);width:14px}
+.mapc{border-radius:9px;overflow:hidden;margin:-2px -4px 4px;border:1px solid var(--line)}
+.mapc svg{display:block;width:100%;height:auto}
+.mapc .cap{font-size:11.5px;padding:5px 7px;background:#fff}
+.paste{border:1px dashed #9fb8a9;border-radius:9px;padding:8px;background:#f3faf5;margin-top:6px;font-size:12.5px}
+.inp{flex:none;display:flex;gap:6px;padding:7px 8px 12px;background:#efeae2}
+.inp div{flex:1;background:#fff;border-radius:20px;min-height:38px;display:flex;align-items:center;padding:0 12px;color:#9aa09c;font-size:13px}
+.inp i{width:38px;height:38px;border-radius:50%;background:#1f8f5f;display:grid;place-items:center;color:#fff;font-style:normal}
+/* lock screen */
+.lock{flex:1;background:linear-gradient(160deg,#1d2a33,#3c4b42);color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:60px}
+.lock .clk{font:600 64px/1 var(--f-display)}.lock .dt{opacity:.8;margin-top:6px}
+.note2{margin:auto 0 40px;font-size:12.5px;opacity:.7}
+.notif{width:88%;margin-top:36px;background:rgba(255,255,255,.88);color:#111;border-radius:16px;padding:10px 12px;font-size:13px;animation:pop .35s ease both}
+.notif .nh{display:flex;justify-content:space-between;font-size:11.5px;color:#555;margin-bottom:3px}
+/* CricHeroes app screens */
+.ch{flex:1;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+.ch .hd{background:var(--brand);color:#fff;padding:12px 14px}
+.ch .hd h2{font-size:18px}.ch .hd p{font-size:12px;opacity:.85}
+.ch .bd{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.cardx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.sc{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;padding:3px 0}
+.sc b{font:700 18px var(--f-display)}
+.res{font-weight:700;color:var(--brand);margin-top:6px;font-size:13.5px}
+.bl{font-size:12.5px;display:grid;grid-template-columns:1fr auto auto auto;gap:4px 12px;margin-top:6px}
+.bl .h{color:var(--soft);font-size:11px}
+.bl .hl{background:var(--brand-soft);border-radius:4px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:8px}
+.sg b{display:block;font:700 18px var(--f-display)}.sg span{font-size:10.5px;color:var(--soft)}
+.up{color:var(--ok);font-size:11px;font-weight:700}
+.trust{display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:8px;background:var(--ok-soft);color:var(--ok);padding:6px 8px;border-radius:8px;font-weight:600}
+.stories{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.stories a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card)}
+.stories a[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stories a small{font-weight:500;opacity:.7;margin-left:4px}
+.set{flex:1;background:var(--paper);overflow:auto}
+.set .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff;font-size:13.5px}
+.set .row small{display:block;color:var(--soft);font-size:11.5px}
+.tg{width:40px;height:24px;border-radius:12px;background:var(--brand);position:relative;flex:none}.tg:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.tg.off{background:#c9cdc9}.tg.off:after{right:auto;left:3px}
+.set .sec{padding:14px 14px 6px;font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.flowbar{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:22px auto 0;max-width:900px}
+.flowbar span{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--wash);color:var(--soft)}
+.flowbar span.on{background:var(--ink);color:#fff}
+@media (max-width:900px){
+ .panel{grid-template-columns:1fr}
+ .phones{gap:0}
+ .ph.dim{display:none}
+ .phone{width:min(360px,100%);height:680px}
+ .ph{width:100%}
+}
+</style></head>
+<body data-brand="cric">
+<div class="concept">Concept by Skanda Prabhakar. Not made by or for CricHeroes or WhatsApp. Demo people, teams and games. <a href="../work/cricheroes.html">Case study</a></div>
+<main class="wrap">
+ <nav class="stories" id="tabs" aria-label="Stories"></nav>
+ <section class="panel" aria-live="polite">
+  <div>
+   <div class="k2">Prototype · CricHeroes × WhatsApp · <span id="sn"></span></div>
+   <h1 id="st"></h1>
+   <div class="when" id="sw"></div>
+   <p class="ex" id="se"></p>
+   <p class="dec" id="sd"></p>
+  </div>
+  <div class="nav"><div class="dots" id="dots" role="group" aria-label="Steps"></div>
+   <button class="btn btn-ghost" id="prev">Back</button><button class="btn btn-primary" id="next">Next</button></div>
+ </section>
+ <div class="phones">
+  <div class="ph" id="phA"><div class="lab"><span id="labA"></span> <span class="app" id="appA"></span></div><div class="phone"><div class="screen" id="A"></div></div></div>
+  <div class="ph" id="phB"><div class="lab"><span id="labB"></span> <span class="app" id="appB"></span></div><div class="phone"><div class="screen" id="B"></div></div></div>
+ </div>
+ <div class="flowbar" id="flow"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- building blocks ---------- */
+const stat=t=>`<div class="status" aria-hidden="true"><span>${t}</span><span>●●● 4G ▮</span></div>`;
+const head=(name,sub,col,ini,verified)=>`<div class="wh"><span class="bk">‹</span><span class="av" style="background:${col}">${ini}</span><div><b>${name}${verified?'<span class="tick" title="Business account">✓</span>':''}</b><small>${sub}</small></div></div>`;
+const inp=`<div class="inp"><div>Message</div><i>➤</i></div>`;
+const chat=(t,name,sub,col,ini,ver,body)=>stat(t)+head(name,sub,col,ini,ver)+`<div class="msgs">${body}</div>`+inp;
+const b=(txt,o={})=>`<div class="b ${o.me?'me':''} ${o.bot?'bot':''} ${o.n?'new':''}">${o.who?`<div class="who" style="color:${o.wc||'#b5651d'}">${o.who}</div>`:''}${o.fw?'<div class="fw">↪ Forwarded</div>':''}${txt}<span class="t">${o.t||''}${o.me?' ✓✓':''}</span></div>`;
+const btns=(arr,o={})=>`<div class="btns ${o.row?'row':''}">${arr.map(x=>`<button class="${x.go?'go':''} ${x.done?'done':''}" ${x.go?'data-next':''}>${x.l}</button>`).join('')}</div>`;
+const day=t=>`<div class="day">${t}</div>`;
+const map=(cap,place='St. John’s ground',gate='Back gate')=>`<div class="mapc"><svg viewBox="0 0 260 110" role="img" aria-label="Map pin at ${gate}, ${place}">
+<rect width="260" height="110" fill="#eef0e8"/><path d="M0 70 L260 52" stroke="#fff" stroke-width="9"/><path d="M120 0 L138 110" stroke="#fff" stroke-width="7"/><path d="M0 22 L260 30" stroke="#fff" stroke-width="5"/>
+<rect x="150" y="62" width="74" height="40" rx="18" fill="#cfe5c9" stroke="#a9cfa0"/><text x="187" y="86" font-size="9" text-anchor="middle" fill="#4c6b47" font-family="Inter">${place}</text>
+<circle cx="152" cy="70" r="5" fill="#0f6b4f" stroke="#fff" stroke-width="2"/><path d="M152 66 l-8 -18 h16 z" fill="#0f6b4f"/><text x="152" y="44" font-size="9" text-anchor="middle" fill="#0f6b4f" font-weight="700" font-family="Inter">${gate}</text></svg><div class="cap">${cap}</div></div>`;
+const map2=cap=>`<div class="mapc"><svg viewBox="0 0 260 130" role="img" aria-label="Map: game 1 at Agara Lake turf, game 2 at Jayanagar 4th Block ground, you in Koramangala">
+<rect width="260" height="130" fill="#eef0e8"/><path d="M0 80 L260 60" stroke="#fff" stroke-width="9"/><path d="M110 0 L128 130" stroke="#fff" stroke-width="7"/><path d="M0 28 L260 36" stroke="#fff" stroke-width="5"/><ellipse cx="210" cy="104" rx="34" ry="16" fill="#cfe0ee"/>
+<circle cx="132" cy="58" r="7" fill="#2f6fd6" stroke="#fff" stroke-width="3"/><text x="132" y="48" font-size="8.5" text-anchor="middle" fill="#2f6fd6" font-family="Inter" font-weight="700">You</text>
+<g><rect x="186" y="74" width="26" height="18" rx="6" fill="#0f6b4f"/><text x="199" y="87" font-size="10" text-anchor="middle" fill="#fff" font-weight="700" font-family="Inter">1</text><text x="199" y="128" font-size="8" text-anchor="middle" fill="#4c6b47" font-family="Inter">Agara Lake turf</text></g>
+<g><rect x="34" y="88" width="26" height="18" rx="6" fill="#0f6b4f" stroke="#f0b43a" stroke-width="2" stroke-dasharray="3 2"/><text x="47" y="101" font-size="10" text-anchor="middle" fill="#fff" font-weight="700" font-family="Inter">2</text><text x="47" y="120" font-size="8" text-anchor="middle" fill="#4c6b47" font-family="Inter">Jayanagar 4th Block</text></g>
+</svg><div class="cap">${cap}</div></div>`;
+const pollGroup=(extra='')=>chat('9:10 PM','Koramangala CC 🏏','Arjun, Dev, Kiran, Manoj +12','#6b4fa0','KC',false,
+ day('Saturday')+
+ b(`<div class="poll"><div class="q">Sun 6 AM, St. John’s. Who’s in?</div><div class="o"><span>In</span><span>9</span></div><div class="bar"><i style="width:60%"></i></div><div class="o"><span>Out</span><span>4</span></div><div class="bar"><i style="width:27%"></i></div><div class="o"><span>Maybe</span><span>2</span></div><div class="bar"><i style="width:13%"></i></div></div>`,{who:'Arjun',wc:'#1f7a4d',t:'7:02 PM'})+
+ b('Kiran out, ankle 🙁',{who:'Kiran',t:'8:15 PM'})+
+ b('Anyone know a bowler free tomorrow morning?',{who:'Manoj',wc:'#24508f',t:'8:40 PM'})+
+ b('We’re 2 short. Need 2 bowlers 😩',{me:true,t:'9:08 PM'})+extra);
+const lock=(clk,dt,n='')=>stat('')+`<div class="lock"><div class="clk">${clk}</div><div class="dt">${dt}</div>${n||'<div class="note2">No new messages</div>'}</div>`;
+const notif=(app,title,txt,time)=>`<div class="notif"><div class="nh"><span>${app}</span><span>${time}</span></div><b>${title}</b><div>${txt}</div></div>`;
+const CHAT='CricHeroes',SUB='Business account',CC='#0f6b4f';
+const understood=(n)=>b(`Got it. Here’s what I understood:<div class="sum">
+<div><span>Team</span>Koramangala CC <small style="color:var(--soft)">(your CricHeroes team)</small></div>
+<div><span>When</span>Sun 13 Dec, 6:00 AM</div>
+<div><span>Where</span><span class="unsure" style="width:auto">St. John’s ground, back gate?</span></div>
+<div><span>Need</span>2 bowlers</div>
+<div><span>Match</span>T20 · leather ball</div>
+<div><span>Fee</span>₹200 each, paid at the ground</div></div>
+<div style="font-size:12px;color:var(--soft);margin-top:5px">Format, ball and fee come from your team’s last 6 matches on CricHeroes.</div>`,{bot:true,n,t:'9:11 PM'});
+const fwd=b('We’re 2 short. Need 2 bowlers 😩',{me:true,fw:true,t:'9:11 PM'});
+const pinAsk=(n)=>b(`${map('Pin from your team page · <b>no one has confirmed it</b>')}Players get lost at St. John’s: there are 3 gates. Is the back gate where they should come?`,{bot:true,n,t:'9:11 PM'});
+const ranked=(n)=>b(`3 bowlers are free Sunday morning within 5 km. Best fit first:
+<div class="pc"><div class="top"><span class="rk">1</span><span class="av2">SP</span><div><b>Skanda P.</b><small>Right-arm medium · 1.2 km away</small></div></div>
+<div class="why"><b>Best fit · why:</b> 51 wickets in 42 matches. Turned up 18 of 18 times. Plays most Sunday mornings.</div></div>
+<div class="pc"><div class="top"><span class="rk">2</span><span class="av2" style="background:#24508f">RK</span><div><b>Rahul K.</b><small>Left-arm spin · 3.4 km away</small></div></div>
+<div class="why"><b>Why:</b> your last 6 matches had 4 pace bowlers and no spinner. Turned up 14 of 15 times.</div></div>
+<div class="pc"><div class="top"><span class="rk">3</span><span class="av2" style="background:#7a817c">NS</span><div><b>Nikhil S.</b><small>Fast · 2.1 km away</small></div></div>
+<div class="why cant"><b>I can’t check this one:</b> only 2 matches on CricHeroes, so there’s no turn-up record yet.</div></div>`,{bot:true,n,t:'9:12 PM'});
+const invite=(n)=>b(`<b>Koramangala CC need a bowler</b><div class="sum">
+<div><span>When</span>Tomorrow, Sun 13 Dec, 6:00 AM</div>
+<div><span>Where</span>St. John’s ground, back gate · 1.2 km</div>
+<div><span>Match</span>T20 · leather ball</div>
+<div><span>Fee</span>₹200, paid at the ground</div>
+<div><span>Captain</span>Arjun R. · team turned up for 31 of 31 games</div></div>
+<div style="margin-top:6px"><b style="color:var(--brand)">Why you:</b> you bowl, you’re 1.2 km away, and you play Sunday mornings.</div>
+<div style="font-size:11.5px;color:var(--soft);margin-top:4px">Arjun sees your CricHeroes record: 51 wkts · 18 of 18 turn-ups.</div>`,{bot:true,n,t:'9:13 PM'});
+const sent=(n)=>b('Invites sent to Skanda P. and Rahul K. I’ll tell you here when they answer.',{bot:true,n,t:'9:13 PM'});
+const bothIn=(n)=>b(`<b>Skanda P. is in ✅<br>Rahul K. is in ✅</b><br>You’re 11 for Sunday. They’re added to the match on CricHeroes.
+<div class="paste">Skanda and Rahul are in for Sun 6 AM at St. John’s, back gate 🏏 Scoring on CricHeroes: crh.ro/m/kcc-1312</div>`,{bot:true,n,t:'9:24 PM'});
+/* ---------- the steps ---------- */
+const lockA=(c,d,n)=>()=>lock(c,d,n);
+const CAP=[
+ {f:'Group chat',t:'Saturday night, the team is 2 bowlers short',w:'Sat 12 Dec · 9:10 PM',focus:'A',
+  e:'This part is today, unchanged. The weekend team lives in a <b>WhatsApp group</b>: a poll, someone drops out, the captain is short. Normally Arjun would now leave WhatsApp and open CricHeroes, which has 5 different doors for this, under 3 names.',
+  d:'Starting point: don’t move people out of the group. Start where the problem shows up.',
+  A:()=>pollGroup(),aA:['wa','WhatsApp · group'],B:lockA('9:10','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'Forward',t:'Arjun forwards one message to CricHeroes',w:'Sat 12 Dec · 9:11 PM',focus:'A',
+  e:'Arjun long-presses his own message and forwards it to the <b>CricHeroes</b> chat in WhatsApp. He types nothing new. The AI fills in the rest from his team’s CricHeroes page: format, ball, fee, ground. The one thing it isn’t sure of is shown dashed.',
+  d:'Decision: CricHeroes stays out of the team’s group. A bot reading 16 people’s chat needs all 16 to agree to it, and the group is theirs. So the captain forwards one message out, and never fills a form.',
+  A:()=>chat('9:11 PM',CHAT,SUB,CC,'CH',true,day('Today')+fwd+understood(true)+btns([{l:'Looks right',go:1},{l:'Fix something'}])),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('9:11','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'Check gate',t:'The AI says what it couldn’t check',w:'Sat 12 Dec · 9:11 PM',focus:'A',
+  e:'The ground pin on the team page was never confirmed, and St. John’s has 3 gates. Instead of guessing, the AI shows the pin and asks. One tap, and every future invite has the right gate.',
+  d:'Decision: show where the AI falls short and let the person fix it, instead of sending 2 strangers to the wrong gate at 6 AM.',
+  A:()=>chat('9:11 PM',CHAT,SUB,CC,'CH',true,day('Today')+fwd+understood()+btns([{l:'Looks right',done:1},{l:'Fix something',done:1}])+pinAsk(true)+btns([{l:'Yes, back gate',go:1},{l:'Move the pin'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('9:11','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'AI ranks',t:'Ranked players, each with a reason',w:'Sat 12 Dec · 9:12 PM',focus:'A',
+  e:'This is the part WhatsApp alone can’t do. The ranking comes from <b>CricHeroes data</b>: wickets, how often each player actually turned up, distance, and what the team is missing (no spinner). Number 3 might be fine, but there’s no record, and the AI says so.',
+  d:'Decision: every name has a “why”, so the captain can trust it or overrule it. A stranger with no record is shown, not hidden, but marked.',
+  A:()=>chat('9:12 PM',CHAT,SUB,CC,'CH',true,day('Today')+pinAsk()+btns([{l:'Yes, back gate',done:1},{l:'Move the pin',done:1}],{row:1})+ranked(true)+btns([{l:'Invite top 2',go:1},{l:'Pick myself'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('9:12','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'Invite',t:'Skanda gets the invite in WhatsApp',w:'Sat 12 Dec · 9:13 PM',focus:'B',
+  e:'Skanda doesn’t have to be checking CricHeroes. He turned on game invites in CricHeroes once, so the invite comes to WhatsApp, with everything on one card: when, the exact gate, how far, the fee, and how reliable this team is. Plus why <b>he</b> was picked.',
+  d:'Decision: the invite answers the 5 questions players ask before saying yes, the ones no CricHeroes screen shows together today.',
+  A:()=>chat('9:13 PM',CHAT,SUB,CC,'CH',true,day('Today')+ranked()+btns([{l:'Invite top 2',done:1},{l:'Pick myself',done:1}],{row:1})+sent(true)),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:()=>chat('9:13 PM',CHAT,SUB,CC,'CH',true,day('Today')+invite(true)+b(map('Back gate · confirmed by the captain'),{bot:true,t:'9:13 PM'})+btns([{l:'I’m in',go:1},{l:'Not this time'}],{row:1})),aB:['wa','WhatsApp · CricHeroes chat']},
+ {f:'Yes + paste',t:'Both say yes. Arjun gets a message to paste in the group',w:'Sat 12 Dec · 9:24 PM',focus:'A',
+  e:'When both bowlers say yes, Arjun is told in the same chat. The bot hands him a ready-made line to paste into the team group, because CricHeroes doesn’t post in the team’s space. The match now exists on CricHeroes, with both new players on it.',
+  d:'Decision: close the loop back into the group. The team hears the news from their captain, not from a bot.',
+  A:()=>chat('9:24 PM',CHAT,SUB,CC,'CH',true,day('Today')+sent()+bothIn(true)+btns([{l:'Copy for the group',go:1}])),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:()=>chat('9:14 PM',CHAT,SUB,CC,'CH',true,day('Today')+invite()+btns([{l:'I’m in',done:1},{l:'Not this time',done:1}],{row:1})+b('You’re in ✅ I’ll send the gate pin at 5:15 AM tomorrow.',{bot:true,n:1,t:'9:14 PM'})),aB:['wa','WhatsApp · CricHeroes chat']},
+ {f:'Reminder',t:'Sunday 5:15 AM, the pin arrives',w:'Sun 13 Dec · 5:15 AM',focus:'B',
+  e:'The team group has Arjun’s pasted message. At 5:15 AM Skanda gets the gate pin on his lock screen, so he doesn’t have to scroll back through chats in the dark.',
+  d:'Decision: one reminder, timed to when he has to leave, with the one thing he needs: the gate.',
+  A:()=>pollGroup(b('Skanda and Rahul are in for Sun 6 AM at St. John’s, back gate 🏏 Scoring on CricHeroes: crh.ro/m/kcc-1312',{me:true,n:1,t:'9:25 PM'})+b('🔥🔥',{who:'Dev',wc:'#b3262c',t:'9:26 PM'})),aA:['wa','WhatsApp · group'],
+  B:lockA('5:15','Sunday 13 December',notif('WHATSAPP · CRICHEROES','Leave in 10 min 🏏','St. John’s ground, back gate · 1.2 km · match at 6:00 AM. Tap for the pin.','now')),aB:['lk','Lock screen']},
+ {f:'Record',t:'After the match, the record lives in CricHeroes',w:'Sun 13 Dec · 9:30 AM',focus:'B',
+  e:'The game was scored ball by ball on CricHeroes, as teams already do. Skanda’s record grows: one more match, 2 more wickets, <b>19 of 19 turn-ups</b>. Next Saturday, that’s what makes the AI rank him first again, or not.',
+  d:'Why it works for CricHeroes: WhatsApp brings the player in, CricHeroes keeps him. Every game found in a chat adds to the data that makes the next ranking better.',
+  A:()=>stat('9:30 AM')+`<div class="ch"><div class="hd"><h2>Koramangala CC vs Agara XI</h2><p>T20 · St. John’s ground · Sun 13 Dec</p></div><div class="bd">
+<div class="cardx"><div class="sc"><span>Koramangala CC</span><b>164/7</b></div><div class="sc"><span>Agara XI</span><b>146/9</b></div><div class="res">Koramangala CC won by 18 runs</div></div>
+<div class="cardx"><div class="k2">Koramangala CC bowling</div><div class="bl"><span class="h">Bowler</span><span class="h">O</span><span class="h">R</span><span class="h">W</span>
+<span>Manoj D.</span><span>4</span><span>31</span><span>2</span><span class="hl">Skanda P. · new</span><span class="hl">4</span><span class="hl">24</span><span class="hl">2</span><span class="hl">Rahul K. · new</span><span class="hl">4</span><span class="hl">27</span><span class="hl">1</span><span>Dev S.</span><span>4</span><span>38</span><span>2</span></div></div>
+<div class="cardx" style="font-size:12.5px">Both players found through WhatsApp turned up. Rate them for Arjun’s next search?</div></div></div>`,aA:['ch','CricHeroes app'],
+  B:()=>stat('9:30 AM')+`<div class="ch"><div class="hd"><h2>Skanda P.</h2><p>Right-arm medium · Koramangala, Bengaluru</p></div><div class="bd">
+<div class="cardx"><div class="k2">Career · updated after today</div><div class="sg"><div><b>43</b><span>Matches</span><div class="up">+1</div></div><div><b>53</b><span>Wickets</span><div class="up">+2</div></div><div><b>6.7</b><span>Economy</span></div><div><b>4/18</b><span>Best</span></div></div>
+<div class="trust">✓ Turned up 19 of 19 · paid 19 of 19</div></div>
+<div class="cardx"><div class="k2">Today</div><div style="margin-top:4px;font-size:13.5px"><b>2/24</b> in 4 overs vs Agara XI · found through WhatsApp</div></div></div></div>`,aB:['ch','CricHeroes app']}
+];
+
+/* Player story: Skanda looks for a game himself. Same AI, same data, other side. */
+const FC='#a0522d';
+const pAsk=b('any T20 this Sunday evening near Koramangala? I bowl',{me:true,t:'8:40 PM'});
+const pUnd=n=>b(`Here’s what I’m looking for:<div class="sum">
+<div><span>When</span><span class="unsure">Sun 13 Dec, after 4 PM?</span></div>
+<div><span>Where</span>Within 5 km of Koramangala</div>
+<div><span>You</span>Bowler · right-arm medium</div>
+<div><span>Match</span>T20, any ball</div></div>
+<div style="font-size:12px;color:var(--soft);margin-top:5px">Your role and area come from your CricHeroes profile. “Evening” is my guess.</div>`,{bot:true,n,t:'8:40 PM'});
+const pRank=n=>b(`2 games near you need a bowler on Sunday evening. Best fit first:
+<div class="pc"><div class="top"><span class="rk">1</span><div><b>HSR Strikers vs Agara XI</b><small>Sun 4:30 PM · Agara Lake turf · 2.8 km · ₹350 · leather</small></div></div>
+<div class="why"><b>Best fit · why:</b> they need a bowler and you bowl. 22 of their 23 listed games happened.</div></div>
+<div class="pc"><div class="top"><span class="rk">2</span><div><b>Sunday Sixers vs Jayanagar Juniors</b><small>Sun 5:00 PM · Jayanagar 4th Block · 3.6 km · ₹250 · tennis</small></div></div>
+<div class="why cant"><b>Lower because:</b> they want a spinner, and only 3 of their 7 listed games happened. I can’t check the ground pin: nobody has confirmed it.</div></div>
+<div style="font-size:11.5px;color:var(--soft);margin-top:6px">Bellandur Blasters filled up an hour ago, so I left them out.</div>`,{bot:true,n,t:'8:41 PM'});
+const pSend=n=>b(`I’ll send your request to <b>Farhan</b>, HSR Strikers’ captain. This is what he’ll see:
+<div class="pc"><div class="top"><span class="av2">SP</span><div><b>Skanda P.</b><small>Right-arm medium · 2.8 km away</small></div></div>
+<div class="why"><b>Record:</b> 51 wickets in 42 matches · economy 6.8 · turned up 18 of 18 · paid 18 of 18</div></div>
+<div style="font-size:11.5px;color:var(--soft);margin-top:5px">He won’t see your number until he says yes.</div>`,{bot:true,n,t:'8:42 PM'});
+const fReq=n=>b(`<b>Skanda P. wants to bowl for HSR Strikers</b> · Sun 4:30 PM, Agara Lake turf
+<div class="pc"><div class="top"><span class="av2">SP</span><div><b>Skanda P.</b><small>Right-arm medium · lives 2.8 km from the ground</small></div></div>
+<div class="why"><b>Record:</b> 51 wickets in 42 matches · economy 6.8 · turned up 18 of 18 · paid 18 of 18</div>
+<div class="why cant"><b>Worth knowing:</b> you asked for a fast bowler. Skanda bowls medium pace.</div></div>`,{bot:true,n,t:'8:42 PM'});
+const fYes=n=>b(`Done. Skanda is in, and you’re 11 for Sunday. He’s on the match in CricHeroes.
+<div class="paste">Skanda P. joins us Sun 4:30 PM at Agara Lake turf 🏏 Scoring on CricHeroes: crh.ro/m/hsr-1312</div>`,{bot:true,n,t:'8:50 PM'});
+const sYes=n=>b(`<b>You’re in ✅</b><div class="sum">
+<div><span>Match</span>HSR Strikers vs Agara XI</div>
+<div><span>When</span>Sun 13 Dec, 4:30 PM</div>
+<div><span>Where</span>Agara Lake turf, main gate</div>
+<div><span>Fee</span>₹350, paid at the ground</div>
+<div><span>Captain</span>Farhan A. · his number is now shared with you</div></div>I’ll send the pin at 3:45 PM on Sunday.`,{bot:true,n,t:'8:50 PM'});
+const PLY=[
+ {f:'Ask',t:'Skanda asks for a game in his own words',w:'Thu 10 Dec · 8:40 PM',focus:'A',
+  e:'The other side of the same feature. Skanda is free on Sunday. He doesn’t open CricHeroes and pick one of 5 doors; he types to the CricHeroes chat in WhatsApp the way he’d text a friend. The AI fills his role and area from his CricHeroes profile and marks its one guess.',
+  d:'Decision: show what the AI understood before it searches, with its guesses dashed. A wrong “evening” would hide the right game.',
+  A:()=>chat('8:40 PM',CHAT,SUB,CC,'CH',true,day('Today')+pAsk+pUnd(true)+btns([{l:'Yes, search',go:1},{l:'Change something'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('8:40','Thursday 10 December'),aB:['lk','Locked']},
+ {f:'AI ranks',t:'Two games, ranked, each with a reason',w:'Thu 10 Dec · 8:41 PM',focus:'A',
+  e:'Only games that fit, best first. The reasons come from <b>CricHeroes data</b>: what each team needs, how often their listed games really happened, distance. The second game is shown, but the AI says plainly why it’s lower and what it couldn’t check.',
+  d:'Decision: same ranking rules on both sides. A captain sees how reliable a player is; a player sees how reliable a team is.',
+  A:()=>chat('8:41 PM',CHAT,SUB,CC,'CH',true,day('Today')+pAsk+pUnd()+btns([{l:'Yes, search',done:1},{l:'Change something',done:1}],{row:1})+pRank(true)+b(map2('Pins sit at grounds, never at anyone’s home. Dashed = pin not confirmed.'),{bot:true,t:'8:41 PM'})+btns([{l:'Ask to join 1',go:1},{l:'Ask to join 2'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('8:41','Thursday 10 December'),aB:['lk','Locked']},
+ {f:'What he’ll see',t:'Before sending, Skanda sees exactly what the captain will see',w:'Thu 10 Dec · 8:42 PM',focus:'A',
+  e:'His CricHeroes record is his introduction: wickets, economy, and the two numbers a captain cares about most, <b>turning up</b> and <b>paying the fee</b>. His phone number stays hidden until the captain says yes.',
+  d:'Decision: no surprises about what a stranger sees. Phone numbers are shared only after both sides agree.',
+  A:()=>chat('8:42 PM',CHAT,SUB,CC,'CH',true,day('Today')+pRank()+btns([{l:'Ask to join 1',done:1},{l:'Ask to join 2',done:1}],{row:1})+pSend(true)+btns([{l:'Send request',go:1},{l:'Add a note'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('8:42','Thursday 10 December'),aB:['lk','Locked']},
+ {f:'Captain decides',t:'Farhan gets the request in WhatsApp, with an honest note',w:'Thu 10 Dec · 8:42 PM',focus:'B',
+  e:'Farhan asked for a fast bowler. The AI doesn’t hide that Skanda is medium pace; it says so, next to the record that makes him worth a yes anyway. Farhan decides, not the AI.',
+  d:'Decision: the AI points out the mismatch instead of overselling the player. Trust on both sides is the whole product.',
+  A:()=>chat('8:42 PM',CHAT,SUB,CC,'CH',true,day('Today')+pSend()+btns([{l:'Send request',done:1},{l:'Add a note',done:1}],{row:1})+b('Sent. Farhan usually answers within an hour.',{bot:true,n:1,t:'8:42 PM'})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:()=>chat('8:42 PM',CHAT,SUB,CC,'CH',true,day('Today')+fReq(true)+btns([{l:'Accept',go:1},{l:'Decline'}],{row:1})+btns([{l:'Full profile in CricHeroes'}])),aB:['wa','WhatsApp · CricHeroes chat']},
+ {f:'Both told',t:'Farhan says yes. Both are told, the match is updated',w:'Thu 10 Dec · 8:50 PM',focus:'A',
+  e:'Skanda gets everything he needs on one card, and now the captain’s number. Farhan gets a line to paste into his team group. The match on CricHeroes now lists Skanda, so his record will update after Sunday, like in the captain story.',
+  d:'Decision: one tap on each side, and both apps stay in sync: WhatsApp for the talk, CricHeroes for the record.',
+  A:()=>chat('8:50 PM',CHAT,SUB,CC,'CH',true,day('Today')+pSend()+b('Sent. Farhan usually answers within an hour.',{bot:true,t:'8:42 PM'})+sYes(true)+btns([{l:'Add to calendar'},{l:'Message Farhan'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:()=>chat('8:50 PM',CHAT,SUB,CC,'CH',true,day('Today')+fReq()+btns([{l:'Accept',done:1},{l:'Decline',done:1}],{row:1})+fYes(true)+btns([{l:'Copy for the group'}])),aB:['wa','WhatsApp · CricHeroes chat']}
+];
+
+/* Edge cases: what happens when it doesn't go to plan. Each one is a separate screen. */
+const settings=()=>stat('7:30 PM')+`<div class="ch"><div class="hd"><h2>Game invites</h2><p>CricHeroes · Settings</p></div><div class="set">
+<div class="row"><div><b>Get game invites on WhatsApp</b><small>Only from teams who need your role</small></div><span class="tg"></span></div>
+<div class="sec">Limits</div>
+<div class="row"><div>How far<small>From Koramangala</small></div><b>5 km</b></div>
+<div class="row"><div>At most<small>Fewer, better invites</small></div><b>2 a week</b></div>
+<div class="row"><div>When I play<small>From your last 20 matches</small></div><b>Sun mornings, Sat evenings</b></div>
+<div class="row"><div>Pause invites<small>Injured, exams, travelling</small></div><span class="tg off"></span></div>
+<div class="sec">Who sees what</div>
+<div class="row"><div>Captains see your record, not your number<small>Number shared only after you both say yes</small></div><span class="tg"></span></div>
+<div class="row" style="border:0;background:none;color:var(--soft);font-size:12px">Reply STOP in WhatsApp any time to turn this off.</div></div></div>`;
+const EDGE=[
+ {f:'Opt in',t:'Nobody gets an invite they didn’t ask for',w:'Once, in the CricHeroes app',focus:'B',
+  e:'Skanda only got Arjun’s invite because he turned this on in <b>CricHeroes</b> once. He chooses how far, how many invites a week, and when he plays. Captains see his record, never his number, until both say yes.',
+  d:'Decision: opt-in, with a weekly cap. WhatsApp only lets businesses message people who agreed to it, and each message costs CricHeroes money, so fewer, better invites suit everyone.',
+  A:lockA('7:30','Wednesday 9 December'),aA:['lk','Locked'],B:settings,aB:['ch','CricHeroes app']},
+ {f:'Unclear',t:'The message is missing something',w:'Sat 12 Dec · 9:11 PM',focus:'A',
+  e:'Arjun forwards “need 2 for tmrw guys”: no time, no role. The AI doesn’t guess silently. It asks one question at a time, with the likeliest answer first, taken from the team’s CricHeroes history.',
+  d:'Decision: ask, don’t guess, but make the answer one tap. The usual time comes first because this team has played at 6 AM in 9 of its last 10 games.',
+  A:()=>chat('9:11 PM',CHAT,SUB,CC,'CH',true,day('Today')+b('need 2 for tmrw guys',{me:true,fw:true,t:'9:11 PM'})+b('Tomorrow is Sun 13 Dec. What time?',{bot:true,n:1,t:'9:11 PM'})+btns([{l:'6:00 AM · your usual',go:1},{l:'4:00 PM'},{l:'Another time'}])),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('9:11','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'Says no',t:'A player says no',w:'Sat 12 Dec · 9:30 PM',focus:'A',
+  e:'Rahul can’t make it. The AI tells Arjun straight away and offers the next move. The next name has no turn-up record, and it says so again, so Arjun can choose to widen the search instead.',
+  d:'Decision: after every “no”, give the captain a choice, not a surprise. The AI never invites someone new without asking him.',
+  A:()=>chat('9:30 PM',CHAT,SUB,CC,'CH',true,day('Today')+b('<b>Skanda P. is in ✅</b><br>Rahul K. can’t make it.',{bot:true,t:'9:24 PM'})+b(`You still need 1 bowler. Two options:<div class="pc"><div class="top"><span class="rk">3</span><span class="av2" style="background:#7a817c">NS</span><div><b>Nikhil S.</b><small>Fast · 2.1 km away</small></div></div><div class="why cant"><b>I can’t check this one:</b> 2 matches on CricHeroes, no turn-up record yet.</div></div><div style="margin-top:6px">Or I can look up to 8 km: 2 more bowlers there have records.</div>`,{bot:true,n:1,t:'9:30 PM'})+btns([{l:'Invite Nikhil',go:1},{l:'Look up to 8 km'}],{row:1})),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('9:30','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'Nobody free',t:'Nobody is free',w:'Sat 12 Dec · 10:40 PM',focus:'A',
+  e:'Late on Saturday, nobody with a record is free within 8 km. The AI says so plainly and offers three real next steps, instead of padding the list with strangers or saying nothing.',
+  d:'Decision: an empty result is a screen too. It says what it searched, and what Arjun can do next.',
+  A:()=>chat('10:40 PM',CHAT,SUB,CC,'CH',true,day('Today')+b('need 1 bowler tmrw 6am',{me:true,t:'10:39 PM'})+b(`No bowler with a record is free tomorrow at 6 AM within 8 km. I checked 14.<br><br>What I can do:`,{bot:true,n:1,t:'10:40 PM'})+btns([{l:'Post it on CricHeroes Looking for',go:1},{l:'Ask again at 7 AM'},{l:'Show players with no record'}])),aA:['wa','WhatsApp · CricHeroes chat'],
+  B:lockA('10:40','Saturday 12 December'),aB:['lk','Locked']},
+ {f:'Stop',t:'One word stops the invites',w:'Mon 14 Dec · 6:10 PM',focus:'B',
+  e:'Skanda has exams for a month. He replies “stop”. It works at once, says how to undo it, and offers a pause instead, without asking him why.',
+  d:'Decision: leaving is as easy as joining. If players can’t stop invites, they block the number, and CricHeroes loses the channel for good.',
+  A:lockA('6:10','Monday 14 December'),aA:['lk','Locked'],
+  B:()=>chat('6:10 PM',CHAT,SUB,CC,'CH',true,day('Today')+b('stop',{me:true,t:'6:10 PM'})+b('Done. No more game invites. Turn them back on any time in CricHeroes → Settings → Game invites.<br><br>Just busy for a while? I can pause them instead.',{bot:true,n:1,t:'6:10 PM'})+btns([{l:'Pause for 4 weeks',go:1},{l:'Keep them off'}],{row:1})),aB:['wa','WhatsApp · CricHeroes chat']}
+];
+const STORIES={
+ captain:{name:'Captain is 2 short',sub:'8 steps',labA:'Arjun’s phone · captain',labB:'Skanda’s phone · bowler',steps:CAP},
+ player:{name:'Player wants a game',sub:'5 steps',labA:'Skanda’s phone · bowler',labB:'Farhan’s phone · captain',steps:PLY},
+ edge:{name:'When it goes wrong',sub:'5 cases',labA:'Arjun’s phone · captain',labB:'Skanda’s phone · bowler',steps:EDGE}
+};
+let cur='captain',i=0;
+function render(){const st=STORIES[cur],S=st.steps,s=S[i];
+ $('#tabs').innerHTML=Object.entries(STORIES).map(([k,v])=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}>${v.name}<small>${v.sub}</small></a>`).join('');
+ $('#labA').textContent=st.labA;$('#labB').textContent=st.labB;
+ $('#sn').textContent=`${st.name} · step ${i+1} of ${S.length}`;$('#st').textContent=s.t;$('#sw').textContent=s.w;$('#se').innerHTML=s.e;$('#sd').textContent=s.d;
+ $('#A').innerHTML=s.A();$('#B').innerHTML=s.B();
+ for(const [k,a] of [['A',s.aA],['B',s.aB]]){const e=$('#app'+k);e.className='app '+a[0];e.textContent=a[1];$('#ph'+k).classList.toggle('dim',s.focus!==k)}
+ document.querySelectorAll('.msgs').forEach(m=>m.scrollTop=m.scrollHeight);
+ $('#dots').innerHTML=S.map((_,j)=>`<button aria-label="Step ${j+1}" ${j===i?'aria-current="step"':''} data-j="${j}"></button>`).join('');
+ $('#flow').innerHTML=S.map((x,j)=>`<span class="${j===i?'on':''}">${j+1} · ${x.f}</span>`).join('');
+ $('#prev').disabled=i===0;$('#next').textContent=i===S.length-1?'Start again':'Next';
+}
+function go(n){const L=STORIES[cur].steps.length;i=(n+L)%L;render();if(innerWidth<900)scrollTo({top:0,behavior:'smooth'})}
+function fromHash(){const h=location.hash.slice(1);cur=STORIES[h]?h:'captain';i=0;render()}
+$('#next').onclick=()=>go(i===STORIES[cur].steps.length-1?0:i+1);$('#prev').onclick=()=>go(i-1);
+$('#dots').onclick=e=>{const j=e.target.dataset.j;if(j!==undefined)go(+j)};
+document.addEventListener('click',e=>{if(e.target.closest('[data-next]'))go(i+1)});
+document.addEventListener('keydown',e=>{const L=STORIES[cur].steps.length;if(e.key==='ArrowRight')go(Math.min(i+1,L-1));if(e.key==='ArrowLeft')go(Math.max(i-1,0))});
+addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,1634 @@
+/* WhatsApp @where — concept by Skanda Prabhakar. Not made by or for WhatsApp or Meta.
+   Light-mode iOS look rebuilt from Skanda's own iPhone 17 Pro Max recording (WhatsApp 2.26.48). */
+:root{
+ --wa:#1da053;--wad:#1da053;--wadk:#008069;--wtx:#0b8a4a;--out:#d9fdd3;--in:#fff;--bg:#efeae4;--ink:#0b0b0c;--soft:#8a8a8e;--soft2:#6b6b70;
+ --line:rgba(60,60,67,.16);--grp:#f2f2f7;--fill:rgba(118,118,128,.12);--blue:#007aff;--red:#ff3b30;--tick:#2f8cf6;
+ --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --spring:cubic-bezier(.32,.72,0,1);--W:440px;--H:956px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#e9e6e1;color:var(--ink);font:17px/1.3 var(--sys);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none;padding:0;margin:0}
+svg{display:block}
+[hidden]{display:none!important}
+
+/* ---------- stage (desktop) ---------- */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;padding:16px max(16px,env(safe-area-inset-left,0px))}
+.devwrap{position:relative;flex:none;width:calc(var(--W) + 16px);height:calc(var(--H) + 16px);transform-origin:center;}
+.dev{position:absolute;inset:0;border-radius:67px;background:#1c1c1e;padding:8px;box-shadow:0 50px 100px -40px rgba(0,0,0,.55),inset 0 0 0 2px #3a3a3c,inset 0 0 0 5px #0d0d0d}
+.screen{position:relative;width:var(--W);height:var(--H);border-radius:60px;overflow:hidden;background:#000;isolation:isolate;contain:layout paint}
+.island{position:absolute;top:14px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000;z-index:900;pointer-events:none}
+.homebar{position:absolute;bottom:8px;left:50%;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:#000;z-index:900;pointer-events:none;opacity:.85}
+.homebar.lt{background:#fff}
+.guide{width:380px;max-height:calc(100vh - 40px);overflow:auto;flex:none;scrollbar-width:none}
+.guide::-webkit-scrollbar{display:none}
+.concept{font-size:12.5px;color:#5c5c60;margin-bottom:14px;line-height:1.4}
+.concept b{color:#111}
+.g-h{font:700 28px/1.12 var(--sys);letter-spacing:-.02em;margin:0 0 6px}
+.g-sub{font-size:15px;color:#4a4a4f;margin:0 0 18px}
+.g-card{background:#fff;border-radius:22px;padding:16px 16px 12px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:12px}
+.g-k{font:700 11.5px var(--sys);letter-spacing:.08em;text-transform:uppercase;color:#8a8a8e;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;height:34px;border-radius:9px;font-size:14px;font-weight:600;color:#3a3a3c;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12);color:#000}
+.seg .dotn{width:8px;height:8px;border-radius:50%;background:var(--wa)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:10px;padding:7px 0;font-size:14.5px;color:#3a3a3c;align-items:flex-start;line-height:1.35}
+.steps li:before{counter-increment:s;content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--fill);font:700 12px/22px var(--sys);text-align:center;color:#6b6b70}
+.steps li.done{color:#9a9aa0}.steps li.done:before{content:"✓";background:#d9fdd3;color:var(--wadk)}
+.steps li.now{color:#000;font-weight:600}.steps li.now:before{background:var(--wa);color:#fff}
+.g-row{display:flex;gap:8px;flex-wrap:wrap}
+.g-btn{height:36px;padding:0 14px;border-radius:18px;background:var(--fill);font-size:14px;font-weight:600}
+.g-btn.p{background:#111;color:#fff}
+.g-note{font-size:12.5px;color:#8a8a8e;margin-top:8px;line-height:1.4}
+.g-close{display:none}
+.mtop{display:none}
+
+/* hint glow (story path) */
+.hint{position:relative}
+.hint:after{content:"";position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 0 3px rgba(37,211,102,.85);animation:hint 1.5s ease-in-out infinite;pointer-events:none;z-index:5}
+@keyframes hint{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(1.04)}}
+body.nohint .hint:after{display:none}
+
+/* ---------- app layers ---------- */
+.app{position:absolute;inset:0;background:#fff;overflow:hidden}
+.layer{position:absolute;inset:0;overflow:hidden;background:#fff;will-change:transform}
+.layer.chat{background:var(--bg)}
+.shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.sb{position:absolute;top:0;left:0;right:0;height:56px;display:flex;justify-content:space-between;align-items:center;padding:4px 36px 0 44px;font:600 17px/1 var(--sys);z-index:800;pointer-events:none;color:#000;transition:color .3s}
+.sb.lt{color:#fff}
+.sb .r{display:flex;gap:7px;align-items:center}.sb svg{height:13px;width:auto;fill:currentColor}
+.sb .bell{width:15px;height:15px;margin-left:5px}
+.sb .bat{display:flex;align-items:center}
+
+/* glass buttons (iOS 26) */
+.gl{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 2px 10px rgba(0,0,0,.08),inset 0 0 0 .5px rgba(255,255,255,.7),0 0 0 .5px rgba(0,0,0,.06)}
+.gbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .2s var(--spring)}
+.gbtn:active,.pill:active{transform:scale(.92)}
+.gbtn svg{width:22px;height:22px}
+.pill{height:44px;border-radius:22px;display:flex;align-items:center;gap:14px;padding:0 14px;flex:none;transition:transform .2s var(--spring)}
+.pill svg{width:24px;height:24px}
+.gplus{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 2px 8px rgba(37,211,102,.35)}
+.gplus svg{width:22px;height:22px}
+
+/* ---------- chats list ---------- */
+.cl{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-top:62px;padding-bottom:120px;scrollbar-width:none;overscroll-behavior:contain}
+.cl::-webkit-scrollbar{display:none}
+.cltop{position:absolute;top:56px;left:0;right:0;height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;z-index:20}
+.cltop .sp{flex:1}
+.cltop .mini{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:17px;opacity:0;transition:opacity .2s;pointer-events:none}
+.clhead{position:absolute;top:0;left:0;right:0;height:116px;z-index:15;pointer-events:none;background:linear-gradient(#fff 72%,rgba(255,255,255,0));opacity:0;transition:opacity .2s}
+.cl.scrolled~.clhead,.app .clhead.on{opacity:1}
+.big{font:700 34px/1.1 var(--sys);letter-spacing:-.02em;padding:56px 20px 10px}
+.srch{margin:0 20px;height:44px;border-radius:22px;background:var(--fill);display:flex;align-items:center;gap:8px;padding:0 14px;color:#8a8a8e;font-size:17px}
+.srch svg{width:20px;height:20px}
+.chips{display:flex;gap:8px;padding:12px 20px 4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 13px;border-radius:17px;border:1px solid #e0e0e4;font-size:15px;font-weight:500;color:#3a3a3c;display:flex;align-items:center;gap:5px;background:#fff}
+.chip small{font-size:13px;color:#8a8a8e}
+.chip.on{background:#d9fdd3;border-color:#d9fdd3;color:#0b5a2e}
+.arch{display:flex;align-items:center;gap:20px;padding:14px 20px 14px 28px;font-size:17px;font-weight:500;color:#1c1c1e}
+.arch svg{width:22px;height:22px;color:#6b6b70}
+.arch span{margin-left:auto;color:#8a8a8e;font-size:15px;font-weight:400}
+.row{position:relative;display:block;width:100%;overflow:hidden}
+.rowin{display:flex;gap:12px;padding:10px 20px 0;background:#fff;position:relative;z-index:2;transition:transform .35s var(--spring);touch-action:pan-y}
+.rowin:active{background:#f2f2f2}
+.rowin .bd{flex:1;min-width:0;border-bottom:.5px solid var(--line);padding-bottom:12px;min-height:84px}
+.row:last-child .bd{border-bottom:0}
+.rowin .l1{display:flex;align-items:baseline;gap:8px}
+.rowin .nm{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowin .tm{font-size:14px;color:#8a8a8e;flex:none}
+.rowin .tm.u{color:var(--wad)}
+.rowin .l2{display:flex;gap:8px;margin-top:2px;align-items:flex-start}
+.rowin .pv{flex:1;min-width:0;font-size:15px;color:#8a8a8e;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rowin .pv i{font-style:italic}
+.rowin .pv .tk{display:inline-block;vertical-align:-2px;width:17px;height:11px;margin-right:3px}
+.rowin .bad{display:flex;gap:6px;align-items:center;flex:none;margin-top:3px}
+.ub{min-width:22px;height:22px;border-radius:11px;background:var(--wad);color:#fff;font:600 13px/22px var(--sys);text-align:center;padding:0 6px}
+.ub.mu{background:#b9b9be}
+.mut{width:18px;height:18px;color:#a1a1a6}
+.pinic{width:16px;height:16px;color:#a1a1a6}
+.rowact{position:absolute;top:0;bottom:0;display:flex;z-index:1}
+.rowact.l{left:0}.rowact.r{right:0}
+.rowact button{width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-size:13px;font-weight:500}
+.rowact button svg{width:24px;height:24px}
+.av{border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:600;background:#c7c7cc center/cover no-repeat;overflow:hidden;position:relative}
+.av.ph{background-color:#e6e6ea;color:#a1a1a6}
+.av.ph svg{width:58%;height:58%}
+.av56{width:56px;height:56px;font-size:22px}.av44{width:44px;height:44px;font-size:18px}.av40{width:40px;height:40px;font-size:16px}.av36{width:36px;height:36px;font-size:14px}.av30{width:30px;height:30px;font-size:12px}.av28{width:28px;height:28px;font-size:11px}.av24{width:24px;height:24px;font-size:10px}.av20{width:20px;height:20px;font-size:9px}
+.grpav{background:linear-gradient(135deg,#1b8a4b,#0b5a2e)}
+.grpav span{font-size:26px}
+.metaai{position:absolute;right:20px;bottom:110px;width:52px;height:52px;border-radius:50%;z-index:30;display:grid;place-items:center;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.metaai i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 30deg,#4f8cff,#9b5cff,#ff5fa2,#4f8cff);-webkit-mask:radial-gradient(circle,transparent 7px,#000 8px);mask:radial-gradient(circle,transparent 7px,#000 8px)}
+.tabs{position:absolute;left:18px;right:18px;bottom:24px;height:64px;border-radius:32px;display:flex;align-items:center;padding:0 6px;z-index:40}
+.tab{flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:500;color:#1c1c1e;position:relative}
+.tab svg{width:27px;height:27px}
+.tab.on{background:rgba(118,118,128,.14)}
+.tab .tb{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--wad);color:#fff;font:600 11.5px/18px var(--sys);padding:0 5px;border:2px solid #f6f6f6;box-sizing:content-box}
+.tab .youav{width:27px;height:27px}
+
+/* ---------- chat ---------- */
+.wall{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background-color:var(--bg);background-image:var(--doodle);background-size:240px 240px;scrollbar-width:none;overscroll-behavior:contain;padding:120px 0 12px}
+.wall::-webkit-scrollbar{display:none}
+.msgs{display:flex;flex-direction:column;padding:0 12px;min-height:100%;justify-content:flex-end}
+.chd{position:absolute;top:0;left:0;right:0;height:118px;z-index:20;pointer-events:none;background:linear-gradient(rgba(239,231,222,.94) 60%,rgba(239,231,222,0))}
+.crow{position:absolute;top:58px;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px 0 18px;z-index:21}
+.crow .who{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left}
+.crow .who b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.crow .who small{display:block;font-size:13px;color:#6b6b70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .who small.ty{color:var(--wadk)}
+.crow .tx{min-width:0;flex:1}
+.vpill{padding:0 12px;gap:4px}
+.vpill .cv{width:11px;height:11px}
+.pinbar{position:absolute;top:112px;left:0;right:0;height:42px;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:15px;z-index:19;background:rgba(246,243,239,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:.5px solid var(--line)}
+.pinbar svg{width:18px;height:18px;color:#6b6b70}
+.pinbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day{align-self:center;margin:8px 0;padding:5px 12px;border-radius:10px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600;color:#3a3a3c;box-shadow:0 1px .5px rgba(0,0,0,.08)}
+.unr{align-self:stretch;margin:8px -12px;padding:6px;text-align:center;background:rgba(255,255,255,.55);font-size:14px;font-weight:600;color:#3a3a3c}
+.sysl{align-self:center;max-width:86%;margin:6px 0;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.95);font-size:13.5px;color:#3a3a3c;text-align:center;box-shadow:0 1px .5px rgba(0,0,0,.08);line-height:1.35}
+.sysl b{font-weight:600;color:#000}.sysl a{font-weight:700;color:var(--wadk);cursor:pointer}
+.e2e{align-self:center;max-width:90%;margin:8px 0 10px;padding:7px 12px;border-radius:10px;background:#fdf4c5;font-size:13px;color:#4a4000;text-align:center;line-height:1.35}
+.mw{display:flex;align-items:flex-end;gap:6px;position:relative;margin-top:2px;touch-action:pan-y}
+.mw.first{margin-top:8px}
+.mw.o{justify-content:flex-end}
+.mw .gav{width:30px;flex:none;align-self:flex-end}
+.mw .gav .av{width:30px;height:30px;font-size:12px}
+.m{position:relative;max-width:78%;padding:6px 10px 6px 11px;border-radius:18px;background:var(--in);box-shadow:0 1px .5px rgba(11,20,26,.13);font-size:17px;line-height:1.3;word-wrap:break-word;transition:transform .25s var(--spring)}
+.mw.o .m{background:var(--out)}
+.m .n{font-size:15px;font-weight:600;margin-bottom:1px;line-height:1.25}
+.m .tx{white-space:pre-wrap}
+.m .mt{float:right;margin:10px -2px -4px 10px;font-size:12px;color:#8a8a8e;display:inline-flex;align-items:center;gap:3px;line-height:1;position:relative;top:2px}
+.mw.o .m .mt{color:#5f8a6a}
+.m .mt .tk{width:17px;height:11px}
+.m .mt .tk.r{color:var(--tick)}.m .mt .tk.d{color:#8a8a8e}.m .mt .tk.s{color:#8a8a8e}
+.m .mt .st{width:12px;height:12px;color:#8a8a8e}
+.m .mn{color:var(--wadk);font-weight:500}
+.mw.o .m .mn{color:#1b7a46}
+.m .rq{display:block;margin:2px -4px 5px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.05);border-left:4px solid var(--wad);font-size:14.5px;line-height:1.3;cursor:pointer}
+.mw.o .m .rq{background:rgba(0,0,0,.06)}
+.m .rq b{display:block;font-size:14px;font-weight:600;color:var(--wadk)}
+.m .rq span{color:#555;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m .del{color:#8a8a8e;font-style:italic;display:inline-flex;gap:6px;align-items:center}
+.reacts{position:absolute;bottom:-17px;left:10px;height:26px;padding:0 7px;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);display:flex;align-items:center;gap:2px;font-size:15px;z-index:3;cursor:pointer;animation:rpop .35s var(--spring)}
+.mw.o .reacts{left:auto;right:10px}
+.reacts small{font-size:12px;color:#6b6b70;margin-left:2px}
+.mw.hasr{margin-bottom:18px}
+@keyframes rpop{from{transform:scale(.3);opacity:0}}
+.rply{position:absolute;left:-36px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;opacity:0;transform:scale(.5);color:#3a3a3c}
+.rply svg{width:16px;height:16px}
+.m.new{animation:min .32s var(--spring) both}
+@keyframes min{from{transform:translateY(16px) scale(.96);opacity:0}}
+.typing{display:inline-flex;gap:4px;padding:6px 2px 4px}
+.typing i{width:8px;height:8px;border-radius:50%;background:#9a9aa0;animation:td 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* composer */
+.comp{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:0 10px 34px;transition:transform .42s var(--spring)}
+.comp .rbar{margin:0 2px 6px 46px;background:rgba(255,255,255,.96);border-radius:16px;padding:8px 10px 8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08);animation:min .3s var(--spring)}
+.comp .rbar .q{flex:1;min-width:0;border-left:4px solid var(--wad);padding-left:9px;font-size:14px;line-height:1.3}
+.comp .rbar .q b{display:block;color:var(--wadk);font-weight:600}
+.comp .rbar .q span{color:#6b6b70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.comp .rbar button svg{width:18px;height:18px;color:#6b6b70}
+.crow2{display:flex;align-items:flex-end;gap:10px}
+.cplus{width:36px;height:40px;display:grid;place-items:center;flex:none;color:#1c1c1e}
+.cplus svg{width:26px;height:26px;transition:transform .3s var(--spring)}
+.field{flex:1;min-height:40px;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.08);display:flex;align-items:flex-end;padding:0 8px 0 14px;min-width:0}
+.field textarea{flex:1;min-width:0;resize:none;height:40px;max-height:120px;padding:9px 0;line-height:22px;font-size:17px;caret-color:var(--wa);overflow:hidden}
+.field textarea::placeholder{color:#a1a1a6}
+.field .stk{width:40px;height:40px;display:grid;place-items:center;color:#3a3a3c;flex:none}
+.field .stk svg{width:22px;height:22px}
+.cic{width:32px;height:40px;display:grid;place-items:center;color:#1c1c1e;flex:none}
+.cic svg{width:25px;height:25px}
+.mic,.send{width:40px;height:40px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;flex:none}
+.mic svg,.send svg{width:21px;height:21px}
+.send{animation:rpop .25s var(--spring)}
+.mpop{position:absolute;left:10px;right:10px;bottom:calc(100% + 6px);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.18);overflow:hidden;max-height:300px;overflow-y:auto;animation:min .25s var(--spring);transform-origin:bottom}
+.mpop button{display:flex;gap:12px;align-items:center;width:100%;padding:9px 16px;font-size:17px}
+.mpop button+button{border-top:.5px solid var(--line)}
+.mpop small{display:block;font-size:13px;color:#8a8a8e}
+.mpop .ico{width:36px;height:36px;display:grid;place-items:center;flex:none}
+.mpop .ico svg{width:26px;height:26px}
+.nb{margin-left:auto;font:700 11px var(--sys);color:var(--wadk);background:#d9fdd3;padding:3px 8px;border-radius:9px}
+/* keyboard (visual, desktop) */
+.kb{position:absolute;left:0;right:0;bottom:0;height:318px;background:rgba(209,212,219,.92);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);z-index:29;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .42s var(--spring);padding:10px 4px 0;user-select:none}
+.kb.on{transform:none}
+.kb .sug{display:flex;height:38px;align-items:center;font-size:16px;color:#1c1c1e}
+.kb .sug span{flex:1;text-align:center}.kb .sug span+span{border-left:1px solid rgba(0,0,0,.12)}
+.kb .kr{display:flex;justify-content:center;gap:6px;margin:9px 0}
+.kb .k{height:44px;min-width:36px;flex:0 0 36px;border-radius:9px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.25);display:grid;place-items:center;font-size:22px;color:#000}
+.kb .k.w{flex:0 0 46px;background:#abb0ba;font-size:16px}
+.kb .k.sp{flex:1 1 auto;max-width:186px}
+.kb .k.rt{flex:0 0 92px;background:#abb0ba}
+.kb .k:active{background:#c8ccd3}
+.kb .bot{display:flex;justify-content:space-between;padding:6px 26px 0;color:#3a3a3c}
+.kb .bot svg{width:26px;height:26px}
+
+/* + tray */
+.tray{position:absolute;left:8px;right:8px;bottom:8px;z-index:31;border-radius:38px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 -4px 30px rgba(0,0,0,.12);padding:10px 0 0;transform:translateY(110%);transition:transform .45s var(--spring);overflow:hidden;touch-action:none}
+.tray.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#d1d1d6;margin:0 auto 14px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;padding:0 10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:#1c1c1e;position:relative}
+.tile .ti{width:56px;height:56px;border-radius:50%;background:#f2f2f4;display:grid;place-items:center;transition:transform .2s var(--spring)}
+.tile:active .ti{transform:scale(.9)}
+.tile .ti svg{width:30px;height:30px}
+.tile .nw{position:absolute;top:-4px;left:calc(50% + 12px);background:var(--wa);color:#fff;font:800 9.5px/1 var(--sys);padding:3px 6px;border-radius:8px;letter-spacing:.03em}
+.recent{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:16px;height:226px;overflow:hidden}
+.recent i{display:block;background:#ddd center/cover;aspect-ratio:1}
+
+/* long-press focus */
+.focus{position:absolute;inset:0;z-index:600;display:none}
+.focus.on{display:block}
+.focus .bk{position:absolute;inset:0;background:rgba(240,236,232,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .25s}
+.focus.on .bk{opacity:1}
+.focus .clone{position:absolute;transition:transform .35s var(--spring)}
+.rbarx{position:absolute;height:52px;border-radius:26px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.18);display:flex;align-items:center;gap:2px;padding:0 8px;transform-origin:var(--ox,50%) 100%;animation:pop .38s var(--spring) both}
+.rbarx button{width:42px;height:42px;font-size:29px;display:grid;place-items:center;border-radius:50%;transition:transform .15s}
+.rbarx button:active,.rbarx button:hover{transform:scale(1.25)}
+.rbarx button.sel{background:#e5e5ea}
+.rbarx .more{width:34px;height:34px;border-radius:50%;background:#efeff1;color:#6b6b70;font-size:22px;margin-left:2px}
+.mmenu{position:absolute;width:250px;border-radius:24px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden;transform-origin:var(--ox,50%) 0;animation:pop .38s var(--spring) both}
+.mmenu button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 18px;font-size:17px}
+.mmenu button svg{width:22px;height:22px}
+.mmenu button.red{color:var(--red)}
+.mmenu hr{border:0;height:6px;background:rgba(0,0,0,.05);margin:0}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;top:62px;z-index:400;background:var(--grp);border-radius:38px 38px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .5s var(--spring);box-shadow:0 -10px 40px rgba(0,0,0,.18);overflow:hidden}
+.sheet.on{transform:none}
+.sheet.full{top:0;border-radius:0}
+.sdim{position:absolute;inset:0;background:#000;opacity:0;z-index:399;transition:opacity .45s;pointer-events:none}
+.sdim.on{opacity:.28;pointer-events:auto}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 8px;flex:none;position:relative}
+.shd .ttl{position:absolute;left:70px;right:70px;text-align:center;font-weight:600;font-size:17px;pointer-events:none;line-height:1.2}
+.shd .ttl small{display:block;font-size:12px;color:#8a8a8e;font-weight:400}
+.xb{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.08);flex:none}
+.xb svg{width:20px;height:20px}
+.sendb{height:44px;padding:0 18px;border-radius:22px;background:#e3e3e8;color:#a1a1a6;font-weight:600;font-size:17px;transition:background .2s,color .2s}
+.sendb.on{background:var(--wa);color:#fff}
+.sbody{flex:1;overflow-y:auto;padding:4px 20px 40px;scrollbar-width:none;overscroll-behavior:contain}
+.sbody::-webkit-scrollbar{display:none}
+.lbl{font-size:15px;color:#6b6b70;margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:center}
+.lbl:first-child{margin-top:8px}
+.grp{background:#fff;border-radius:26px;overflow:hidden}
+.it{display:flex;align-items:center;gap:12px;padding:13px 18px;width:100%;font-size:17px;min-height:52px;position:relative}
+.it+.it:before{content:"";position:absolute;top:0;left:18px;right:0;border-top:.5px solid var(--line)}
+.it.ix+.it:before,.grp .it.ia+.it:before{left:66px}
+.it small{display:block;font-size:13.5px;color:#8a8a8e;line-height:1.3}
+.it .v{margin-left:auto;color:#8a8a8e;font-size:16px;text-align:right}
+.it .chev{width:14px;height:14px;color:#c4c4c7;flex:none;margin-left:auto}
+.it input.tin{flex:1;min-width:0;font-size:17px}
+.it input.tin.big{font-size:22px;font-weight:600}
+.it input::placeholder{color:#a1a1a6}
+.note{font-size:13px;color:#8a8a8e;margin:8px 8px 0;line-height:1.4}
+.note a{color:var(--wadk);font-weight:600}
+.sw{width:52px;height:32px;border-radius:16px;background:#e5e5ea;position:relative;flex:none;margin-left:auto;transition:background .25s}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:left .3s var(--spring)}
+.sw.on{background:var(--wa)}.sw.on:after{left:22px}
+.ck{width:24px;height:24px;border-radius:50%;border:1.6px solid #c4c4c7;flex:none;margin-left:auto;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.ck.on{background:var(--wa);border-color:var(--wa)}
+.ck.on:after{content:"";width:9px;height:5px;border:2.2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ck.dis{opacity:.35}
+.rd{width:24px;height:24px;border-radius:50%;border:1.6px solid #c4c4c7;flex:none;margin-left:auto;display:grid;place-items:center}
+.rd.on{border-color:var(--wa)}.rd.on:after{content:"";width:13px;height:13px;border-radius:50%;background:var(--wa)}
+.gic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.gic svg{width:20px;height:20px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kind{background:#fff;border-radius:18px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:#3a3a3c;border:2px solid transparent;transition:border-color .15s,transform .2s var(--spring)}
+.kind:active{transform:scale(.95)}
+.kind span{font-size:24px;line-height:1.1}
+.kind.on{border-color:var(--wa);background:#f0fdf3;color:#0b5a2e}
+.tag{font:600 11.5px var(--sys);padding:3px 8px;border-radius:8px;background:#d9fdd3;color:#0b5a2e;white-space:nowrap}
+.tag.y{background:#fff1c7;color:#7a5600}.tag.g{background:var(--fill);color:#3a3a3c}.tag.r{background:#ffe3e1;color:#b3261e}
+.bigbtn{display:block;width:100%;height:54px;border-radius:27px;background:var(--wa);color:#fff;font-weight:600;font-size:17px;margin-top:18px;transition:transform .2s var(--spring),opacity .2s}
+.bigbtn:active{transform:scale(.97)}
+.bigbtn.sec{background:#fff;color:var(--wadk)}
+.bigbtn.red{background:#fff;color:var(--red)}
+.bigbtn:disabled{opacity:.4}
+.srch2{display:flex;align-items:center;gap:8px;height:44px;border-radius:22px;background:#fff;padding:0 14px;color:#8a8a8e;font-size:17px;margin:4px 0 10px}
+.srch2 svg{width:18px;height:18px}
+.srch2 input{flex:1}
+
+/* pushed pages */
+.page{background:var(--grp)}
+.phd{position:absolute;top:56px;left:0;right:0;height:58px;display:flex;align-items:center;gap:10px;padding:0 16px;z-index:20}
+.phd .ttl{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:17px;pointer-events:none}
+.phd .sp{flex:1}
+.pbody{position:absolute;inset:0;overflow-y:auto;padding:120px 20px 40px;scrollbar-width:none;overscroll-behavior:contain}
+.pbody::-webkit-scrollbar{display:none}
+.ptitle{font:700 30px/1.15 var(--sys);letter-spacing:-.02em;margin:2px 4px 4px}
+.pk{font-size:15px;color:#6b6b70;margin:0 4px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghd{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px 8px;font-size:20px;font-weight:700}
+.ghd span{font-size:15px;color:#8a8a8e;font-weight:400}
+.smallbtn{height:32px;padding:0 13px;border-radius:16px;background:#e7f7ec;color:var(--wadk);font-size:14px;font-weight:600;flex:none;margin-left:auto}
+.smallbtn:disabled{background:var(--fill);color:#8a8a8e}
+
+/* @where card */
+.wc{width:300px;margin:-2px -4px -2px -5px}
+.wc .top{display:flex;gap:11px;align-items:center;padding:6px 6px 8px}
+.wc .wi{width:44px;height:44px;border-radius:14px;background:#e7f7ec;display:grid;place-items:center;flex:none}
+.mw.o .wc .wi{background:#fff}
+.wc .wi svg{width:26px;height:26px}
+.wc .k{font:700 12px var(--sys);letter-spacing:.02em;color:var(--wadk)}
+.wc .tt{font-size:17px;font-weight:600;line-height:1.25}
+.wc .ln{display:flex;align-items:center;gap:7px;font-size:14px;color:#3a3a3c;padding:2px 6px}
+.wc .ln svg{width:16px;height:16px;color:#6b6b70;flex:none}
+.wc .st{display:flex;align-items:center;gap:8px;padding:8px 6px 6px;font-size:14px;color:#3a3a3c}
+.wc .st.go{width:100%;background:none;border:0;font:inherit;font-size:14px;text-align:left;color:var(--wtx);font-weight:500;cursor:pointer;border-radius:10px}.wc .st.go:active{background:rgba(0,0,0,.05)}.wc .st .chev{margin-left:auto;font-size:20px;line-height:1;color:var(--wtx)}
+.wc .bar{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin:2px 6px 8px;overflow:hidden;display:flex}
+.wc .bar i{display:block;height:100%;background:var(--wa);transition:width .6s var(--spring)}
+.wc .bar i.dc{background:#c7c7cc}
+.stack{display:flex}
+.stack .av{border:2px solid #fff;margin-left:-8px}
+.stack .av:first-child{margin-left:0}
+.mw.o .stack .av{border-color:var(--out)}
+.wc .acts{display:flex;border-top:.5px solid rgba(0,0,0,.1);margin:6px -6px 0}
+.wc .acts button{flex:1;padding:12px 0 10px;text-align:center;font-weight:600;font-size:16px;color:var(--wadk)}
+.wc .acts button+button{border-left:.5px solid rgba(0,0,0,.1)}
+.wc .acts .dec{color:#3a3a3c;font-weight:500}
+.wc .mine{padding:2px 6px 4px;font-size:13.5px;color:#0b5a2e;display:flex;gap:6px;align-items:center}
+.wc .mine svg{width:15px;height:15px}
+.m.card{padding:6px 8px 0}
+.m.card .mt{float:none;display:flex;justify-content:flex-end;margin:4px 2px 8px}
+
+/* poll */
+.poll{width:300px;margin:0 -2px}
+.poll .q{font-size:17px;font-weight:600;padding:2px 4px 2px;line-height:1.3}
+.poll .hint2{font-size:13px;color:#6b6b70;display:flex;gap:5px;align-items:center;padding:2px 4px 8px}
+.poll .hint2 svg{width:16px;height:12px}
+.po{padding:8px 4px 4px;display:block;width:100%}
+.po .l{display:flex;align-items:center;gap:10px;font-size:17px}
+.po .l .nm{flex:1;min-width:0;line-height:1.25}
+.po .l .nm small{display:block;font-size:12.5px;color:#6b6b70}
+.po .rr{width:24px;height:24px;border-radius:50%;border:1.6px solid #8a8a8e;flex:none;transition:all .2s}
+.mw.o .po .rr{border-color:#7a9a82}
+.po .rr.on{background:var(--wad);border-color:var(--wad);position:relative}
+.po .rr.on:after{content:"";position:absolute;left:6px;top:6px;width:9px;height:5px;border:2.2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg)}
+.po .c{display:flex;gap:4px;align-items:center;font-size:14px;color:#3a3a3c;flex:none}
+.po .bb{height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin:7px 0 0 34px;overflow:hidden}
+.po .bb i{display:block;height:100%;background:var(--wad);border-radius:3px;transition:width .5s var(--spring)}
+.vv{display:block;width:calc(100% + 16px);border-top:.5px solid rgba(0,0,0,.1);text-align:center;padding:11px 0 10px;color:#0b7a42;font-size:16px;margin:6px -8px 0}
+.addo{display:flex;align-items:center;gap:10px;padding:10px 4px 4px;color:#0b7a42;font-size:16px}
+.fromw{display:inline-flex;align-items:center;gap:4px;font:700 11.5px var(--sys);color:var(--wadk);background:#e7f7ec;padding:3px 8px;border-radius:8px}
+.mw.o .fromw{background:#fff}
+.fromw svg{width:12px;height:12px}
+
+/* event */
+.ev{width:304px;margin:-3px -6px 0}
+.ev .cv{height:150px;border-radius:14px 14px 0 0;overflow:hidden;background:#cfe9d6 center/cover}
+.ev .bd{display:flex;gap:12px;padding:10px 8px 4px;align-items:flex-start}
+.ev .ci{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-items:center;flex:none}
+.ev .ci svg{width:20px;height:20px}
+.ev b{font-size:17px;display:block;line-height:1.25}
+.ev .dt{font-size:14.5px;color:#3a3a3c;line-height:1.35}
+.ev .loc{display:flex;gap:4px;align-items:center;font-size:14.5px;color:#3a3a3c;margin-top:3px}
+.ev .loc svg{width:14px;height:14px;color:var(--wadk);flex:none}
+.ev .bt{display:block;width:calc(100% + 16px);border-top:.5px solid rgba(0,0,0,.1);text-align:center;padding:11px 0 10px;color:#0b7a42;font-size:16px;margin:0 -8px}
+
+/* places */
+.mapbox{position:absolute;top:0;left:0;right:0;height:470px;overflow:hidden;background:#f1efe9;touch-action:none}
+.mapbox svg.base{position:absolute;left:0;top:0;transform-origin:0 0}
+.mapbox .pins{position:absolute;inset:0;pointer-events:none}
+.mpin{position:absolute;width:34px;height:42px;margin:-42px 0 0 -17px;pointer-events:auto;transition:transform .3s var(--spring);transform-origin:50% 100%}
+.mpin svg{width:34px;height:42px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.mpin b{position:absolute;top:7px;left:0;right:0;text-align:center;color:#fff;font:700 14px/1 var(--sys)}
+.mpin.sel{transform:scale(1.25);z-index:3}
+.zone{position:absolute;border-radius:50%;background:rgba(37,211,102,.14);border:2px dashed rgba(29,170,97,.75);pointer-events:none;transition:all .6s var(--spring)}
+.zonel{position:absolute;transform:translate(-50%,-50%);font:700 12px var(--sys);color:#0b5a2e;background:rgba(255,255,255,.9);padding:3px 8px;border-radius:9px;pointer-events:none;white-space:nowrap;transition:all .6s var(--spring)}
+.mapattr{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:#6b6b70;background:rgba(255,255,255,.7);padding:1px 5px;border-radius:5px}
+.psheet{position:absolute;left:0;right:0;bottom:0;top:400px;background:#fff;border-radius:34px 34px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);z-index:10;display:flex;flex-direction:column;transition:top .45s var(--spring)}
+.psheet.up{top:130px}
+.psheet .grab{margin:8px auto 6px;cursor:grab}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;flex:none;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--fill);font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.fchip.on{background:#111;color:#fff}
+.fchip svg{width:14px;height:14px}
+.plist{flex:1;overflow-y:auto;padding:0 16px 120px;scrollbar-width:none;overscroll-behavior:contain}
+.plist::-webkit-scrollbar{display:none}
+.sorted{font-size:13px;color:#8a8a8e;padding:2px 4px 8px;display:flex;justify-content:space-between}
+.pc{display:block;width:100%;border-radius:22px;border:1.5px solid #ececf0;padding:0;margin-bottom:12px;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s;text-align:left}
+.pc.sel{border-color:var(--wa);box-shadow:0 0 0 3px #d9fdd3}
+.pc .ph{height:130px;background:#ddd center/cover;position:relative}
+.pc .ph .rank{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;font:700 15px/30px var(--sys);text-align:center}
+.pc .ph .rank.g{background:var(--wad)}
+.pc .ph .pick{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.pc .ph .pick.on{background:var(--wa)}
+.pc .ph .pick.on:after{content:"";width:10px;height:5px;border:2.4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pc .ph .pick:not(.on):after{content:"";width:16px;height:16px;border-radius:50%;border:1.6px solid #c4c4c7}
+.pc .bd{padding:11px 14px 13px}
+.pc .nm{font-size:17px;font-weight:600;line-height:1.25}
+.pc .meta{font-size:13.5px;color:#6b6b70;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pc .meta .star{color:#e8a400}
+.fair{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.rng{flex:1;height:8px;border-radius:4px;background:#f0f0f2;position:relative}
+.rng i{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#25d366,#1daa61)}
+.rng i.wide{background:linear-gradient(90deg,#f5b800,#e8742a)}
+.rng u{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#111;margin-left:-2px;text-decoration:none}
+.fair b{font-weight:600;white-space:nowrap}
+.mine2{font-size:13.5px;color:#3a3a3c;margin-top:7px;display:flex;gap:6px;align-items:center}
+.mine2 svg{width:14px;height:14px;color:var(--wadk)}
+.ai{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:9px 11px;border-radius:14px;background:linear-gradient(135deg,#f1f5ff,#f6f0ff);font-size:13.5px;line-height:1.4;color:#24304a}
+.ai .orb{width:18px;height:18px;border-radius:50%;flex:none;margin-top:1px;background:conic-gradient(from 30deg,#4f8cff,#9b5cff,#ff5fa2,#4f8cff);-webkit-mask:radial-gradient(circle,transparent 4px,#000 5px);mask:radial-gradient(circle,transparent 4px,#000 5px)}
+.ai small{display:block;color:#6b7390;font-size:11.5px;margin-top:2px}
+.pact{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:linear-gradient(rgba(255,255,255,0),#fff 30%);z-index:12;display:flex;gap:10px}
+.pact .bigbtn{margin:0}
+.pact .bigbtn.sec{background:#f2f2f7}
+.waitbox{margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:#fff7e0;font-size:14px;color:#5a4300;display:flex;gap:10px;align-items:center}
+.waitbox svg{width:20px;height:20px;flex:none}
+.detail-hero{height:250px;margin:-120px -20px 16px;background:#ccc center/cover;position:relative}
+.detail-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0) 40%)}
+.tripl .it .bar2{flex:1;height:8px;border-radius:4px;background:#f0f0f2;overflow:hidden;max-width:120px;margin-left:auto}
+.tripl .it .bar2 i{display:block;height:100%;background:var(--wad);border-radius:4px}
+.tripl .it em{font-style:normal;font-size:15px;width:68px;text-align:right;color:#3a3a3c}
+
+/* banner + toast + alert */
+.banner{position:absolute;top:10px;left:10px;right:10px;z-index:850;border-radius:30px;background:rgba(80,80,84,.82);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);color:#fff;padding:14px 16px 16px;display:flex;gap:12px;align-items:center;transform:translateY(-130%);transition:transform .5s var(--spring);cursor:pointer;touch-action:none}
+.banner.on{transform:none}
+.banner .bt{flex:1;min-width:0;line-height:1.3}
+.banner b{display:block;font-size:16px}
+.banner small{display:block;font-size:15px;opacity:.95}
+.banner span{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner .g2{position:absolute;bottom:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.45)}
+.toast{position:absolute;left:50%;bottom:120px;z-index:860;transform:translate(-50%,20px);opacity:0;background:rgba(30,30,32,.9);color:#fff;font-size:15px;padding:10px 16px;border-radius:20px;transition:all .35s var(--spring);pointer-events:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hud{position:absolute;left:50%;top:50%;z-index:860;width:230px;margin:-110px 0 0 -115px;border-radius:30px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:24px 18px 22px;text-align:center;animation:pop .4s var(--spring)}
+.hud .ic{width:96px;height:72px;margin:0 auto 12px;border-radius:14px;background:#d9fdd3 center/cover}
+.hud b{display:block;font-size:20px}
+.hud small{display:block;color:#6b6b70;font-size:14px;margin-top:6px}
+.alert{position:absolute;inset:0;z-index:870;display:grid;place-items:center;background:rgba(0,0,0,.22);animation:fadein .2s}
+.alert .box{width:290px;border-radius:30px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);padding:22px 20px 14px;text-align:center;animation:pop .35s var(--spring)}
+.alert b{display:block;font-size:17px;margin-bottom:6px}
+.alert p{font-size:14px;color:#3a3a3c;margin:0 0 16px;line-height:1.4}
+.alert .ab{display:flex;gap:8px}
+.alert .ab button{flex:1;height:46px;border-radius:23px;background:var(--fill);font-weight:600}
+.alert .ab button.p{background:var(--wa);color:#fff}.alert .ab button.r{background:var(--red);color:#fff}
+@keyframes fadein{from{opacity:0}}
+
+/* map picker */
+.pickmap{position:absolute;inset:0}
+.cpin{position:absolute;left:50%;top:44%;width:40px;height:52px;margin:-52px 0 0 -20px;z-index:5;pointer-events:none;transition:transform .2s}
+.cpin.lift{transform:translateY(-10px)}
+.cpin svg{width:40px;height:52px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.areaRing{position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(37,211,102,.16);border:2px solid rgba(29,170,97,.6);z-index:4;pointer-events:none}
+
+/* misc */
+.empty{padding:120px 30px;text-align:center;color:#8a8a8e;font-size:15px}
+.empty b{display:block;color:#000;font-size:20px;margin-bottom:6px}
+.splash{position:absolute;inset:0;z-index:950;background:#fff;display:grid;place-items:center;transition:opacity .4s}
+.splash.off{opacity:0;pointer-events:none}
+.splash .lg{width:72px;height:72px}
+.splash .fm{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:13px;color:#8a8a8e}
+.splash .fm b{display:block;color:var(--wadk);font-size:16px;letter-spacing:.02em}
+.splash .ccpt{position:absolute;top:120px;left:30px;right:30px;text-align:center;font-size:13px;color:#8a8a8e;line-height:1.4}
+
+/* ---------- phone (real device) ---------- */
+@media (max-width:820px){
+ body{background:#000}
+ .stage{display:block;padding:0}
+ .devwrap{position:fixed;inset:0;width:auto;height:auto;transform:none!important}
+ .dev{border-radius:0;padding:0;box-shadow:none;background:#000}
+ .screen{width:100%;height:100%;border-radius:0}
+ .island,.homebar{display:none}
+ .sb{display:none}
+ .guide{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:78vh;z-index:2000;background:#f2f2f7;border-radius:28px 28px 0 0;padding:18px 18px 34px;transform:translateY(102%);transition:transform .45s var(--spring);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+ .guide.on{transform:none}
+ .guide .g-close{display:grid;position:absolute;right:14px;top:14px}
+ .mtop{display:flex;position:fixed;top:max(6px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:1999;height:26px;padding:0 10px;border-radius:13px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:600;align-items:center;gap:5px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mapbox.drag{cursor:grabbing}
+.places .mapbox{height:100%}
+.mpin{background:none}
+.g-viewer small{display:block;font-size:12.5px;color:#8a8a8e;margin-top:8px;line-height:1.4}
+.g-src{font-size:12px;color:#8a8a8e;line-height:1.45}
+.g-src b{color:#3a3a3c}
+.wc .acts button:disabled{cursor:default}
+.fade-swap{animation:fsw .5s ease}
+@keyframes fsw{0%{opacity:1}40%{opacity:0}60%{opacity:0}100%{opacity:1}}
+.guide .g-close{display:none}
+.rowin.hint:after{inset:3px;border-radius:14px;box-shadow:inset 0 0 0 3px rgba(37,211,102,.85)}
+.cics{display:flex}
+.comp{isolation:isolate}
+.comp:before{content:"";position:absolute;left:0;right:0;top:-18px;bottom:0;z-index:-1;background:linear-gradient(rgba(239,231,222,0),rgba(239,231,222,.94) 34%);pointer-events:none}
+.oos{position:absolute;z-index:880;background:#ff3b30;color:#fff;font:600 14px/1.2 var(--sys);padding:9px 14px;border-radius:16px;white-space:nowrap;box-shadow:0 6px 20px rgba(255,59,48,.35);pointer-events:none;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .2s,transform .3s var(--spring)}
+.oos.on{opacity:1;transform:none}
+.oos:after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#ff3b30}
+.oos.b:after{bottom:auto;top:-6px;border-top:0;border-bottom:7px solid #ff3b30}
+
+/* ---- match Skanda's real WhatsApp (sampled from the recording) ---- */
+.gplus{background:var(--wa);box-shadow:0 2px 8px rgba(29,160,83,.3)}
+.rowin .pv{color:#7a7a7f}
+.rowin .pv .tk.r,.tk.r{color:var(--tick)}
+.av.ph{background-color:var(--pb,#e6e6ea);color:var(--pc,#a1a1a6)}
+.metaai{width:44px;height:44px;background:none;box-shadow:none;bottom:118px;right:22px}
+.metaai svg{width:40px;height:40px}
+.tab .tb{min-width:22px;height:22px;border-radius:11px;padding:0 5px;font:600 13px/18px var(--sys);border:2px solid #fbfbfb;box-sizing:border-box;top:2px;left:calc(50% + 4px)}
+.tabs{background:rgba(251,251,251,.86)}
+.tab.on{background:rgba(118,118,128,.12)}
+.wall{background-size:180px 180px}
+.day{background:#efefef;box-shadow:none;font-size:14px;color:#1c1c1e}
+.unr{background:rgba(255,255,255,.35);font-weight:500;color:#1c1c1e}
+.m .mt{font-size:11.5px}
+.crow .who small{font-size:12.5px}
+.field{min-height:36px;border-radius:18px}
+.field textarea{height:36px;padding:7px 0}
+.field .stk{height:36px}
+.cic{height:36px}.cplus{height:36px}
+.mic,.send{width:34px;height:34px;margin-bottom:1px}
+.mic svg,.send svg{width:19px;height:19px}
+.crow2{align-items:flex-end}
+.tray{background:rgba(242,242,242,.97);border-radius:34px}
+.tgrid{gap:10px 0}
+.tile{font-size:11.5px;gap:6px}
+.tile .ti{width:60px;height:42px;border-radius:21px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tile .ti svg{width:26px;height:26px}
+.tile .nw{top:-6px;left:calc(50% + 14px)}
+.recent{margin-top:14px}
+.pill .rupf{width:26px;height:26px}
+.big{padding-top:62px}.tile .ti svg{width:28px;height:28px}
+/* motion + pointer, closer to the phone */
+.layer.pushed{box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.screen.nocur,.screen.nocur *{cursor:none!important}
+.tcur{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:rgba(120,120,128,.28);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 1px 6px rgba(0,0,0,.18);z-index:9999;pointer-events:none;opacity:0;transition:opacity .15s,width .15s,height .15s,background .15s;margin:0}
+.tcur.on{opacity:1}
+.tcur.dn{background:rgba(90,90,96,.42);box-shadow:0 0 0 6px rgba(120,120,128,.12)}
+.sheet{transition:transform .55s cubic-bezier(.32,.72,0,1)}
+.cl,.wall,.sbody,.pbody,.plist{scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+.chips,.fchips{user-select:none}
+.app{user-select:none;-webkit-user-select:none}
+.app input,.app textarea{user-select:text;-webkit-user-select:text}
+/* exact picks from the recording (frame-by-frame) */
+:root{--tick:#026ef8}
+.metaai{width:50px;height:50px;border-radius:50%;background:rgba(244,244,244,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(0,0,0,.12),inset 0 0 0 .5px rgba(255,255,255,.8);right:18px;bottom:112px}
+.metaai svg{width:48px;height:48px}
+.tabs{background:rgba(251,251,251,.82);box-shadow:0 4px 24px rgba(0,0,0,.1),inset 0 0 0 .5px rgba(0,0,0,.12)}
+.tab{font-size:11.5px;font-weight:500;color:#000;gap:1px}
+.tab svg{width:30px;height:30px}
+.tab.on{background:rgba(120,116,120,.14)}
+.tab .tb{background:#1da053;border:0;min-width:20px;height:20px;border-radius:10px;font:500 13px/20px var(--sys);padding:0 6px;top:0;left:calc(50% + 6px)}
+.rowact button{font-size:15px;font-weight:400;gap:6px;width:76px}
+.rowact button svg{width:26px;height:26px}
+.fine{position:fixed;right:16px;bottom:12px;text-align:right;font:400 11px/1.3 var(--sys);color:#9a9a9f;pointer-events:none;z-index:1}
+@media (max-width:820px){.fine{display:none}}
+/* side panel removed for now (code kept in story.js) */
+.guide,#mtop{display:none!important}
+/* chats header — measured from Skanda's phone screenshot (3x → 440pt) */
+.cltop .gbtn,.cltop .pill{background:#fbfbfb;box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.06)}
+.cltop{gap:11px}
+.pill{padding:0 13px;gap:35px}
+.pill .rupf{width:22px;height:22px}
+.pill button:last-child svg{width:27px;height:27px}
+.gplus{background:linear-gradient(#56ac6d,#4fa465);box-shadow:0 0 0 .5px #448f5b,0 4px 14px rgba(0,0,0,.08)}
+.srch{background:#f5f5f5;color:#636363;height:43px;padding:0 13px;gap:11px}
+.srch input::placeholder{color:#636363}
+.srch svg{width:18px;height:18px}
+.chips{padding:19px 20px 0;gap:8.5px}
+.chip{height:32px;padding:0 12px;gap:4px;border:1px solid #cfcfcf;color:#636363;font-weight:500}
+.chip small{font-size:15px;color:#646464;font-weight:500}
+.chip.on{background:#dffbd6;border-color:#b1cba8;color:#2a5836}
+.arch{position:relative;height:52px;margin-top:20px;padding:0 28px 0 40px;gap:31px;color:#626262;font-weight:600;font-size:17px}
+.arch svg{width:17px;height:17px;color:#666}
+.arch span{color:#646464;font-size:17px}
+.arch:after{content:"";position:absolute;left:88px;right:16px;bottom:0;height:.5px;background:#d8d8d8}
+.pill .rupf{width:24px;height:24px}
+.pill button:last-child svg{width:35px!important;height:35px!important}
+.pill{gap:27px;padding:0 9px 0 12px}
+.big{font-size:35px;padding-top:64px}
+.srch{margin-top:2px}
+.arch svg{width:19px;height:19px}
+.arch{width:100%;box-sizing:border-box;text-align:left}
+.srch{margin-top:0}
+.chip small{font-size:14px}.arch span{font-size:15px;font-weight:400}
+/* real colours + sizes from Skanda's 3x screenshots (1320px → 440pt) */
+:root{--wa:#50a768;--wad:#50a768;--wtx:#408559;--out:#dffbd6;--bg:#f4f1eb;--g6:#6a6c6c}
+.tab .tb,.gplus{background:#50a768}
+.gplus{background:linear-gradient(#53aa6b,#4fa566)}
+.rowin{gap:13px;padding:10px 16px 0 20px}
+.rowin .bd{min-height:88.3px;border-bottom:1px solid #e5e5e5;padding-bottom:10px}
+.rowin .nm{font-size:18px;color:#0a0a0a}
+.rowin .tm{font-size:15.5px;color:var(--g6)}
+.rowin .tm.u{color:#50a768}
+.rowin .pv{font-size:16.5px;line-height:22px;color:var(--g6)}
+.rowin .pv .pvm{font-weight:600}
+.rowin .l2{margin-top:4px}
+.rowin .bad{gap:6px;margin-top:1px}
+.ub,.ub.mu{min-width:23px;height:23px;border-radius:12px;background:#50a768;font:500 14px/23px var(--sys)}
+.at{color:#50a768;font:400 23px/23px var(--sys)}
+.mut{width:21px;height:21px;color:var(--g6)}
+.pinic{color:var(--g6)}
+.srch,.srch input::placeholder,.chip,.chip small{color:var(--g6)}
+.chip.on{background:#dffbd6;border-color:#b1cba8;color:#2a5836}
+.arch{padding:0 29px 0 37px;gap:30px;color:var(--g6);font-size:17.5px}
+.arch svg{width:22px;height:22px;color:var(--g6)}
+.arch span{color:var(--g6);font-size:15.5px}
+.arch:after{height:1px;background:#e5e5e5}
+.m .mn,.mw.o .m .mn{color:#408559;font-weight:400;background:#dffbd6;border-radius:9px;padding:0 4px}
+.mw.o .m .mn{background:none;padding:0}
+.rowin .nm{font-size:17.5px}
+.rowin .pv{font-size:16px;line-height:22px}
+.rowin .tm{font-size:16px}
+.rowin .bd{padding-top:4px}
+.rowin .pv{line-height:25px}
+.rowin .l2{margin-top:1px}
+.rowin .bad{margin-top:2px}
+.mut{width:23px;height:23px;color:#6a6c6c}
+.mut svg{width:23px;height:23px;stroke-width:1.9}
+.rowin .l2{margin-top:3px}
+.bad .mut{display:grid;place-items:center}
+.bad .mut svg{width:22px!important;height:22px!important}
+.bad .mut svg *{stroke-width:2}
+/* chat screen — sizes fitted to Skanda's screenshot */
+.m{font-size:19px;line-height:29px;padding:5px 12px 6px 12.5px;border-radius:20px}
+.m .n{font-size:16.5px;line-height:22px;margin-bottom:0}
+.m .mt{font-size:13px;color:#666;margin:14px -3px -6px 12px}
+.mw.o .m .mt{color:#5f6a5b}
+.unr{background:#f8f6f2;color:#313130;font-size:17px;font-weight:600;padding:10px 6px;margin:10px -14px}
+.crow .who b{font-size:16.5px}
+.crow .who small{font-size:13.5px;color:#61605d}
+.chd{background:linear-gradient(rgba(241,241,234,.96) 62%,rgba(241,241,234,0))}
+.comp:before{background:linear-gradient(rgba(243,240,235,0),rgba(243,240,235,.97) 34%)}
+.mic,.send{width:32px;height:32px;background:#50a768}
+.mic svg,.send svg{width:18px;height:18px}
+.day{font-size:14px}
+/* chat header — measured from Skanda's screenshot */
+.chd{height:118px;background:rgba(243,241,236,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.05)}
+.crow{top:62px;height:44px;padding:0 19.5px 0 19.5px;gap:8px}
+.crow .gbtn{width:45px;height:44px;background:rgba(255,255,255,.5);box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 3px 10px rgba(0,0,0,.05)}
+.crow .gbtn svg{width:28px;height:28px}
+.crow .who{gap:9.5px}
+.vpill{width:57px;height:44px;padding:0 0 0 12.5px;gap:2px;justify-content:flex-start;background:rgba(255,255,255,.5);box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 3px 10px rgba(0,0,0,.05)}
+.vpill button svg{width:26px;height:26px}
+.vpill .cv{width:12px;height:12px}
+.msgs{padding-top:126px}
+/* status bar — measured from Skanda's screenshot */
+.sb{padding:4px 40.7px 0 55.7px}
+.sb .r{gap:7.8px}
+.sb .r svg{fill:currentColor}
+/* real WhatsApp wallpaper (logos painted out, lightened to the phone's #F4F1EB) */
+.wall{background-color:#f4f1eb;background-image:url('img/wallpaper.jpg?v=2')!important;background-size:cover!important;background-position:center top;background-repeat:no-repeat}
+/* collapsing header (from recording) */
+.srch>*{opacity:var(--so,1)}
+.big,.srch{will-change:transform;position:relative;z-index:1}
+.cltop .mini{left:74px;right:auto;text-align:left;font-size:17.5px;font-weight:600;transition:none}
+.clhead{transition:none;height:124px;background:linear-gradient(#fff 62%,rgba(255,255,255,.85) 80%,rgba(255,255,255,0))}
+.cl.scrolled~.clhead{opacity:inherit}
+/* Meta AI + mute — redrawn from Skanda's screenshot */
+.metaai{width:46px;height:46px;background:#f4f4f4;box-shadow:0 6px 22px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.04)}
+.metaai svg{width:46px;height:46px}
+.bad .mut svg{width:19.5px!important;height:19.5px!important}
+.bad .mut svg *{stroke-width:revert}
+.nocur,.nocur *{cursor:auto}
+.tcur{display:none!important}
+.metaai{z-index:60}
+/* attachment tray — measured from Skanda's screenshot (3x) */
+.tray{left:8px;right:8px;background:#f4f4f4;border-radius:38px;padding:12.8px 0 34px;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 -6px 30px rgba(0,0,0,.08)}
+.grab{width:58px;height:4.5px;border-radius:2.25px;background:#b9b9bd;margin:0 auto 13px}
+.tgrid{grid-template-columns:repeat(4,1fr);padding:0 4.6px;gap:14.6px 0}
+.tile{gap:7px;font:400 10px/12px var(--sys);color:#000}
+.tile .ti{width:57.4px;height:38px;border-radius:19px;background:#fff;box-shadow:none}
+.tile .ti svg,.big~* .tile .ti svg{width:30px!important;height:30px!important}
+.tile .nw{top:-5px;left:calc(50% + 16px);background:#50a768}
+/* hint on a chat row: soft green ripple from the photo instead of a box */
+.rowin.hint:after{display:none}
+.rowin.hint>.av{position:relative;overflow:visible}
+.rowin.hint>.av:before,.rowin.hint>.av:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #50a768;animation:ripple 2.2s cubic-bezier(.2,.6,.35,1) infinite;pointer-events:none}
+.rowin.hint>.av:after{animation-delay:1.1s}
+@keyframes ripple{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.32);opacity:0}}
+.rowin.hint{animation:rowglow 2.2s ease-in-out infinite}
+@keyframes rowglow{0%,100%{background:#fff}50%{background:#f1faee}}
+body.nohint .rowin.hint>.av:before,body.nohint .rowin.hint>.av:after{display:none}
+body.nohint .rowin.hint{animation:none}
+/* every hint: soft green pulse that follows the element's shape (no box) */
+.hint:after{inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(80,167,104,.5);animation:hintpulse 1.8s cubic-bezier(.2,.6,.35,1) infinite}
+@keyframes hintpulse{0%{box-shadow:0 0 0 0 rgba(80,167,104,.55)}100%{box-shadow:0 0 0 12px rgba(80,167,104,0)}}
+.tile.hint:after{display:none}
+.tile.hint .ti{animation:hintpulse 1.8s cubic-bezier(.2,.6,.35,1) infinite}
+/* composer icons — measured from the tray screenshot */
+.cics{margin-left:8px;gap:0}
+.cic{width:40px;display:grid;place-items:center}
+.cic:last-child{width:42px}
+.cic:first-child svg{width:24px;height:24px}
+.cic:last-child svg{width:30px;height:30px}
+.cic svg *,.field .stk svg *{stroke-width:1.9}
+.field .stk svg{width:23px;height:23px}
+.cplus svg{width:27px;height:27px}
+.rowin.hint>.av:before,.rowin.hint>.av:after{display:none!important}
+.rowin.hint{animation:rowglow 2s ease-in-out infinite}
+@keyframes rowglow{0%,100%{background:#fff}50%{background:#e9f7e4}}
+/* reaction pill anchors to the bubble, not the avatar column */
+.mw:has(>.gav) .reacts{left:46px}
+.reacts{bottom:-19px;height:27px;padding:0 8px;gap:3px;font-size:16px;border:.5px solid rgba(0,0,0,.06);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.reacts small{font-size:13px;color:#6a6c6c;margin-left:3px}
+.mw.hasr{margin-bottom:20px}
+/* mention list: @where hint is a soft row tint, not an outer ring */
+.mpop button.hint:after{display:none!important}
+.mpop button.hint{animation:rowglow 2s ease-in-out infinite}
+.mpop .ico svg{width:28px;height:28px}
+/* tab bar: positions + sizes measured from the real phone (pt) */
+.tabs{bottom:21px;height:62.3px;padding:0}
+.tab{position:absolute;top:4px;width:72.3px;height:54.3px;flex:none;justify-content:flex-start;padding-top:3.3px;gap:0;line-height:13px}
+.tab .youav{width:28px;height:28px;margin:2.3px 0 2.4px}
+.tab{padding-top:4.8px}
+.tab .tb{left:calc(50% + 10px);top:2px}
+/* ONE hint style everywhere (the chat-row glow the user liked): a soft green tint that
+   breathes over the element's own shape. No rings, no ripples. Green/dark buttons breathe lighter. */
+.hint:after,.mpop button.hint:after{display:block!important;content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:none!important;background:rgba(80,167,104,.13);opacity:0;animation:hintbreathe 2s ease-in-out infinite!important;pointer-events:none;z-index:5;transform:none}
+.hintdark.hint:after{background:rgba(255,255,255,.32)!important}
+@keyframes hintbreathe{0%,100%{opacity:0}50%{opacity:1}}
+.mpop button.hint{animation:none!important}
+.rowin.hint:after{display:none!important}
+.rowin.hint{animation:rowglow 2s ease-in-out infinite!important}
+.tile.hint:after{display:none!important}
+.tile.hint .ti{animation:none!important;position:relative}
+.tile.hint .ti:after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(80,167,104,.2);opacity:0;animation:hintbreathe 2s ease-in-out infinite;pointer-events:none}
+body.nohint .hint:after,body.nohint .tile.hint .ti:after{display:none!important}
+body.nohint .rowin.hint{animation:none!important}
+.cplus.hint:after{border-radius:50%;inset:2px}
+.bigbtn{text-align:center}
+/* iOS 26 keyboard, measured from the user's phone (panel top 609pt, keys 37x44.4, bg #e0e1e4) */
+.kb{height:347px;background:#e0e1e4;border-radius:30px 30px 0 0;padding:0;box-shadow:0 -.5px 0 rgba(0,0,0,.08)}
+.kb .sug{position:absolute;left:0;right:0;top:4px;height:42px;display:flex;align-items:center;font-size:17px;color:#000}
+.kb .sug span{flex:1;text-align:center}.kb .sug span+span{border-left:1px solid rgba(0,0,0,.16)}
+.kb .k{position:absolute;height:44.4px;min-width:0;flex:none;border-radius:8.5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.18);display:grid;place-items:center;color:#000;font:400 21.5px/1 var(--sys);margin:0}
+.kb .k b{font-weight:400;text-transform:uppercase}
+.kb.lc .k b{text-transform:none}
+.kb .k.fn{background:#fff}
+.kb .k:active{background:#c8ccd3}
+.kb .kA{position:absolute;right:9px;bottom:5px;font:400 9px var(--sys);color:#a4a6ab;font-style:normal}
+.kb .kic{position:absolute;display:block}
+.kb .kr,.kb .bot{display:none}
+/* tray, measured from the user's phone: top 613.3pt, bottom 948, grabber 6pt down, one row of recents 85pt */
+.tray{height:334.7px;padding:6px 0 0;overflow:hidden;box-sizing:border-box}
+.tray .grab{margin:0 auto 20.2px;height:4px;width:58px}
+.tray .recent{position:absolute;left:0;right:0;bottom:0;height:85px;margin:0;grid-template-columns:repeat(4,1fr);gap:0 2px}
+.tray .recent i{aspect-ratio:auto;height:85px}
+.tray .recent i:nth-child(n+5){display:none}
+.comp.up{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;pointer-events:none}
+.comp.up>*{pointer-events:auto}
+.comp.up:before{display:none}
+/* STRONG hints (user: "make it very evident, even from peripheral vision"): same breathing glow, ~3x stronger,
+   never fully off, soft green halo around the shape, faster 1.5s beat */
+.hint:after,.mpop button.hint:after{background:rgba(80,167,104,.34);box-shadow:0 0 0 2px rgba(80,167,104,.75),0 0 18px 4px rgba(80,167,104,.55)!important;animation:hintbeat 1.5s ease-in-out infinite!important}
+.hintdark.hint:after{background:rgba(255,255,255,.38)!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 20px 6px rgba(80,167,104,.7)!important}
+@keyframes hintbeat{0%,100%{opacity:.35}50%{opacity:1}}
+.rowin.hint{animation:rowbeat 1.5s ease-in-out infinite!important;box-shadow:inset 4px 0 0 #50a768}
+@keyframes rowbeat{0%,100%{background:#eef8ef}50%{background:#c9ebd0}}
+.tile.hint .ti:after{background:rgba(80,167,104,.38);box-shadow:0 0 0 2px rgba(80,167,104,.8),0 0 16px 4px rgba(80,167,104,.55);animation:hintbeat 1.5s ease-in-out infinite}
+.mpop button.hint{background:none}
+.tray .recent i{background-size:cover;background-position:center}
+/* composer at rest: field 877-914pt on the real phone (was 8.5pt too low, touching the home bar) */
+.comp{padding-bottom:42.5px}
+.crow2 textarea{min-height:37px}
+/* composer row x-positions measured on the real phone: + centre 23.3, field 47-301.7, rupee centre 330, camera 371, mic 399-430.7 */
+.crow2{gap:0!important}
+.crow2 .cplus{width:26.7px!important;flex:none;margin:0!important}
+.crow2 .field{flex:none!important;width:254.7px;margin-left:10.3px!important}
+.crow2 .cics{margin-left:8.3px!important}
+.crow2 .cic:first-child{width:40px!important}.crow2 .cic:last-child{width:42px!important}
+.crow2 .mic,.crow2 .send{margin-left:7px!important;width:31.7px!important;flex:none}
+/* iOS switch: knob glides with a soft spring and stretches while moving; track colour cross-fades */
+.sw{width:51px;height:31px;border-radius:15.5px;background:#e9e9ea;transition:background-color .3s ease;cursor:pointer}
+.sw:after{top:2px;left:2px;width:27px;height:27px;border-radius:13.5px;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .42s cubic-bezier(.3,1.25,.45,1),width .2s ease;transform:translateX(0)}
+.sw.on{background:#50a768}
+.sw.on:after{left:2px;transform:translateX(20px)}
+.sw:active:after{width:33px}
+.sw.on:active:after{transform:translateX(14px)}
+/* hints, round 3: tint + solid green edge + a ring that ripples outward (motion = peripheral vision) */
+.hint:after,.mpop button.hint:after{background:rgba(80,167,104,.42);box-shadow:0 0 0 2.5px #50a768,0 0 22px 6px rgba(80,167,104,.6)!important;animation:hintbeat 1.4s ease-in-out infinite!important}
+@keyframes hintbeat{0%,100%{opacity:.55}50%{opacity:1}}
+.hint:not(.rowin):not(.mpop button):before{content:"";position:absolute;inset:0;border-radius:inherit;border:2.5px solid #50a768;pointer-events:none;z-index:6;animation:hintring 1.4s cubic-bezier(.2,.6,.35,1) infinite}
+@keyframes hintring{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.45);opacity:0}}
+.cplus.hint:before{border-radius:50%;inset:-2px}
+.hintdark.hint:before{border-color:#2f8a4a}
+.rowin.hint{box-shadow:inset 6px 0 0 #50a768;animation:rowbeat 1.4s ease-in-out infinite!important}
+@keyframes rowbeat{0%,100%{background:#e3f4e6}50%{background:#b8e2c2}}
+.tile.hint .ti:after{background:rgba(80,167,104,.45);box-shadow:0 0 0 2.5px #50a768,0 0 20px 6px rgba(80,167,104,.6)}
+.tile.hint .ti:before{content:"";position:absolute;inset:0;border-radius:inherit;border:2.5px solid #50a768;pointer-events:none;animation:hintring 1.4s cubic-bezier(.2,.6,.35,1) infinite}
+.tile.hint:before{display:none}
+body.nohint .hint:before,body.nohint .tile.hint .ti:before{display:none!important}
+.cplus.hint:after,.cplus.hint:before{inset:auto!important;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%!important}
+.cplus.hint:after,.cplus.hint:before{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important}
+.cplus.hint:before{animation-name:hintringsm}
+@keyframes hintringsm{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.22);opacity:0}}
+/* FINAL hint style (user): the old soft breathing tint inside the shape, no border, no halo, no ripple, just darker green */
+.hint:before,.tile.hint .ti:before{display:none!important;content:none!important}
+.hint:after,.mpop button.hint:after,.tile.hint .ti:after{box-shadow:none!important;background:rgba(80,167,104,.3)!important;animation:hintbreathe 2s ease-in-out infinite!important}
+.hintdark.hint:after{background:rgba(255,255,255,.3)!important}
+@keyframes hintbreathe{0%,100%{opacity:0}50%{opacity:1}}
+.rowin.hint{box-shadow:none!important;animation:rowglow2 2s ease-in-out infinite!important}
+@keyframes rowglow2{0%,100%{background:#fff}50%{background:#d3eed9}}
+/* scrolled chats header, measured on the real phone: frosted white panel to 115.7pt, hairline #e4e4e5 at the bottom */
+.clhead{height:115.7px;background:rgba(253,253,253,.8)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 .5px 0 rgba(0,0,0,.11)}
+/* stacked option rows under a card, like WhatsApp's own reply buttons: 43pt rows, hairlines, #1b7743 */
+.wc .acts.stack{display:block;margin:8px -6px -3px}
+.wc .acts.stack button{display:flex;width:100%;height:43px;align-items:center;justify-content:center;gap:8px;padding:0;font:400 16px var(--sys);color:#1b7743;border-left:0!important;border-top:.5px solid #e5e5e5}
+.wc .acts.stack button:first-child{border-top:0}
+.wc .acts.stack svg{width:19px;height:19px;flex:none}
+/* What for: search bar + quick tiles; selected tile is solid green so it can't be confused with the hint glow */
+.ksrch{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;background:#fff;border-radius:14px;margin-bottom:10px}
+.ksrch svg{width:18px;height:18px;color:#8a8a8e;flex:none}
+.ksrch input{flex:1;border:0;outline:0;background:none;font:400 16px var(--sys);color:#000;min-width:0}
+.kres{margin:-2px 0 10px}.kres .kre{width:36px;height:36px;border-radius:50%;background:var(--fill,#f2f2f7);display:grid;place-items:center;font-size:19px;flex:none}
+.kterm{font-size:14px;color:#3a3a3c;margin:0 4px 10px}.kterm b{color:#1b7743}
+.kind.on{background:#50a768!important;border-color:#50a768!important;color:#fff!important;font-weight:600}
+.kind.on span{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+/* traced composer icons keep their measured size (no CSS scaling) */
+.crow2 .cic,.crow2 .stk{color:#0a0a0a;display:grid;place-items:center}
+.crow2 .mic{color:#fff;display:grid;place-items:center}
+.crow2 .cic svg *,.crow2 .stk svg *,.crow2 .mic svg *{stroke:none!important}
+.crow2 .stk svg{transform:translate(6.8px,-.5px)}
+.crow2 .mic svg{transform:translateY(-1.2px)}
+.crow2 .cic svg{transform:translateY(-.5px)}
+/* real field: 1px (0.33pt) #b2b2b2 outline, no drop shadow */
+.crow2 .field{box-shadow:0 0 0 .34px #b2b2b2,inset 0 0 0 .34px #b2b2b2!important;border-radius:18.5px}
+/* mentions in bubbles, as on the real phone: grey @ + green semibold name, no pill */
+.m .mn,.mw.o .m .mn{background:none!important;padding:0!important;color:#1b7743!important;font-weight:600!important;border-radius:0}
+.m .mn i{font-style:normal;color:#666;font-weight:600}
+/* composer lifted (keyboard/tray): keep the real cream band behind the row, but stop it at the keyboard/tray edge (609pt) */
+.comp.up:before{display:block!important;bottom:auto!important;top:-18px;height:64px;background:linear-gradient(rgba(243,240,235,0),#f3f0eb 30%)!important}
+/* tray — matched to Skanda's 14 Dec screenshot: tiles 6pt higher; recents = 4 photos edge to edge, 2pt gaps, top at 862pt, ~85pt visible (Skanda's 4c4f3d75) */
+.tray .grab{margin-bottom:14px}
+/* bubble spacing — measured on Skanda's 14 Dec screenshot (Trip chat, 19px text kept) */
+.mw.first{margin-top:13.4px}
+.m{padding:8.5px 12px 6px 12.5px}
+.m .n{margin-bottom:4px}
+.m .mt{margin:19px -3px -5px 12px}
+/* reply quote: grey card inset 4pt, sender-coloured bar, roomy like the real one */
+.m .rq{margin:4px -8.6px 5.7px -8.5px;padding:14px 14px 14.2px 11.2px;border-radius:14px;background:rgba(0,0,0,.045);border-left:4px solid var(--qc,#50a768)}
+.mw.o .m .rq{background:rgba(0,0,0,.05)}
+.m .rq b{font-size:16.5px;line-height:22px;color:var(--qc,#1b7743);margin-bottom:4.4px}
+.m .rq span{font-size:15px;line-height:20px;color:#3b3b3b}
+/* time: an invisible float reserves room at the end of the text; the visible time is pinned 13.8pt (centre) from the bubble bottom, 12.9pt from the right, as on the real phone */
+.m:not(.card){padding-bottom:12.5px}
+.m .mt.ms{visibility:hidden;margin:0 .9px 0 14px;height:13px;top:0}
+.m .mt.ma{position:absolute;float:none;right:12.9px;bottom:7.3px;margin:0;top:auto}
+.m .rq{margin-top:8px}
+/* composer at rest: solid cream from ~10pt above the field (real phone), so bubbles don't ghost through */
+.comp:not(.up):before{top:-10px;background:linear-gradient(rgba(243,240,235,0),#f3f0eb 5px)}
+.av.ph.lt{display:grid;place-items:center;font:500 15px/1 var(--sys);color:var(--pc)}
+.av.ph.lt{background:color-mix(in srgb,var(--pc) 38%,#fff)!important;color:color-mix(in srgb,var(--pc) 80%,#000)}
+/* group start — measured from Skanda's screenshot */
+.wall .day{background:#fff;color:#111;font-size:14.5px;font-weight:600;padding:0 12px;height:23px;line-height:23px;border-radius:9px;box-shadow:0 .5px .5px rgba(0,0,0,.06)}
+.e2e{max-width:none;width:330px;box-sizing:border-box;margin:14.6px 0 22.5px;padding:10.5px 14px;border-radius:11px;background:#fbf1d1;color:#1c1c1c;font-size:15px;line-height:23px}
+.e2e svg{vertical-align:-1px;margin-right:2px}.e2e b{font-weight:600}
+.gintro{align-self:center;width:390.4px;box-sizing:border-box;margin:13.6px 0 1px;padding:26.7px 15.4px 15.8px;border-radius:33px;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 1px .5px rgba(11,20,26,.08)}
+.gintro>.av{margin-bottom:14px}
+.gintro b{font-size:17.5px;font-weight:600;color:#000;line-height:22px}
+.gintro>span{font-size:15.5px;color:#8a8a8e;margin-top:7px;line-height:20px}
+.gintro .gdesc{display:flex;align-items:center;gap:7px;color:#3d8c55;font-size:16.5px;font-weight:600;margin:17px 0 18px;line-height:20px}
+.gintro .gpill{width:100%;height:43px;border-radius:21.5px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17.5px;font-weight:600;color:#000}
+.gintro .gpill+.gpill{margin-top:9px}
+.gintro>.av{width:64px;height:64px;flex:none;background-size:cover;background-position:center;border-radius:50%}
+.e2e{display:block;font-size:14px;padding:10.5px 12px}
+.msgs{padding-top:35px}
+.e2e svg{display:inline-block!important}
+.e2e{margin:7px 0 40.5px}
+.gintro>.av{margin-bottom:22px}
+.gintro .gdesc{margin-bottom:28px}
+/* type sizes measured on Skanda's Kalyan-bday screenshot (ink widths vs SF metrics): text 17, names 15 semibold, time 12, quote text 13.6 — line spacing and padding unchanged (already matched) */
+.m{font-size:17px}
+.m .n{font-size:15px;font-weight:600}
+.m .mt{font-size:12px}
+.m .rq b{font-size:15px}
+.m .rq span{font-size:13.6px;line-height:20px}
+.mw:not(.first){margin-top:4.7px}
+/* embedded in the portfolio's phone frame (iframe 440×956): keep the status bar + island, no guide pill */
+.embed .sb{display:flex!important}
+.embed .island{display:block!important}
+.embed .mtop,.embed .fine{display:none!important}
+/* hint on green/dark buttons (Send, Send as poll, Pick): a tint can't show on green, so a white light sweeps across and the button gently breathes — still no border or halo */
+.hintdark.hint{overflow:hidden;isolation:isolate;animation:hintgrow 2s ease-in-out infinite}
+.hintdark.hint:after{inset:0!important;opacity:1!important;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) no-repeat!important;background-size:250% 100%!important;animation:hintsweep 2s ease-in-out infinite!important;z-index:-1}
+@keyframes hintsweep{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
+@keyframes hintgrow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+body.nohint .hintdark.hint{animation:none}
+/* What for — Maps style: search on top, one scrolling row of category chips */
+.kcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 8px;padding:2px 20px 6px}
+.kcats::-webkit-scrollbar{display:none}
+.kcats .kind{flex:none;flex-direction:row;height:36px;padding:0 14px 0 11px;border-radius:18px;gap:6px;font-size:15px;font-weight:500;color:#1c1c1e;background:#fff;border:0;white-space:nowrap}
+.kcats .kind span{font-size:17px;line-height:1}
+.kcats .kind.on{background:#50a768!important;color:#fff!important}
+/* places list, no map — Option B: each friend's face on a 0–40 min line; a tight cluster = fair */
+.places .plb{padding-top:112px;background:#f2f2f7}
+.places .psub{font-size:13.5px;color:#6b6b70;margin:2px 2px 10px}
+.places .fchips{padding:2px 0 8px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.places .fchip{background:#fff}.places .fchip.on{background:#111;color:#fff}
+.pc.pcb{display:flex;gap:12px;padding:12px;border:1.5px solid transparent;align-items:flex-start}
+.pc.pcb.sel{border-color:#50a768}
+.pcb .th{width:76px;height:76px;border-radius:16px;background:#ddd center/cover;flex:none;position:relative}
+.pcb .th .rank{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:700 12px/22px var(--sys);text-align:center}
+.pcb .th .rank.g{background:var(--wad)}
+.pcb .th .pick{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pcb .th .pick:not(.on):after{content:"";width:16px;height:16px;border-radius:50%;border:1.6px solid #c4c4c7}
+.pcb .th .pick.on{background:var(--wa)}
+.pcb .th .pick.on:after{content:"";width:10px;height:5px;border:2.4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pcb .bd{flex:1;min-width:0;padding:0}
+.pcb .top{display:flex;gap:8px;align-items:baseline}.pcb .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16.5px}
+.pcb .rngt{color:#1b7743;font-size:14px;white-space:nowrap}
+.pcb .meta{margin-top:1px}
+.pcb .track{position:relative;height:66px;margin:2px 8px 0 6px}
+.pcb .axis{position:absolute;left:0;right:0;top:42px;height:3px;border-radius:2px;background:#e6e8e6}
+.pcb .tk{position:absolute;top:50px;font-size:10.5px;color:#8a8a8e;transform:translateX(-50%)}.pcb .tk.end{right:0;transform:none}
+.pcb .face{position:absolute;top:32px}.pcb .face .av{box-shadow:0 0 0 2px #fff}.pcb .face.far{opacity:.45}
+.pcb .mine2{margin-top:0}
+.pmap{height:150px;border-radius:20px;overflow:hidden;position:relative;margin:12px 0}
+.pmapc{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.95);font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:12px}
+.ai.far{background:#fff4e0;color:#5a4300}.ai.far .smallbtn{display:block;margin-top:8px}
+.av22{width:22px;height:22px;font-size:10px}
+.pcb .face .av{width:22px!important;height:22px!important;display:block;font-size:10px}
+.pcb .track{height:76px}
+.pcb .tk{top:60px}
+.pcb .face .av.lt{font:600 11px/22px var(--sys)!important;color:color-mix(in srgb,var(--pc) 70%,#000)!important}
+/* iOS 26 switch — measured frame by frame from Skanda's recording (15 Dec): 62×28 track (#b9b9bb off, #2abb4a on), 32×24 capsule knob.
+   Tap: knob swells into a clear lens ~2× its size that shows the green through it and slides across (~200 ms), shrinks back frosted green, then fades to white */
+.sw.sw{width:62px;height:28px;border-radius:14px;background:#b9b9bb;transition:background-color .18s ease}
+.sw.sw.on{background:#2abb4a}
+.sw.sw:after{top:2px;left:2px;width:32px;height:24px;border-radius:12px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.13),0 .5px 1.5px rgba(0,0,0,.12);transform:translateX(0);transition:transform .22s cubic-bezier(.3,1.25,.5,1),background-color .38s ease,box-shadow .2s ease}
+.sw.sw.on:after{transform:translateX(26px)}
+.sw.sw:active:after{width:32px}
+.sw.sw.go:not(.lens):not(.frost):after{background:linear-gradient(#fff,#e9e9ec)}
+.sw.sw.lens:after{transform:translateX(5px) scale(2.05,1.95);background:rgba(104,190,126,.62);box-shadow:inset 0 0 0 .45px rgba(255,255,255,.95),inset 0 -1.7px .2px -.7px #fff,inset 0 -.9px .6px rgba(255,255,255,.85),inset 0 1.2px 1.4px rgba(30,110,55,.28),0 1.4px 2.6px rgba(0,0,0,.2);transition:transform .17s cubic-bezier(.25,.9,.35,1),background-color .08s,box-shadow .08s}
+.sw.sw.on.lens:after{transform:translateX(21px) scale(2.05,1.95)}
+.sw.sw.frost:after{background:rgba(196,236,206,.95);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.9),0 2px 6px rgba(0,0,0,.13);transition:transform .15s cubic-bezier(.3,1.35,.5,1),box-shadow .2s}
+/* rows a switch opens: height eases open, rows below glide (≈300 ms ease-out, as in the recording) */
+.grow{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.25,.85,.3,1)}
+.grow.open{grid-template-rows:1fr}
+.grow>div{min-height:0;overflow:hidden}
+.grow>div>*{opacity:0;transition:opacity .22s ease}
+.grow.open>div>*{opacity:1;transition:opacity .26s ease .05s}
+.grow>div>.it:first-child:before,.grow+.it:before{content:"";position:absolute;top:0;left:18px;right:0;border-top:.5px solid var(--line)}
+.grow.ia.open+.it:before{left:66px}
+.it .sel{margin-left:auto;color:#8a8a8e;font-size:15px;display:flex;align-items:center;gap:4px}
+/* "Add people" sheet — layout measured from WhatsApp's Add members sheet (iPhone 17 Pro Max) */
+.amb{padding:2px 20px 60px;background:#f2f2f7}
+.amsr{display:flex;align-items:center;gap:10px;height:44px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid #e2e2e6;padding:0 14px;margin:2px 0 12px;font-size:17px;color:#1c1c1e}
+.amsr svg{width:19px;height:19px;flex:none}.amsr input{flex:1;font-size:17px}.amsr input::placeholder{color:#9a9aa0}
+.amg{background:#fff;border-radius:30px;overflow:hidden}
+.amr{display:flex;align-items:center;gap:16px;width:100%;min-height:62px;padding:0 22px 0 20px;position:relative;text-align:left}
+.amr+.amr:before{content:"";position:absolute;top:0;left:76px;right:16px;border-top:.5px solid #dcdce0}
+.amr .av{flex:none}.amn{flex:1;font-size:17px;font-weight:600;color:#000;line-height:1.25}.amn small{display:block;font-size:15px;font-weight:400;color:#8a8a8e}
+.amr .ck{width:22px;height:22px;border-width:1.4px;border-color:#a1a1a6}.amr .ck.dis{opacity:.45}
+.ami{min-height:67px}.ami .amn{font-weight:400}.amic{width:40px;display:grid;place-items:center;color:#1da053;flex:none}.amic svg{width:26px;height:26px}
+.amh{font-size:17px;font-weight:600;color:#6f6f74;padding:28px 20px 10px}
+.amidx{position:absolute;right:2px;top:340px;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:3}
+.amidx span{font-size:10.5px;line-height:13.4px;color:#1da053;font-weight:500;width:16px;text-align:center;cursor:pointer}
+/* start picker (Send-location order) */
+.slsr{margin:0 0 12px}
+.slmap{position:relative;height:180px;border-radius:26px;overflow:hidden;background:#eee;cursor:pointer}
+.sldot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:#1da053;box-shadow:0 0 0 4px #fff,0 2px 8px rgba(0,0,0,.3)}
+.slchip{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:14px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.slchip svg{width:16px;height:16px}
+.amg.sl .amr{min-height:60px;padding:8px 18px 8px 16px;gap:14px}
+.amg.sl .amr+.amr:before{left:70px}
+.amg.sl .amn{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.amg.sl .amn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amg.sl .rd{flex:none;margin-left:6px}
+.slcur{width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;flex:none}.slcur i{width:14px;height:14px;border-radius:50%;background:#1da053;border:2.5px solid #fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.18);display:block}
+.slic{width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;flex:none;color:#1c1c1e}.slic svg{width:22px;height:22px}
+.slic.pin{background:none}
+/* Time to be there — WhatsApp event date/time pattern */
+.wwhen>.grow:first-child>div>.it:first-child:before,.wwhen>.grow:not(.open)+.it:before{display:none}
+.wpills{display:flex;gap:6px}.wpills .tag{font-size:15px;padding:6px 10px;color:#1c1c1e;transition:color .15s}.wpills .tag.act{color:#1da053}
+.wpk{padding:2px 12px 10px}
+.calh{display:flex;align-items:center;gap:4px;padding:6px 4px 8px}
+.calm{font-size:16px;font-weight:600;flex:1;text-align:left;display:flex;align-items:center;gap:4px}.calm span{color:#1da053;font-size:18px;font-weight:500}.calm.act{color:#1da053}
+.calar{width:36px;height:32px;font-size:24px;line-height:28px;color:#1da053}.calar.dis{color:#c4c4c7}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
+.calg b{font-size:11px;font-weight:600;color:#8a8a8e;padding-bottom:6px;letter-spacing:.2px}
+.cd{height:40px;width:40px;margin:0 auto;border-radius:50%;font-size:19px;color:#1c1c1e;display:grid;place-items:center}
+.cd.past{color:#c4c4c7}.cd.today{color:#1da053;background:#e3f6e8}.cd.sel{background:#111;color:#fff;font-weight:600}.cd.today.sel{background:#1da053;color:#fff}
+.whs{position:relative;display:flex;justify-content:center;gap:4px;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+.whs>i{position:absolute;left:0;right:0;top:80px;height:32px;border-radius:9px;background:#eeeef1}
+.whc{position:relative;height:192px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:80px 0;scrollbar-width:none;min-width:60px;cursor:grab}
+.whc::-webkit-scrollbar{display:none}
+.whc.wm{min-width:150px}.whc.wy{min-width:80px}.whc.wap{min-width:54px}
+.whi{height:32px;line-height:32px;scroll-snap-align:center;text-align:center;font-size:21px;color:#9a9aa0;user-select:none}
+.whi.on{color:#000}
+
+.sw.sw.wa:after{transition:none!important}
+.sw.sw{transition:background-color .18s ease .05s}
+.sw.sw:after{box-shadow:inset 0 0 0 .45px rgba(255,255,255,0),inset 0 -2.6px .4px -1.05px rgba(255,255,255,0),inset 0 0 0 3.2px rgba(238,246,240,0),inset 0 0 1.6px .8px rgba(30,80,45,0),0 1.5px 3px rgba(0,0,0,.14)}
+@property --hl{syntax:'<number>';inherits:false;initial-value:0}
+.sw.sw:after{--hl:0;background-image:radial-gradient(ellipse 40% 17% at 50% 84%,rgba(255,255,255,var(--hl)) 0 55%,rgba(255,255,255,0) 100%),linear-gradient(rgba(255,255,255,calc(var(--hl)*.45)),rgba(255,255,255,0) 22%)}
+.kre svg{width:18px;height:18px;color:#8a8a8e}
+.oos:not(.on){transition-duration:.12s!important}
+/* @where mark without a tile; brand stays lowercase */
+.wc .wi,.mw.o .wc .wi{background:none!important;width:34px;height:44px;color:var(--wadk)}
+.wc .wi svg{width:30px;height:30px}
+.wc .k{font:600 13px var(--sys);letter-spacing:0;color:var(--wadk)}
+.fromw,.mw.o .fromw{background:none!important;padding:0;font-size:12.5px;font-weight:600}
+.fromw svg{width:14px;height:14px}
+/* details: answer state on the right */
+.sat{flex:none;margin:0 10px 0 8px;font-size:13px;color:#8a8a8e;white-space:nowrap}.sat b{font-weight:400;color:#3c3c43}
+.rs{margin-left:auto;flex:none;display:grid;place-items:center}
+.rs svg{width:20px;height:20px}.rs.ok{color:var(--wad)}.rs.no{color:#e0453b}.rs.wt{font-size:15px;color:#8a8a8e}
+/* pick circle on a place photo: its ring lives in :after, so the hint must not take over :after — breathe the button instead, ring stays centred */
+.pcb .th .pick.hint{animation:pickbreathe 2s ease-in-out infinite}
+@keyframes pickbreathe{0%,100%{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}50%{background:#d3ecd9;box-shadow:0 0 0 3px rgba(80,167,104,.35),0 1px 4px rgba(0,0,0,.25)}}
+.pcb .th .pick.hint:not(.on):after{position:static!important;inset:auto!important;width:16px!important;height:16px!important;border-radius:50%!important;border:1.6px solid #50a768!important;background:none!important;opacity:1!important;animation:none!important;transform:none!important;box-shadow:none!important;z-index:auto!important}
+body.nohint .pcb .th .pick.hint{animation:none}
+/* trip line, cleaner: one row on the line, same-time faces sit side by side, thin rings; hover/tap shows name + time */
+.pcb .track{height:58px;margin:4px 10px 0 8px}
+.pcb .axis{top:24px;height:2px;background:#e8e8ea}
+.pcb .tk{top:40px;font-size:10.5px;color:#9a9aa0}
+.pcb .face{position:absolute;top:14px;transform:translateX(-50%);width:22px;height:22px;padding:0;border-radius:50%;cursor:default}
+.pcb .face .av{box-shadow:0 0 0 1.5px #fff!important}
+.pcb .face.me .av{box-shadow:0 0 0 1.5px #fff!important} /* no green ring on your own circle (user, 16 Dec) */
+.pcb .face.far{opacity:.4}
+.pcb .face[data-tip]:after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 7px);transform:translate(-50%,3px);background:#1c1c1e;color:#fff;font:500 12.5px/1 var(--sys);white-space:nowrap;padding:6px 9px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:20}
+.pcb .face:hover:after,.pcb .face.tip:after{opacity:1;transform:translate(-50%,0)}
+.pcb .face:hover,.pcb .face.tip{z-index:30!important}
+.pc.pcb{overflow:visible}
+.fchip svg{display:none}
+
+/* read ticks, measured from a real chat-list row (18×12pt, ~4.5pt gap, sits on the baseline) */
+:root{--tick:#3577ef}
+.rowin .pv .tk{width:18px;height:12px;vertical-align:-1px;margin-right:4.5px}
+.m .mt .tk{width:16px;height:11px}
+
+/* maps: nothing selectable (no blue highlight / comment popup), labels in the system font */
+.mapbox,.mapbox *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mapbox .lbs{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+
+/* full-page area picker */
+.pmfull .pickmap{position:absolute;inset:0;height:auto}
+.pmnav{position:absolute;left:0;right:0;top:0;z-index:6;padding:56px 16px 10px;display:grid;grid-template-columns:80px 1fr 80px;align-items:center;background:rgba(249,249,249,.82);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-bottom:.5px solid rgba(60,60,67,.2)}
+.pmnav b{text-align:center;font-size:17px;font-weight:600}
+.pmx{justify-self:start;font-size:17px;color:#111b21;padding:6px 0}
+.pmsheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:24px 24px 0 0;padding:8px 20px 38px;box-shadow:0 -4px 24px rgba(0,0,0,.10)}
+.pmsheet .grab{display:block;width:36px;height:5px;border-radius:3px;background:#d6d6d9;margin:0 auto 12px}
+.pmsheet .cap{font-size:13px;color:#8a8a8e}
+.pmsheet #pa{font-size:22px;font-weight:700;margin:2px 0 4px;letter-spacing:-.2px}
+.pmsheet .bigbtn{margin-top:14px}
+.pmfull .areaRing{width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(37,211,102,.10);border:1.5px solid rgba(29,170,97,.45)}
+.pmfull .mapattr{bottom:auto;top:calc(100% - 232px)}
+.pmsb{z-index:7}
+.mpop button.kf{background:rgba(0,0,0,.075)}
+.mpop button.kf+button{border-top-color:transparent}
+/* @ list separators start at the name, like WhatsApp */
+.mpop button{position:relative;min-height:56px}
+.mpop button+button{border-top:0}
+.mpop button+button:before{content:"";position:absolute;top:0;left:64px;right:16px;border-top:.5px solid var(--line)}
+.mpop button.kf:before,.mpop button.kf+button:before{display:none}
+/* desktop cursor: hand on anything tappable (rows, buttons, chips, tabs), text cursor in fields, grab on maps */
+html :is(button,a,label,[data-c],[data-act],[data-k],[data-men],[data-s],[data-v],[data-o],.row,.chip,.sw,.it,.kind,.fchip,.tab),
+html :is(button,a,label,[data-c],[data-act],[data-k],[data-men],[data-s],[data-v],[data-o],.row,.chip,.sw,.it,.kind,.fchip,.tab) *{cursor:pointer!important}
+html :is(textarea,input,[contenteditable]){cursor:text!important}
+html :is(.slsr,.ksrch),html :is(.slsr,.ksrch) *{cursor:text!important}
+html .mapbox,html .mapbox *{cursor:grab!important}html .mapbox.drag,html .mapbox.drag *{cursor:grabbing!important}
+html .mapbox :is(button,.mpin),html .mapbox :is(button,.mpin) *{cursor:pointer!important}
+.mut{color:#5e5e63}
+/* out-of-concept things keep the plain arrow, so nobody expects them to work */
+html :is(.oc,.chip:not([data-f=All]),[data-act=arch],[data-act=meta],[data-act=dots],[data-act=pay],[data-act=cam],[data-act=new],[data-act=mic],[data-act=oos],[data-act=call],[data-act=stk],[data-act=info],[data-rx],.more,[data-act=cover],[data-act=sh],[data-act=link],.amsr:not(.slsr),.amr[data-o]:not([data-o=O]),[data-ra],.tab:not([data-tab=chats]),[data-tile]:not([data-tile=where]):not([data-tile=Event]):not([data-tile=Location]),[data-mi]:not([data-mi=Reply]):not([data-mi=Copy]):not([data-mi=Star]):not([data-mi=Unstar]):not([data-mi=Delete]):not([data-mi=Info]):not([data-mi='Reply privately'])),html :is(.oc,.chip:not([data-f=All]),[data-act=arch],[data-act=meta],[data-act=dots],[data-act=pay],[data-act=cam],[data-act=new],[data-act=mic],[data-act=oos],[data-act=call],[data-act=stk],[data-act=info],[data-rx],.more,[data-act=cover],[data-act=sh],[data-act=link],.amsr:not(.slsr),.amr[data-o]:not([data-o=O]),[data-ra],.tab:not([data-tab=chats]),[data-tile]:not([data-tile=where]):not([data-tile=Event]):not([data-tile=Location]),[data-mi]:not([data-mi=Reply]):not([data-mi=Copy]):not([data-mi=Star]):not([data-mi=Unstar]):not([data-mi=Delete]):not([data-mi=Info]):not([data-mi='Reply privately'])) *{cursor:default!important}
+/* poll: tick snaps (no fade), bars may overshoot the track end a hair, like the real app */
+.po .rr,.po .rr.on{transition:none}
+.po .bb{overflow:visible}.po .bb i{transition:none}
+.po .pav{display:inline-flex;transform-origin:50% 50%}
+.stack .pav{margin-left:-8px}.stack .pav:first-child{margin-left:0}.stack .pav .av{margin-left:0}
+.wc .bar i.sm{transition:none}
+/* one-card @where: poll and picked place live inside the card */
+.wc .wpk{padding:4px 6px 8px}
+.wc .wmap{height:128px;border-radius:12px;overflow:hidden;margin:2px -2px 8px}
+.wc .wpn{font-size:17px;font-weight:600;line-height:1.25}
+.wc .wpa{font-size:13.5px;color:#6b6b70}
+.wc .wpr{font-size:13px;color:#6b6b70;margin-top:4px}.wc .wpr b{font-weight:600;color:#3c3c43}
+.wc .wpa{line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apl{color:var(--wadk);display:grid;place-items:center}.apl svg{width:22px;height:22px}
+/* send button measured from the phone recording: #1b9f55, plane 16×14 sitting a hair right of centre */
+.send{background:#1b9f55!important}.send svg{width:16.2px!important;height:14.1px!important;transform:translateX(1.4px)}
+/* guide hint on filled buttons: a soft halo around the button, no light sweeping across it (it read as a glitch) */
+.hintdark.hint{overflow:visible!important;isolation:auto!important;animation:hinthalo 2s ease-in-out infinite!important}
+.hintdark.hint:after{display:none!important}
+@keyframes hinthalo{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}50%{transform:scale(1.04);box-shadow:0 0 0 5px rgba(37,211,102,.28)}}
+body.nohint .hintdark.hint{animation:none!important}
+/* places: the whole card is the choice (no corner circle) */
+.pc.pcb{cursor:pointer;transition:background .2s,border-color .2s}
+.pc.pcb.sel{background:#f3fbf4;border-color:#50a768;box-shadow:none}
+.pcb .th .ptick{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:#25a35a;border:2px solid #fff;display:grid;place-items:center;animation:rpop .22s cubic-bezier(.3,1.4,.5,1)}
+.pcb .th .ptick:after{content:"";width:10px;height:5px;border:2.4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pcb .mine2{justify-content:space-between}
+.pcb .pdl{display:flex;align-items:center;gap:2px;color:var(--wadk);font-size:14px;font-weight:500;padding:4px 0 4px 8px}
+.pcb .pdl svg{width:14px;height:14px}
+.pcb.hint{animation:rowglow2 2s ease-in-out infinite!important}
+.pcb.hint:after{display:none!important}
+body.nohint .pcb.hint{animation:none!important}
+/* hints keep one steady 2s beat even when the card under them is redrawn */
+.hint,.hint:after,.hint:before,.tile.hint .ti,.tile.hint .ti:after,.mpop button.hint:after{animation-delay:var(--hd,0s)!important}
+/* place detail: room for the pinned action bar; Directions is the quieter button */
+.pdbody{padding-bottom:130px}
+#pdact .bigbtn.sec{flex:0 0 auto;width:auto;padding:0 22px}
+#pdact .bigbtn:not(.sec){flex:1}
+#pdact .bigbtn.sec:only-child{flex:1}
+/* Meta AI notes use the same Meta AI icon as the chat list */
+.ai .orb{width:20px!important;height:20px!important;background:none!important;-webkit-mask:none!important;mask:none!important;display:grid;place-items:center}
+.ai .orb svg{width:20px;height:20px;display:block}
+/* trip-line letter avatars: letter dead centre in the circle */
+.pcb .face .av{display:grid!important;place-items:center!important;text-align:center;padding:0!important}
+.pcb .face .av.lt{font:600 11px/1 var(--sys)!important;letter-spacing:0;text-indent:0}
+/* single "Easier for…" chip; ✕ returns to the plain fairest list */
+.fchip .fx{display:inline-grid;place-items:center;width:18px;height:18px;margin:0 -4px 0 8px;border-radius:50%;background:rgba(255,255,255,.22);vertical-align:-3px}
+.fchip .fx svg{width:10px;height:10px}
+.fchip .fx svg{display:block!important;width:10px;height:10px;color:#fff}
+.fchip .fx svg path{stroke-width:2.8}
+
+.wc .wend{font-size:12.5px;color:#6b6b70;margin-top:6px;line-height:1.3}
+.wc.tapc{cursor:pointer}
+.phrow{display:flex;align-items:center;gap:10px}
+.phrow .ptitle{flex:1;min-width:0;white-space:nowrap}
+.phrow .fchips{flex:none;margin:0!important;padding:0!important;max-width:58%;overflow:visible}
+.phrow .fchip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plb .psub{margin-bottom:12px}
+.plb .pcb{position:relative}
+.pcb .face[data-tip]:after{background:var(--wa)!important;color:#fff!important;font:600 13px/1 var(--sys)!important;letter-spacing:-.01em;padding:7px 10px!important;border-radius:10px!important;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+/* one left line: title, subtitle and every box edge at the page margin; content inside every box 12px in */
+.plb .ptitle,.plb .psub{margin-left:0!important}
+.plb .ptitle{text-indent:-1px}
+.plb .waitbox,.plb .ai{padding-left:12px;padding-right:12px}
+.plb .pc.pcb{padding:12px 12px 12px 10.5px}
+.pcb .th.thmap{position:relative;overflow:hidden;background:#f3f1ec}
+.pcb .th.thmap svg{position:absolute;inset:0}
+.pcb .th.thmap .rank,.pcb .th.thmap .ptick{z-index:2}
+.pcb .th .ptick{animation:tickfade .2s ease-out!important}
+@keyframes tickfade{from{opacity:0}to{opacity:1}}
+.chgl{color:var(--wadk);font-size:15px;font-weight:500;margin-right:2px}
+[style*="vph.svg"]{background-color:#ececf0!important;background-size:auto 38%!important;background-repeat:no-repeat!important;background-position:center!important}
+.pcb .meta .rgn{float:right;font-size:12.5px;color:#8a8a8e;margin-left:8px}
+.pcb .rcol{position:relative;flex:none;text-align:right}
+.pcb .rcol .rgp{position:absolute;right:0;top:calc(100% + 4px);white-space:nowrap;font:600 12.5px/1 var(--sys);color:#1b7a46;background:#e4f5e9;padding:4px 8px;border-radius:999px}
+.pcb .meta{padding-right:78px}
+
+/* right side mirrors the left: time on the name line, range on the area line, same sizes */
+.pcb .rngt{font-size:16.5px;font-weight:600}
+.pcb .meta{padding-right:0!important}
+.pcb .meta .rgr{float:right;margin-left:10px;color:#1b7743;font-weight:500}
+.pcb .meta{display:flex;align-items:baseline;gap:6px}.pcb .meta .rgr{float:none;order:9;margin-left:auto;white-space:nowrap}
+.pcb .meta .ar{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* hinted button keeps the cards' width: glow only, no size pulse */
+.hintdark.hint{animation:hintglow 2s ease-in-out infinite!important}
+@keyframes hintglow{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}50%{box-shadow:0 0 0 5px rgba(37,211,102,.28)}}
+.places .pact{padding-left:20px!important;padding-right:20px!important} /* bottom button lines up with the place cards */
+.psub .whol{color:var(--wadk);font-weight:500;cursor:pointer}
+.plb .trf{display:flex;align-items:center;gap:7px;margin:10px 0 2px;font-size:13.5px;color:#6b6b70}
+.plb .trf svg{flex:none;color:#8a8a8e}
+.plb .trf .trfa{margin-left:auto;color:var(--wadk);font-weight:500;cursor:pointer}
+.wlb{margin-top:6px;font-size:14px;color:#3c3c43}.wlb b{color:inherit;font-weight:600}
+.it .wsub{display:block;font-size:13px;color:#8a8a8e;font-weight:400;margin-top:2px}
+.wlb{line-height:1.35}
+/* app launch: white splash from first paint (index.html), faded out by launch.js */
+.launch{position:absolute;inset:0;z-index:880;background:#fff;display:grid;place-items:center;pointer-events:none}
+.launch .lsb{position:absolute;left:0;right:0;top:0}
+.launch .lmark svg{width:62px;height:62px;display:block}
+.launch .lby{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:400 13px/1.3 var(--sys);color:#6b6b70}
+.launch .lby b{display:block;color:#1daa61;font-weight:600;font-size:16px;margin-top:1px}
+/* Time | Distance switch, Priority on the right */
+.plb .ctrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.plb .useg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:190px;height:34px;padding:2px;border-radius:17px;background:#e3e3e8}
+.plb .useg button{position:relative;z-index:1;font:600 14px/1 var(--sys);color:#3c3c43;border-radius:15px;cursor:pointer}
+.plb .useg button[aria-selected=true]{color:#000}
+.plb .useg .uth{position:absolute;top:2px;left:2px;width:calc(50% - 2px);height:30px;border-radius:15px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+.plb .useg .uth.r{transform:translateX(100%)}
+.pcb .nm .rkn{color:#1b7743;font-weight:700;margin-right:7px} /* rank before the name, off the photo */
+.pcb .meta .rgr{color:#8a8a8e!important;font-weight:400!important} /* "20 min apart" */
+.fchip .fcv{width:12px;height:12px;margin-left:4px;vertical-align:-1px} /* down arrow: Priority opens a sheet */
+.fchip svg.fcv{display:inline-block!important;width:12px;height:12px;margin-left:-1px}
+.plb .useg button{display:flex;align-items:center;justify-content:center;width:100%;padding:0;text-align:center}
+.sheet .frow{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px;font-size:13px;color:#8a8a8e;text-transform:none}
+.sheet .fclr{color:var(--wadk);font-size:15px;font-weight:500;cursor:pointer}.sheet .fclr:disabled{color:#c4c4c7;cursor:default}
+
+/* E2: "Everyone takes 20–40 min · 20 min apart" on its own line under the area */
+.pcb .evt{font-size:15px;line-height:1.3;color:#1c1c1e;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcb .evt .rngt{font-size:15px;font-weight:600;color:#1b7743}
+.pcb .evt .rgr{color:#8a8a8e;font-weight:400}
+.sheet .frow{align-items:baseline;margin:0 0 8px;padding:0 18px} /* lines up with the row text and the tick column */
+.sheet .fclr{padding:0}
+/* track + You line run the full card width, so nothing sits empty under the photo */
+.pc.pcb{flex-wrap:wrap;row-gap:0}
+.pcb .full{flex:0 0 100%;min-width:0;padding:0 2px}
+.pcb .full .track{margin:6px 10px 0 10px}
+/* last number sits on its own tick like 10, 20, 30, so the gaps stay even; the unit hangs off to its right */
+.pcb .tk.end{right:auto;transform:translateX(-50%)}
+.pcb .tk.end i{position:absolute;left:100%;top:0;font-style:normal;white-space:nowrap}
+.pcb .full .track{margin-right:30px}
+/* splash: the real logo and "from Meta" at the exact size and place of the iPhone splash (crops of the real screen at 3x) */
+.launch{background:#fefefe;display:block}
+.launch img.lmark{position:absolute;left:calc(50% - 34px);top:43.236%;width:68px;height:68px;display:block}
+.launch img.lby{position:absolute;left:calc(50% - 38.67px);bottom:8.124%;width:77.33px;height:40px;display:block}
+/* one icon-to-text gap everywhere on the places screen */
+.plb .ai,.plb .waitbox,.plb .note{gap:10px!important}
+.plb .trf{gap:10px}
+/* Clear is a destructive action: iOS red */
+.sheet .fclr{color:#ff3b30}.sheet .fclr:disabled{color:#c4c4c7}
+.srch,.srch input{cursor:default}.srch input{pointer-events:none}
+/* info rows (a div, not a button) are not tappable: plain arrow on the row and its text */
+html div.it:not([data-act],[data-k],[data-c],[data-v],[data-o],[data-s],[data-men]),
+html div.it:not([data-act],[data-k],[data-c],[data-v],[data-o],[data-s],[data-men]) :not(button,label,input,.sw,[data-act],[data-k]):not(button *,label *,.sw *){cursor:default!important}
+/* plain numbers on the scale (the unit is in the line above); a little air before the You line */
+.pcb .full .track{margin-right:12px}
+.pcb .mine2{margin-top:6px}
+/* Time|Distance switch and the Priority chip: same height */
+.plb .useg{height:36px;border-radius:18px}.plb .useg button{border-radius:16px}
+.plb .ctrow .fchip{height:36px}
+.plb .useg .uth{height:32px;border-radius:16px}
+/* status bar icons: signal + wifi are the real glyphs from Skanda's iPhone (3x crops used as masks, so they follow the text colour); battery redrawn to the measured pill */
+.sb .r{gap:7.5px!important;align-items:flex-start}
+.sb .sbi{display:block;background:currentColor;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.sb .sig{--m:url(img/sb-sig.png);width:23px;height:15.67px}
+.sb .wifi{--m:url(img/sb-wifi.png);width:21.33px;height:15.67px}
+.sb svg.batt{height:15px!important;width:31.3px!important;fill:currentColor}
+.sb .sbi{margin-top:-.67px}
+/* muted bell in the chat list: the official glyph (mask from a real screenshot), sized to the badge like the real app */
+.bad .mut .mutr{display:block;width:20.5px;height:21px;background:#575959;-webkit-mask:url(img/mute.png) center/100% 100% no-repeat;mask:url(img/mute.png) center/100% 100% no-repeat}
+.bad .mut{margin-right:3.5px}
+/* the page behind the phone is WhatsApp green */
+body{background:#25d366}
+.fine{color:rgba(0,0,0,.55)}
+html label.srch,html label.srch *{cursor:default!important} /* search is outside this concept */
+/* "How long it lasts" row + sheet */
+.it .kv{margin-left:auto;color:#8a8a8e;font-size:16px;white-space:nowrap}
+.it[data-act=keep] svg{width:16px;height:16px;color:#c4c4c7;flex:none}
+.it[disabled]{opacity:.45}
+#kci{background:none;border:0;padding:0;min-height:28px}
+.waitbox .trfa{margin-left:auto;align-self:flex-start;color:var(--wadk);font-weight:500;cursor:pointer;white-space:nowrap}
+.kdt>.it:last-child{display:none} /* the custom end date reuses the Arrive-by pills, without the on/off switch */
+/* How long it lasts: "Count from" segmented control */
+.kseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:12px;background:#e3e3e8;margin:0 2px}
+.kseg button{height:36px;border-radius:10px;font:500 14.5px/1 var(--sys);color:#3c3c43;cursor:pointer}
+.kseg button.on{background:#fff;color:#000;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.kseg button:disabled{color:#b8b8bd;cursor:default}
+.kseg button{display:flex;align-items:center;justify-content:center;width:100%;padding:0 4px;text-align:center;white-space:nowrap}
+.kdur{margin:0 18px}.kdur .whc{min-width:120px}
+.it .kcv{margin-right:10px}
+.kseg{grid-template-columns:1fr 1fr!important}
+.kseg{grid-template-columns:1fr auto 1fr!important;align-items:center}
+.kseg .kor{font:500 13px/1 var(--sys);color:#8e8e93;padding:0 6px}
+.kmode{margin:4px 16px 10px}
+#kcf.kna button{color:#8e8e93}
+#kdt{margin:0 0 6px;box-shadow:none;background:none}
+.kcrow{cursor:pointer}.kcrow .ck{margin-left:12px}
+.kcrow:not(.kon) .wpills .tag{color:#c7c7cc;background:#f4f4f6;cursor:pointer}
+#kcf.grp .it:disabled{opacity:1;cursor:default}#kcf.grp .it:disabled>span:first-child{color:#b8b8bd}#kcf.grp .it:disabled .ck{opacity:.35}
+#kcf.grp.kna .it>span:first-child{color:#8e8e93}
+.it .kv.kph{color:#8e8e93}
+.kcl{font:400 13px/1.2 var(--sys);color:#8a8a8e;margin:12px 4px 8px}
+.mpop button:not(.mwh),.mpop button:not(.mwh) *{cursor:default!important}
+.mpop button.mwh{position:relative}
+.mpop button.mwh:after{display:block;content:"";position:absolute;inset:0;background:rgba(80,167,104,.13);opacity:0;animation:hintbreathe 2s ease-in-out infinite;pointer-events:none} /* @where always glows here, whatever step you're on */
+.lbl b{font-weight:600}
+.wokr{display:flex;justify-content:flex-end;padding:2px 14px 12px}
+.wok{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(37,211,102,.35)}
+.wok svg{width:20px;height:20px}
+/* attachment tray: solid cream in the gutters around it, so the chat wallpaper doesn't show at the sides and bottom */
+.tray.on{box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 0 0 16px #f3f0eb}
+/* tray-open icons redrawn from the user's phone: mic arc is a stroke, keep it */
+.crow2 .mic svg path{stroke:currentColor!important}
+.crow2 .mic svg{width:20px!important;height:24px!important;transform:none!important}
+/* bubble tail on the LAST message of a streak, bottom corner by the avatar (from the user's real chat) */
+.mw.end .m:before{content:"";position:absolute;left:-8px;bottom:0;width:26px;height:22px;background:var(--in);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2026%2022%27%3E%3Cpath%20d%3D%27M8%200C8%2012%206%2018.5%20.3%2021.6C4.5%2022.3%208.5%2021%2011%2019.2C13.5%2021%2017%2022%2026%2022V0Z%27/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2026%2022%27%3E%3Cpath%20d%3D%27M8%200C8%2012%206%2018.5%20.3%2021.6C4.5%2022.3%208.5%2021%2011%2019.2C13.5%2021%2017%2022%2026%2022V0Z%27/%3E%3C/svg%3E") no-repeat center/100% 100%;pointer-events:none;z-index:-1}
+.mw.o.end .m:before{left:auto;right:-8px;background:var(--out);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2026%2022%27%3E%3Cpath%20transform%3D%27translate%2826%200%29%20scale%28-1%201%29%27%20d%3D%27M8%200C8%2012%206%2018.5%20.3%2021.6C4.5%2022.3%208.5%2021%2011%2019.2C13.5%2021%2017%2022%2026%2022V0Z%27/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2026%2022%27%3E%3Cpath%20transform%3D%27translate%2826%200%29%20scale%28-1%201%29%27%20d%3D%27M8%200C8%2012%206%2018.5%20.3%2021.6C4.5%2022.3%208.5%2021%2011%2019.2C13.5%2021%2017%2022%2026%2022V0Z%27/%3E%3C/svg%3E") no-repeat center/100% 100%}
+/* reply quote: a straight coloured strip clipped by the rounded box, not a curved border */
+.m .rq{border-left:none!important;position:relative;padding-left:15.2px!important;overflow:hidden}
+.m .rq:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--qc,#50a768)}
+.mw.end .m{transform:translateZ(0)} /* own stacking context so the tail sits under the text, over nothing else */
+#wsp.skipm .slmap svg g[transform],#wsp.skipm .sldot{display:none}
+.nmf input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:17px;color:#000}.nmf input::placeholder{color:#8a8a8e}
+
+/* grey Send tapped: WhatsApp's own press (from the 15 Dec recording): pill goes white, label hides, grows a touch, holds ~.2s, fades back */
+.sendb.press:not(.on){animation:sbpress .45s ease-out}
+@keyframes sbpress{0%{background:#e3e3e8;color:#a1a1a6;transform:scale(1)}12%,45%{background:#fff;color:rgba(255,255,255,0);transform:scale(1.05);box-shadow:0 0 0 .5px rgba(0,0,0,.14)}100%{background:#e3e3e8;color:#a1a1a6;transform:scale(1)}}
+/* then the missing part flashes green once, quickly (the hint pulse is slow; this is the fast version) */
+.nudge,.kind.nudge,.hint.nudge{animation:nudge .85s ease-out!important}
+@keyframes nudge{18%{background-color:#d3eed9}} /* fill only, no outline; same green as the hint rows */
+/* hint row: green also covers the divider above it (as it does at the bottom), like iOS hides the line over a highlighted row */
+.row:has(>.rowin.hint){margin-top:-1px;z-index:3}
+.rowin.hint{padding-top:11px}
+
+/* chip -> Name field: slides open instead of popping in; folds away on unselect */
+.nmw{display:grid;grid-template-rows:1fr}
+.nmw>div{min-height:0;overflow:hidden}
+.nmw.nmin{animation:nmin .38s cubic-bezier(.25,.8,.3,1) both}
+.nmw.nmin>div{animation:nmfade .38s ease-out both}
+.nmw.nmout{animation:nmin .28s cubic-bezier(.4,0,.6,1) reverse both}
+.nmw.nmout>div{animation:nmfade .2s ease-in reverse both}
+@keyframes nmin{from{grid-template-rows:0fr}to{grid-template-rows:1fr}}
+@keyframes nmfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.kind.kpop{animation:kpop .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes kpop{0%{transform:scale(.92);filter:brightness(1.25)}100%{transform:none;filter:none}}
+/* Meta AI note above the list: same 12px gap below it as between the place cards */
+.plb>.ai{margin-bottom:12px}
+
+/* no sideways drift in any scroller (real WhatsApp screens never pan sideways) */
+.pbody,.sbody,.plist,.cl,.wall{overflow-x:hidden!important;overscroll-behavior-x:none}
+/* sideways finger moves stay with the swipe-back gesture instead of being taken by native scroll */
+.cl,.wall,.pbody,.sbody,.plist{touch-action:pan-y}
+.screen{touch-action:pan-y pinch-zoom}
+.wokr{display:none!important} /* user: tick unnecessary; tap the date/time pill again to close, like iOS */
+/* month/year wheel like iOS: same › turns down, arrows fade, body crossfades, fixed height so nothing jumps */
+.calm b{font-weight:600}
+.calm .chev{display:inline-block;transition:transform .32s var(--spring)}
+.calh.my .chev{transform:rotate(90deg)}
+.calh .calar{transition:opacity .2s}
+.calh.my .calar{opacity:0;pointer-events:none}
+.calb{height:268px}
+.calb .whs{height:268px}
+.calb .whc{height:268px;padding:118px 0}
+.calb .whs>i{top:118px;left:4px;right:4px}
+.calb .whc.wm{min-width:170px;text-align:right}.calb .whc.wy{min-width:110px}
+.whi.dis{color:#c7c7cc!important}
+.calb.xf{animation:calxf .3s ease-out}
+@keyframes calxf{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+/* iOS drum wheel */
+.whc{perspective:520px}
+.whi{transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden}
+.whi.on{color:#000}
+.tile .ti img.trimg{width:34px;height:34px;display:block;pointer-events:none}
+/* keyboard matched to the real phone: sits 11pt lower, no home bar over it, disabled return key is a pale key */
+.kb{height:336px}
+.screen.kbup .homebar{opacity:0;transition:opacity .2s}
+.kb .k[data-k="⏎"]{background:rgba(255,255,255,.72);box-shadow:none}
+.kb .k[data-k="⏎"] path{stroke:#c3c4c8}
+/* a photo avatar never shows the grey placeholder fill */
+.av[style*="background-image"]{background-color:transparent}
+/* keyboard <-> tray swap, timed from the real phone: outgoing panel drops in ~.15s, incoming rises after it */
+.swap .kb:not(.on),.swap .tray:not(.on){transition:transform .15s cubic-bezier(.5,0,1,1)}
+.swap .kb.on,.swap .tray.on{transition:transform .32s cubic-bezier(.2,.9,.25,1) .12s}
+/* tapped chat row: iOS selection grey, held through the push, fades after */
+.rowin{transition:transform .35s var(--spring),background-color .45s ease}
+.rowin.tapd{background-color:#d6d6db!important;transition:transform .35s var(--spring),background-color 0s}
+/* keyboard states from the user's recording: outline shift once typing, live return key, quoted word */
+.kb.lc .shf path{fill:none}
+.kb.has .k[data-k="⏎"]{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.kb.has .k[data-k="⏎"] path{stroke:#000}
+.kb .k[data-k="⏎"] path{transition:stroke .15s}
+.kb .sug span{cursor:pointer}
+/* from the user's recording, frame by frame: with the keyboard or tray up, a flat cream fills from just under the text box to the bottom, so the wallpaper never shows while they swap */
+.tray.on{box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 -6px 30px rgba(0,0,0,.08)}
+.comp.up:before{display:none!important}
+.cback{position:absolute;left:0;right:0;bottom:0;height:355px;background:#f0ece7;z-index:28;transform:translateY(100%);transition:transform .25s cubic-bezier(.5,0,1,1) .05s;pointer-events:none}
+.kbt .cback{transform:none;transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+/* typing: ₹ and camera fade fast, the box stretches to the send button, mic cross-fades to send */
+.crow2 .field{transition:width .22s cubic-bezier(.25,.9,.3,1)}
+.crow2 .cics{width:82px;overflow:hidden;flex:none;transition:width .22s cubic-bezier(.25,.9,.3,1),margin .22s cubic-bezier(.25,.9,.3,1),opacity .07s linear}
+.crow2.typ .field{width:345px}
+.crow2.typ .cics{width:0;margin-left:0!important;opacity:0;pointer-events:none}
+.crow2 .cics .cic{flex:none}
+.crow2 .send,.crow2 .mic{animation:msx .15s linear}
+@keyframes msx{from{opacity:.2}}
+/* suggestion bar: three slots always, dividers always visible */
+.kb .sug span{height:24px;line-height:24px;white-space:nowrap;overflow:hidden}
+.abdef{margin:-2px 18px 8px;font-size:13px;line-height:1.35;color:#8a8a8e}
+.awb{font-weight:600}
+/* cream reaches up behind the whole text-box row (soft top edge), never a hard line through the row */
+.cback{height:404px;background:linear-gradient(rgba(240,236,231,0),#f0ece7 22px)}
+/* no glow round the tray: just the thin edge, like the user's phone */
+.tray.on{box-shadow:0 0 0 .5px rgba(0,0,0,.12)!important}
+.crow2 textarea{transition:height .18s cubic-bezier(.25,.9,.3,1);max-height:141px!important}
+.kb{height:347px} /* real keyboard top is at 609 pt: Q key top 661 measured from the user's recording */
+.crow2 .send,.crow2 .mic{position:relative;top:-1.5px} /* centred on the one-line box, like the real app */
+/* cream opens and closes on the same spring as the keyboard and text box: no delay, no lag */
+.cback,.kbt .cback{transition:transform .42s var(--spring)}
+.cback,.kbt .cback{transition:transform .42s var(--spring),height .18s cubic-bezier(.25,.9,.3,1)}
+.cback{background:#f0ece7!important} /* solid, starts 11pt above the text box: no fade, so no glow (user marked the area) */
+/* keyboard: letters page vs 123 page; only @, 123/ABC and delete work (hand cursor), the rest are out of concept (arrow) */
+.kb .kN{display:none}.kb.num .kN{display:grid}.kb.num .kL{display:none}
+.kb .k,.kb .sug span{cursor:default!important}.kb .k.ok{cursor:pointer!important}
+.kb .kN b{text-transform:none!important}
+/* colours measured from the user's recording */
+.kb{background:#d9dadf!important}
+.kb .sug span{color:#3d3e41}
+.kb .k[data-k="⏎"]{background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.18)!important}
+.kb .k[data-k="⏎"] path{stroke:#d9d9d9}
+.kb.has .k[data-k="⏎"] path{stroke:#000}
+.abdef{margin:-2px 4px 10px!important;line-height:18px} /* lined up with the Arrive-by time heading */
+.abdef{margin:8px 4px 0!important} /* below the Add a time card, lined up with the heading (user picked) */
+.arch{z-index:2} /* keep the line under Archived above a highlighted first chat row */
+.arch:after{bottom:1px}
+
+.oos.kbp{border-radius:12px;z-index:900}.oos.kbp:after{display:none}
+
+/* search pick: new ticked row eases open, pin drops in */
+@keyframes slRowIn{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0}to{max-height:90px;opacity:1}}
+.amr.slnew{overflow:hidden;animation:slRowIn .36s cubic-bezier(.4,0,.2,1) both}
+@keyframes slTxt{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.amr.slswap .amn{animation:slTxt .3s cubic-bezier(.4,0,.2,1) both}
+@keyframes slDrop{0%{opacity:0;translate:0 -18px}60%{opacity:1;translate:0 2px}100%{opacity:1;translate:0 0}}
+.slmap.slpin svg>g{animation:slDrop .46s cubic-bezier(.3,.9,.4,1) both}
+
+/* small grey end caps so the start (0) and end of the scale read clearly */
+.axis:before,.axis:after{content:"";position:absolute;top:50%;width:2px;height:12px;margin-top:-6px;border-radius:1px;background:#c7c7cc}
+.axis:before{left:0}.axis:after{right:0}
+
+/* line under Archived sits on the top edge of a highlighted first row, like the line below it */
+.arch{z-index:4}.arch:after{bottom:0}
+.arch{background:transparent!important}
+
+.wc .acts.stack .dec{color:#3a3a3c}
+
+/* map glide only: no row or pin animation */
+.amr.slnew,.amr.slswap .amn,.slmap.slpin svg>g{animation:none!important}
+
+/* searched-place row opens/closes like a toggle row; its line to the next row fades with it */
+.slpk{transition-duration:.42s}
+.amg.sl .slpk+.amr:before{content:"";position:absolute;top:0;left:70px;right:16px;border-top:.5px solid #dcdce0;opacity:0;transition:opacity .25s}
+.amg.sl .slpk.open+.amr:before{opacity:1}
+
+/* ---- 16 Dec batch ---- */
+/* start picker: one pin fixed at the map centre; map slides beneath it */
+.slmap{position:relative}
+.slpn{position:absolute;left:50%;top:50%;width:32px;height:42px;margin:-41px 0 0 -16px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+#wsp.skipm .slpn{display:none}
+/* card progress: green shared, red declined, grey still waiting */
+.wc .bar{background:#dcdce0}
+.wc .bar i.dc{background:#e5484d}
+/* alert: @where stays inline in the message; cleaner iOS spacing */
+.alert b.awb{display:inline;font-size:inherit;margin:0}
+.alert .box{padding:24px 22px 16px}
+.alert b{font-size:17px;font-weight:600;margin-bottom:6px;line-height:1.3}
+.alert p{font-size:15px;line-height:1.35;color:#3a3a3c;margin:0 0 18px}
+.alert .ab button{height:48px;border-radius:24px;font-size:17px}
+/* trip-scale end caps match the line */
+.axis:before,.axis:after{background:#e8e8ea}
+/* places: Time/Distance and Priority same height, centred; title + controls stay on top while scrolling */
+.ctrow{align-items:center}
+.ctrow .useg,.ctrow .fchip{height:36px!important;box-sizing:border-box;margin-top:0!important;margin-bottom:0!important;align-self:center}
+.psticky{position:sticky;z-index:5;background:#f2f2f7;margin:0 -20px;padding:0 20px}
+.places #ptl{display:none!important}
+.places .psticky{top:112px;box-shadow:0 -130px 0 #f2f2f7}
+.places .pbody{padding-top:0;z-index:0}
+.places .psticky{top:0;padding-top:120px;box-shadow:none;z-index:20}
+.ctrow>*{margin-top:0!important;margin-bottom:0!important;align-self:center}
+.ctrow .fchips{height:36px;display:flex;align-items:center}
+.ctrow .fchip{margin:0!important}
+.ctrow .fchips{padding:0!important;margin:0!important;height:36px;overflow:visible}
+.places .psticky{z-index:200}
+/* viewer switch on the right of the green page: three chat-style rows, selected one tinted like a selected chat */
+.pov{position:fixed;right:32px;top:50%;transform:translateY(-50%);width:230px;background:#fff;border-radius:22px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:50;font-family:var(--sys)}
+.pov button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:16px;text-align:left;cursor:pointer}
+.pov button+button{margin-top:2px}
+.pov button:hover{background:#f5f5f5}
+.pov button[aria-pressed=true]{background:#e7f7ec}
+.pov b{display:block;font-size:16px;font-weight:600;color:#0b0b0c}
+.pov small{display:block;font-size:13px;color:#6b6b70;margin-top:1px}
+.pov small strong{font-weight:600;color:#3a3a3c}
+@media (max-width:1100px){.pov{display:none}}
+.embed .pov{display:none!important}
+
+.wc .ln.gone{color:#6b6b70;font-size:13px}
+.pcb .face .av.anondot{width:22px;height:22px;border-radius:50%;background:#c7c7cc}
+.places .psticky{padding-bottom:10px}.places .psticky .ctrow{margin-bottom:0}
+.places .psub.pri{margin-top:-6px}
+.pcb .rband{position:absolute;top:22px;height:6px;border-radius:3px;background:#c7c7cc;min-width:6px}
+.grp .av.anondot{display:block;border-radius:50%;background:#d1d1d6;flex:none}
+.it .tag{position:relative;top:-2px} /* sits level with the name (user, 16 Dec) */
+.wlb{margin-top:8px;font-size:16px;color:#0b0b0c;line-height:1.3}.wlb b{color:#0b0b0c;font-weight:600}.wlb .wlm{font-size:14px;color:#6b6b70}
+.wc .wpr{margin-top:3px}.wc .wpa+.wpr{margin-top:6px}.wc .wend{font-size:12px;margin-top:6px}
+.launch.inv{background:#25d366}.launch.inv .lsb{filter:brightness(0) invert(1)} /* phone switch: green splash, white marks (user, 16 Dec) */
+.wc .wlb{margin-top:12px}.wc .wpa+.wpr{margin-top:12px}.wc .wpr+.wend{margin-top:10px} /* more air after address and range (user, 16 Dec) */
+.pov{position:fixed}.pov button{position:relative;z-index:1;background:none!important}.pov button[aria-pressed=true]{background:none!important}
+.povhl{position:absolute;left:6px;right:6px;top:6px;border-radius:16px;background:#e7f7ec;transition:transform .42s cubic-bezier(.3,.7,.2,1);z-index:0;pointer-events:none}
+.pov button:not([aria-pressed=true]):hover{background:#f5f5f5!important}
+.screen .ribbon{position:absolute;top:40px;left:-58px;width:240px;height:30px;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg);background:#e5484d;color:#fff;font:800 12px/1 var(--sys);box-shadow:0 6px 16px -8px rgba(0,0,0,.5);z-index:990;pointer-events:none} /* same ribbon as the portfolio home cards */
+.embed .screen .ribbon{display:none}
+.swdome{position:absolute;left:-12%;width:124%;top:100%;height:260%;border-radius:50%;background:#25d366;z-index:879;pointer-events:none}
+.launch.inv.clear{background:transparent}
+/* Aarav's phone runs in dark mode: everything on the screen is inverted with the hue turned back, then photos, maps and pictures are flipped back to normal */
+.screen.dark{background:#000}
+.screen.dark>*:not(.launch):not(.ribbon):not(.swdome):not(.island){filter:invert(1) hue-rotate(180deg)}
+.screen.dark img,.screen.dark video,.screen.dark [style*="background-image"]{filter:invert(1) hue-rotate(180deg)}
+.pov.dark{background:#1c1c1e;box-shadow:0 8px 30px rgba(0,0,0,.35)}.pov.dark b{color:#fff}.pov.dark small{color:#98989f}.pov.dark small strong{color:#e5e5ea}
+.pov.dark .povhl{background:#1e3a2a}.pov.dark button:not([aria-pressed=true]):hover{background:#2c2c2e!important}
+.pov{transition:background .3s ease}.pov b,.pov small{transition:color .3s ease}
+.screen.dark>.swold{filter:none}
+.screen.dark .launch img{filter:none!important} /* splash logo keeps its real colours in dark mode */
+/* Aarav's dark mode tuned to Skanda's real-phone WhatsApp dark screenshot (16 Dec). The screen is colour-flipped, so these are the light values that land on:
+   chat #0a0a0a · incoming #242626 · outgoing #144d37 · header #121313 · round buttons #303030 · field #282828 · bottom bar #101010 */
+.screen.dark{--bg:#f5f5f5;--in:#d8dada;--out:#94cdb7}
+.screen.dark .layer.chat{background:#f5f5f5}
+.screen.dark .wall{background-image:none!important;background-color:transparent!important}
+.screen.dark .layer.chat::before{content:"";position:absolute;inset:0;background:url('img/wallpaper.jpg?v=2') center top/cover no-repeat;filter:grayscale(1) brightness(1.02);pointer-events:none}
+.screen.dark .chd{background:rgba(235,236,236,.96)!important}
+.screen.dark .gl{background:rgba(207,207,207,.92)!important;box-shadow:none!important}
+.screen.dark .field{background:#d7d7d7!important;box-shadow:none!important}
+.screen.dark .comp{background:#efefef}
+.screen.dark .mic{background:#009033!important;color:#f5f5f5!important}
+.screen.dark .wall .day{background:#d8dada!important;color:#111!important}
+.pov::after{content:"Concept by Skanda";position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);white-space:nowrap;background:#e5484d;color:#fff;font:800 12px/1 var(--sys);padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);pointer-events:none} /* moved off the phone so it never blocks a button (user, 16 Dec) */
+.swold.pov::after,.pov.swold::after{display:none}
+/* the corner disclaimer is gone (user, 16 Dec); the red label lives under the side box, and only shows here when that box is hidden */
+.fine{display:none!important}
+@media (max-width:1100px) and (min-width:821px){.fine{display:block!important;left:50%;right:auto;bottom:10px;transform:translateX(-50%);background:#e5484d;color:#fff!important;font:800 12px/1 var(--sys);padding:8px 14px;border-radius:999px}}
+.embed .fine{display:none!important}
+.povsplash{position:fixed;z-index:60;border-radius:22px;background:#25d366;display:grid;place-items:center;pointer-events:none}.povsplash img{width:46px;height:46px;display:block}
+.launch.inv.night{background:#000}.launch.inv.night img.lmark{opacity:.84}.povsplash.night{background:#000}.povsplash.night img{opacity:.84}
+.pov,.pov.dark{box-shadow:none!important} /* no glow (user, 16 Dec) */
+.launch.inv{z-index:905}.launch.inv .lhb{position:absolute;bottom:8px;left:50%;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:#fff;opacity:.9}.launch.inv.night .lhb{background:#9a9a9a} /* splash carries its own home bar, so the real one only changes as the splash leaves */
+.pov::after{top:auto!important;bottom:calc(100% + 14px)}
+.pov{transform:translateY(calc(-50% + 20px))} /* label sits above the box; the pair is centred as one group */
+.povframe{position:fixed;z-index:61;border-radius:26px;border:4px solid #1c1c1e;box-shadow:inset 0 0 0 1px #3a3a3c,0 0 0 1px #0d0d0d;pointer-events:none;box-sizing:border-box}
+.bigbtn:disabled{opacity:1;background:color-mix(in srgb,var(--wa) 40%,#fff)} .bigbtn.sec:disabled{background:#f2f2f7;color:#c7c7cc} /* solid, so nothing shows through a greyed-out button (user, 16 Dec) */
+.povsplash{border-radius:26px;border:4px solid #1c1c1e;box-shadow:inset 0 0 0 1px #3a3a3c;box-sizing:border-box}
+
+/* 16 Dec: declines in a true red (iOS red), not pink; dark mode re-flips these so the invert filter can't turn them pink */
+.wc .dcn{color:#ff3b30}.wc .bar i.dc{background:#ff3b30}
+.screen.dark .wc .dcn,.screen.dark .wc .bar i.dc{filter:invert(1) hue-rotate(180deg)}
+.screen.dark .wc .dcn{color:#ff453a}.screen.dark .wc .bar i.dc{background:#ff453a}
+/* hint fill on stacked card buttons stays inside the bubble */
+.wc .acts button.hint:after{inset:0 2px 0 3px;border-radius:0} /* acts run 3px/2px past the bubble edges */
+
+/* dark-mode controls in the side box (16 Dec) */
+.pov .dk{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#aeaeb2;cursor:pointer;transition:background .2s,color .2s}
+.pov .dk:hover{background:rgba(0,0,0,.06)}.pov .dk.on{color:#fff;background:#3a3a3c}
+.pov.dark .dk{color:#6b6b70}.pov.dark .dk:hover{background:rgba(255,255,255,.08)}.pov.dark .dk.on{color:#1c1c1e;background:#e5e5ea}
+.povall{display:flex;align-items:center;gap:10px;margin-top:6px;padding:12px 10px 8px;border-top:.5px solid #e5e5ea;font-size:15px;font-weight:500;color:#0b0b0c}
+.pov.dark .povall{border-color:#38383a;color:#fff}.pov.dark .povall .sw:not(.on){background:#39393d}
+.pov{width:262px}.pov small{white-space:nowrap}
+
+/* card status row (16 Dec): no outline on faces, grey dot + chevron, chevron right after the text */
+.stack .av,.mw.o .stack .av{border:0}
+.wc .st .gdot{color:#8a8a8e}.wc .st .chev{margin-left:6px;color:#8a8a8e}
+
+.pcb .face .av,.pcb .face.me .av{box-shadow:none!important} /* no outline on timeline faces (user, 16 Dec) */
+/* Decline button in red, same red as "1 decline" (user, 16 Dec) */
+.wc .acts .dec,.wc .acts.stack .dec{color:#ff3b30}
+.screen.dark .wc .acts .dec{filter:invert(1) hue-rotate(180deg);color:#ff453a!important}
+.screen.dark .wc .acts.stack .dec{border-top-color:#2e2f2f}
+.island{z-index:950} /* the camera cutout is hardware: nothing on screen, not even the switch splash, covers it (user, 16 Dec) */
+/* chevron centred on the text, same gap as the spaces around the dot (user, 16 Dec) */
+.wc .st .chev{margin-left:-4px;display:flex;align-items:center;height:14px}.wc .st .chev svg{display:block}
+/* Priority chip when on: light, not black (user, 16 Dec). grey = default; body.chipw = white option */
+.fchip.on,.places .fchip.on{background:#dcdce1;color:#111}
+.fchip.on .fx{background:rgba(0,0,0,.14)}.fchip.on .fx svg{color:#3a3a3c}
+body.chipw .places .fchip.on{background:#fff;color:#1b7743;box-shadow:inset 0 0 0 1.5px #1b7743}
+body.chipw .fchip.on .fx{background:#d9fdd3}body.chipw .fchip.on .fx svg{color:#1b7743}
+/* card status (17 Dec, option C2): 5 faces + green +N, "N of M locations shared ›", then grey "x waiting · y decline(s)" right under */
+.wc .st .stx{display:flex;flex-direction:column;min-width:0}
+.wc .st .st1{display:flex;align-items:center}
+.wc .st .st1 .chev{margin-left:4px}
+.wc .st .st2{font-size:13px;font-weight:400;color:#8a8a8e;line-height:16px;margin-top:1px}
+.wc .st .pav.more{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1b7743;color:#fff;font:600 11px var(--sys);margin-left:-8px;position:relative}
+
+/* card status: 2 text rows = circle height (17 Dec) */
+.wc .st .stack{display:flex;align-items:center;flex:none}
+.wc .st .stack .pav{margin-left:-9px}.wc .st .stack .pav:first-child{margin-left:0}
+.wc .st .st1{line-height:16px}
+.wc .st .st2{line-height:14px;margin-top:0}
+.wc .st .stx{justify-content:center;height:30px}
+.wc .st .pav.more{width:30px;height:30px;font-size:12px;margin-left:-9px}
+.wc .st .st1{white-space:nowrap}
+/* 17 Dec b: lighter text, green chevron, even side padding, bar lower */
+.wc .st.go{padding:8px 10px 6px}
+.wc .st .st1{font-size:13px;line-height:16px}
+.wc .st .st2{font-size:12px;line-height:14px}
+.wc .st .st1 .chev{margin-left:5px;color:var(--wtx)}
+.wc .bar{margin:6px 10px 8px}
+/* 17 Dec: non-starters get Time/Distance beside the title */
+.plb .phrow .useg.sm{width:150px;flex:none}
+.plb .phrow .useg.sm button{font-size:14px}
+
+/* 17 Dec: fairest tagline, ask-to-join, mobile chip */
+.psub.why{color:#3a3a3c;font-weight:500;margin-bottom:2px}
+.wc .rqrow{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 20px);margin:2px 10px 8px;padding:8px 10px;border:0;border-radius:10px;background:#fff4e0;color:#7a4a00;font:600 13px var(--sys);cursor:pointer;text-align:left}
+.wc .rqrow span{font-size:17px;line-height:1}
+.wc .rqme{margin:2px 10px 6px;color:#b25e00;font:600 13px var(--sys)}
+.smallbtn.rqno{background:#eeeef0;color:#3a3a3c;margin-right:6px}.smallbtn.rqok{background:var(--wa);color:#fff}
+#mchip,#msheet{display:none}
+@media (max-width:1100px){
+ /* in the phone's status bar, top right; same look as the laptop box (17 Dec) */
+ #mchip{display:flex;align-items:center;gap:5px;position:absolute;top:13px;right:14px;z-index:955;height:26px;padding:0 9px 0 3px;border:0;border-radius:13px;background:#fff;color:#0b0b0c;font:600 13px var(--sys);box-shadow:0 1px 6px rgba(0,0,0,.18);cursor:pointer}
+ #mchip svg{color:#8a8a8e}
+ #msheet{display:block;position:absolute;inset:0;z-index:956;pointer-events:none}
+ #msheet .msbg{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity .25s}
+ #msheet .mspan{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:8px 14px 30px;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);font-family:var(--sys)}
+ #msheet.on{pointer-events:auto}#msheet.on .msbg{opacity:1}#msheet.on .mspan{transform:none}
+ #msheet .msgrab{display:block;width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:0 auto 12px}
+ #msheet .mshd{display:flex;align-items:center;justify-content:space-between;margin:0 4px 8px;font:700 17px var(--sys);color:#0b0b0c}
+ #msheet .mshd i{font-style:normal;background:#e5484d;color:#fff;font:800 12px/1 var(--sys);padding:7px 12px;border-radius:999px}
+ #msheet [data-mv]{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;border-radius:16px;background:none;text-align:left;cursor:pointer;position:relative}
+ #msheet [data-mv]+[data-mv]::before{content:"";position:absolute;left:62px;right:10px;top:-1px;height:1px;background:#ececf0}
+ #msheet [data-mv][aria-pressed=true]{background:#e7f7ec}#msheet [data-mv][aria-pressed=true]::before,#msheet [data-mv][aria-pressed=true]+[data-mv]::before{display:none}
+ #msheet [data-mv] b{display:block;font-size:16px;font-weight:600;color:#0b0b0c}
+ #msheet [data-mv] small{display:block;font-size:13px;color:#6b6b70;margin-top:1px}#msheet [data-mv] small strong{font-weight:600;color:#3a3a3c}
+ #msheet [data-mv] .mck{margin-left:auto;color:#c7c7cc;font-size:20px;line-height:1}#msheet [data-mv][aria-pressed=true] .mck{color:var(--wa);font-size:16px}
+}
+.wc .st .pav.more{background:var(--wa)}
+@media (max-width:1100px){
+ #msheet .dk{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#aeaeb2;cursor:pointer;transition:background .2s,color .2s}
+ #msheet .dk.on{color:#fff;background:#3a3a3c}
+ #msheet .povall{display:flex;align-items:center;gap:10px;margin:6px 4px 0;padding:12px 6px 4px;border-top:.5px solid #e5e5ea;font:500 15px var(--sys);color:#0b0b0c}
+}
+.launch .lcon{display:none}
+@media (max-width:1100px){.launch .lcon{display:block;position:absolute;left:50%;bottom:calc(8.124% - 34px);transform:translateX(-50%);white-space:nowrap;background:#e5484d;color:#fff;font:800 12px/1 var(--sys);font-style:normal;padding:7px 12px;border-radius:999px}}
+@media (max-width:1100px){#mchip{z-index:870}}
+#mcon{display:none}
+@media (max-width:820px){#mcon{display:block;position:absolute;top:13px;left:14px;z-index:870;height:26px;line-height:26px;padding:0 11px;border-radius:13px;background:#e5484d;color:#fff;font:800 12px/26px var(--sys);font-style:normal;white-space:nowrap;pointer-events:none}}
+.it.kdis{opacity:.4;cursor:default}.it.kdis .ck{visibility:hidden}
+.wc .st .st2{font-size:13px;font-weight:500;line-height:14px}
+#devjump{position:fixed;left:14px;bottom:14px;z-index:4000;border:0;border-radius:999px;background:#7c3aed;color:#fff;font:700 13px var(--sys);padding:9px 14px;box-shadow:0 4px 14px rgba(124,58,237,.4);cursor:pointer}
+@media (max-width:820px){#devjump{bottom:auto;top:46px;left:50%;transform:translateX(-50%);padding:6px 11px;font-size:12px}}
+
+/* 17 Dec: dev "Skip to sharing" hidden for the public portfolio */
+#devjump{display:none!important}

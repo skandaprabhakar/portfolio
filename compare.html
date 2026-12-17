@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Official vs Mine (concept) · Skanda Prabhakar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<script src="shared/stories.js"></script>
+<style>
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ph{background:var(--warn-soft);color:var(--warn);font-weight:700;border-radius:4px;padding:0 4px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line)}
+header.top .me{font:700 18px var(--f-display);text-decoration:none}header.top .me i{font-style:normal;color:var(--thread)}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptabs a{text-decoration:none;font-weight:600;font-size:var(--t-s);padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card)}
+.ptabs a[aria-current="page"]{background:var(--thread);border-color:var(--thread);color:#fff}
+.back{margin-left:auto;font-size:var(--t-s);font-weight:600;text-decoration:none;color:var(--thread)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:22px 14px}
+.head small{font:600 var(--t-xs) var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--thread)}
+.head h1{font-size:clamp(26px,3.4vw,40px);margin-top:6px}
+.head p{color:var(--ink-2);margin-top:6px;max-width:70ch;font-size:var(--t-s)}
+.mode{display:inline-flex;background:var(--wash);border-radius:999px;padding:4px;gap:2px}
+.mode button{border:0;background:none;border-radius:999px;padding:9px 16px;font-weight:700;font-size:var(--t-s);color:var(--ink-2);min-height:40px}
+.mode button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mode button[data-m="mine"][aria-pressed="true"]{background:var(--thread);color:#fff}
+@media(max-width:899px){.mode button[data-m="both"]{display:none}}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.panes.single{grid-template-columns:minmax(0,1fr)}
+.pane{min-width:0}
+.pane[hidden]{display:none}
+.plabel{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:var(--t-s);font-weight:700}
+.plabel .dot{width:10px;height:10px;border-radius:50%}
+.plabel small{font-weight:500;color:var(--soft)}
+.plabel a{margin-left:auto;font-weight:600;color:var(--thread);font-size:var(--t-xs)}
+.screenbox{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.screenbox iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.today .screenbox{border:2px solid #b9bcbf}
+.mine .screenbox{border:2px solid var(--thread)}
+/* phone bezel version */
+.phonebox{display:flex;justify-content:center}
+.bezel{background:#111;border-radius:40px;padding:9px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5);position:relative}
+.bezel .clip{border-radius:32px;overflow:hidden;position:relative}
+.bezel iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.today .bezel{background:#6b6f73}
+.mine .bezel{background:var(--thread)}
+.after{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;padding-block:28px 60px}
+@media(max-width:860px){.after{grid-template-columns:minmax(0,1fr)}}
+.after h2{font-size:var(--t-xl);margin-bottom:10px}
+.diffs{list-style:none;margin:0;padding:0;counter-reset:d}
+.diffs li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:var(--t-s);counter-increment:d;align-items:start}
+.diffs li::before{content:counter(d);width:26px;height:26px;border-radius:50%;background:var(--thread);color:#fff;font:700 13px/26px var(--f-display);text-align:center}
+.diffs .t{color:var(--soft)}
+.diffs .t b,.diffs .m b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.diffs .m b{color:var(--thread)}
+@media(max-width:560px){.diffs li{grid-template-columns:30px minmax(0,1fr)}.diffs .m{grid-column:2}}
+.tryit{padding:18px}
+.tryit .row{display:flex;gap:14px;align-items:center}
+.tryit .q{width:120px;height:120px;flex:none;display:grid;place-items:center}
+.tryit .q img,.tryit .q canvas{width:120px!important;height:120px!important}
+.qr-off{font-size:11px;line-height:1.3;color:var(--soft);text-align:center;border:1.5px dashed var(--line);border-radius:8px;padding:8px;width:120px;height:120px;display:grid;place-items:center}
+.tryit .links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.btn-red{background:var(--thread);color:#fff}
+.honest{font-size:12px;color:var(--soft);margin-top:12px;line-height:1.45}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top"><a class="me" href="index.html#work">Skanda<i>.</i></a><nav class="ptabs" aria-label="Projects" id="ptabs"></nav><a class="back" href="index.html#work">← All work</a></header>
+<div class="head"><div><small id="kicker"></small><h1 id="h1"></h1><p id="lead"></p></div>
+ <div class="mode" role="group" aria-label="Show"><button data-m="both" aria-pressed="true">Side by side</button><button data-m="today" aria-pressed="false" id="bT">Official</button><button data-m="mine" aria-pressed="false" id="bM">Mine (concept)</button></div></div>
+<div class="panes" id="panes">
+ <section class="pane today" id="paneT"><div class="plabel"><span class="dot" style="background:#9aa0a6"></span><span id="tl"></span><small>my redraw, simplified</small><a id="topen" href="#" target="_blank" rel="noopener">Open ↗</a></div><div id="tbox"></div></section>
+ <section class="pane mine" id="paneM"><div class="plabel"><span class="dot" style="background:var(--thread)"></span><span id="ml"></span><small>working prototype</small><a id="mopen" href="#" target="_blank" rel="noopener">Open ↗</a></div><div id="mbox"></div></section>
+</div>
+<div class="after">
+ <div><h2>What changed</h2><ol class="diffs" id="diffs"></ol></div>
+ <aside class="card tryit"><div class="row"><div class="q" id="qr"></div><div><b style="font:600 var(--t-l) var(--f-display)">Try mine on your phone</b><p style="font-size:var(--t-s);color:var(--ink-2);margin-top:4px">Scan with your camera. Demo data only: nothing is booked, bought or sent.</p></div></div>
+  <div class="links"><a class="btn btn-red" id="lproto" href="#">Open the prototype full screen</a><a class="btn btn-ghost" id="lcase" href="#">Read the case study</a><a class="btn btn-ghost" id="ldeck" href="#">See the deck</a></div>
+  <p class="honest" id="honest"></p></aside>
+</div>
+</div>
+<script>
+(function(){
+const S=STORIES_OLD,O=['cricheroes','flipsahi'],$=id=>document.getElementById(id);
+const ph=s=>String(s).replace(/\[(X|N|X%|X min|N\/5)\]/g,'<span class="ph">[$1]</span>');
+let mode=innerWidth>=900?'both':'today',cur=null;
+function key(){const h=location.hash.slice(1);return S[h]?h:'cricheroes'}
+function render(){const k=key(),p=S[k];cur=k;
+ document.title=p.cmpLabel+' · '+p.name+' · Skanda Prabhakar';
+ document.body.dataset.brand=p.brand;
+ $('ptabs').innerHTML=O.map(x=>`<a href="#${x}" ${x===k?'aria-current="page"':''}>${S[x].name}</a>`).join('');
+ $('kicker').textContent=p.n+' · '+p.kind+' · '+p.cmpLabel;$('bT').textContent=k==='flipsahi'?'Without':'Official';$('bM').textContent=p.mineLabel;
+ $('h1').textContent=p.name+': '+p.title.charAt(0).toLowerCase()+p.title.slice(1);
+ $('lead').innerHTML=k==='tataneu'?'Left: the official app, redrawn, with the spot where my redesign goes. Right: my concept, with the same coins. Look for BigBasket and check your coins on both sides.':
+  k==='flipsahi'?'FlipSahi is a new product, so there’s no old app to copy. The left side is how people check a pack today: front, back, Google, reviews. The right side is the app.':
+  'The left side is the official app, with the spot where my AI would go. The right side is the AI game finder itself. Tap “Ask CricHeroes for a game” on the left to jump across.';
+ $('tl').textContent=p.todayLabel;$('ml').textContent=p.mineLabel;
+ $('topen').href=p.today;$('mopen').href=p.proto;
+ $('lproto').href=p.proto;$('lcase').href=p.work;$('ldeck').href='deck.html#'+k;
+ $('diffs').innerHTML=p.diffs.map(d=>`<li><div class="t"><b>${p.todayLabel}</b>${ph(d[0])}</div><div class="m"><b>${p.mineLabel}</b>${ph(d[1])}</div></li>`).join('');
+ $('honest').textContent=(k==='flipsahi'?'The left side uses an invented product, not a real brand.':(k==='tataneu'?'The “official” side is my simplified, greyscale redraw based on the Play Store screenshots (Nov 2026) and recent reviews. I haven’t checked it against the live app yet.':'The “official” side is my simplified, greyscale redraw from walking through the public app on 6 Dec 2026.')+' It is not the real product, and it leaves out everything that isn’t part of this problem.')+' Both sides are unofficial portfolio concepts.';
+ $('tbox').innerHTML=frame(p.today,p.size,'today');$('mbox').innerHTML=frame(p.proto,p.size,'mine');
+ drawQR($('qr'),p.proto);setMode(mode)}
+function frame(src,size,cls){return size==='laptop'?`<div class="screenbox" data-kind="laptop"><iframe src="${src}" title="${cls==='today'?'Today':'Mine'}" loading="eager"></iframe></div>`:`<div class="phonebox"><div class="bezel"><div class="clip"><iframe src="${src}" title="${cls==='today'?'Today':'Mine'}" loading="eager"></iframe></div></div></div>`}
+function fit(){const p=S[cur];document.querySelectorAll('.pane:not([hidden])').forEach(pane=>{const w=pane.clientWidth;
+ if(p.size==='laptop'){const box=pane.querySelector('.screenbox'),f=box.querySelector('iframe');
+  const single=mode!=='both';
+  // laptop-sized site scaled down to fit; on a narrow screen show it at its own (phone) size
+  const W=single&&w<900?w:1100,H=single&&w<900?Math.max(560,innerHeight-220):800,s=Math.min(1,w/W);
+  f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${s})`;box.style.height=(H*s)+'px'}
+ else{const clip=pane.querySelector('.clip'),f=clip.querySelector('iframe');const W=390,H=780;
+  const s=Math.min(1,(w-18)/W,Math.max(.6,(innerHeight-150)/(H+18)));
+  f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${s})`;clip.style.width=W*s+'px';clip.style.height=H*s+'px'}})}
+function setMode(m){if(m==='both'&&innerWidth<900)m='today';mode=m;
+ document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $('paneT').hidden=m==='mine';$('paneM').hidden=m==='today';$('panes').classList.toggle('single',m!=='both');fit()}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+addEventListener('message',e=>{if(e.data&&e.data.go==='mine'){if(mode==='both'){const m=$('paneM');m.animate([{outline:'4px solid var(--thread)'},{outline:'4px solid transparent'}],{duration:1200});m.scrollIntoView({behavior:'smooth',block:'nearest'})}else setMode('mine')}});
+addEventListener('resize',()=>{if(mode==='both'&&innerWidth<900)setMode('today');else fit()});
+addEventListener('hashchange',render);render();
+})();
+</script>
+</body></html>

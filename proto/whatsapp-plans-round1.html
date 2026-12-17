@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WhatsApp Group Plans · round 1 prototype</title>
+<style>
+:root{--wa:#1dab61;--wa-d:#128c4b;--out:#d9fdd3;--in:#fff;--bg:#efeae2;--ink:#111b21;--soft:#667781;--line:#e9edef;--blue:#027eb5;--sys:-apple-system,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+ --pg:#f4f2ee;--pink:#15181a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.4 var(--sys);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.concept{background:#15181a;color:#f2f2f2;font-size:12.5px;text-align:center;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.concept a{color:#fff;font-weight:600}
+.stage{display:grid;grid-template-columns:auto minmax(0,420px);gap:48px;justify-content:center;align-items:start;padding:28px max(16px,env(safe-area-inset-left,0px)) 40px}
+/* phone */
+.phone{width:375px;height:780px;border-radius:52px;background:#0b0b0c;padding:11px;box-shadow:0 40px 90px -35px rgba(0,0,0,.55),inset 0 0 0 2px #2a2a2c;position:relative}
+.scr{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;background:var(--bg);display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:18px;background:#000;z-index:30}
+.sb{height:50px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 8px 36px;font:600 15px var(--sys);background:#f6f6f6}
+.sb .r{display:flex;gap:5px;align-items:center;font-size:12px}
+/* chat header */
+.nav{flex:none;display:flex;align-items:center;gap:9px;padding:4px 10px 8px;background:#f6f6f6;border-bottom:.5px solid #d6d6d6}
+.nav .bk{color:var(--blue);font-size:17px;display:flex;align-items:center;gap:1px;min-width:34px}
+.nav .bk svg{width:12px;height:20px}
+.gav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3aa76d,#1c6d47);display:grid;place-items:center;font-size:18px;flex:none}
+.nav .t{flex:1;min-width:0}.nav .t b{display:block;font-size:16px;font-weight:600}.nav .t small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .ic{display:flex;gap:18px;color:var(--blue)}.nav .ic svg{width:22px;height:22px}
+/* messages */
+.wall{flex:1;overflow-y:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;scrollbar-width:none;
+ background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.4px);background-size:14px 14px}
+.wall::-webkit-scrollbar{display:none}
+.day{align-self:center;background:#fff;color:var(--soft);font-size:12px;font-weight:500;padding:4px 10px;border-radius:8px;margin:6px 0;box-shadow:0 1px .5px rgba(0,0,0,.08)}
+.m{max-width:80%;padding:5px 8px 4px 9px;border-radius:9px;background:var(--in);align-self:flex-start;box-shadow:0 1px .5px rgba(11,20,26,.13);font-size:15px;line-height:1.32;position:relative}
+.m.o{align-self:flex-end;background:var(--out)}
+.m.gap{margin-top:5px}
+.m .n{font-size:13px;font-weight:600;margin-bottom:1px}
+.m .tm{float:right;font-size:11px;color:var(--soft);margin:7px 0 -3px 10px}
+.m.o .tm{color:#5e8a5a}.m .tk{color:#53bdeb;margin-left:2px}
+.m.new{animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sys{align-self:center;background:#fff8c5;color:#54656f;font-size:12.5px;padding:5px 10px;border-radius:8px;margin:4px 0;text-align:center;max-width:90%}
+/* AI suggestion chip */
+.sugg{align-self:flex-start;margin:2px 0 4px 4px;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfe9dc;color:var(--wa-d);font-size:13px;font-weight:600;padding:6px 11px;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sugg i{font-style:normal;color:var(--soft);font-weight:400}
+/* input bar */
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:7px 10px 28px;background:#f6f6f6;border-top:.5px solid #d6d6d6}
+.bar .plus{color:var(--blue);font-size:28px;line-height:1;width:24px;text-align:center;background:none;border:0;padding:0}
+.bar .fld{flex:1;height:34px;border-radius:17px;background:#fff;border:.5px solid #d3d3d3}
+.bar svg{width:23px;height:23px;color:var(--blue)}
+/* plan card (in a bubble) */
+.card{width:276px;padding:3px 3px 4px}
+.card .hd{display:flex;gap:9px;align-items:center;padding:6px 6px 8px}
+.card .ico{width:38px;height:38px;border-radius:10px;background:#e7f6ee;display:grid;place-items:center;font-size:20px;flex:none}
+.card .hd b{display:block;font-size:15.5px}.card .hd small{display:block;color:var(--soft);font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;padding:6px 6px;font-size:13.5px;border-top:.5px solid #dde5e0}
+.row .k{color:var(--soft);width:44px;flex:none;font-size:12.5px}
+.prog{height:4px;border-radius:2px;background:#e3e8e5;overflow:hidden;margin:4px 6px 2px}.prog i{display:block;height:100%;background:var(--wa)}
+.cbtn{display:block;width:100%;text-align:center;color:var(--blue);font-weight:600;font-size:15px;padding:10px 0 6px;border:0;border-top:.5px solid #dde5e0;background:none}
+.faces{display:flex;margin-left:auto}.faces span{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+/* options inside card, poll-like */
+.opt{padding:7px 6px;border-top:.5px solid #dde5e0}
+.opt .l1{display:flex;gap:8px;align-items:flex-start}
+.rad{width:20px;height:20px;border-radius:50%;border:1.8px solid #a7b3ad;flex:none;margin-top:1px;display:grid;place-items:center}
+.rad.on{border-color:var(--wa);background:var(--wa)}.rad.on:after{content:"";width:8px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt b{font-size:14px}.opt .meta{font-size:12.5px;color:var(--soft)}
+.opt .fair{font-size:12px;color:var(--wa-d);font-weight:600}
+.opt .warn{font-size:12px;color:#a35a00;font-weight:600}
+.opt .vb{display:flex;align-items:center;gap:8px;margin:5px 0 0 28px}.opt .vb .bb{flex:1;height:5px;border-radius:3px;background:#e3e8e5}.opt .vb .bb i{display:block;height:100%;border-radius:3px;background:var(--wa)}
+.opt .vb small{font-size:12px;color:var(--soft);min-width:12px}
+.minimap{margin:0 3px 4px;border-radius:8px;overflow:hidden;position:relative}
+.minimap svg{display:block;width:100%;height:auto}
+/* sheets */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:10;display:flex;align-items:flex-end;animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;background:#f2f2f7;border-radius:14px 14px 0 0;padding:8px 0 30px;max-height:92%;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:36px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 8px}
+.shd{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 10px}
+.shd b{font-size:17px}.shd .x{color:var(--blue);font-size:16px;background:none;border:0;padding:0}.shd .sv{color:var(--blue);font-weight:600;font-size:16px;background:none;border:0;padding:0}
+.grp{background:#fff;border-radius:11px;margin:0 16px 14px;overflow:hidden}
+.grp .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:.5px solid #e3e3e8;font-size:15px}
+.grp .it:last-child{border-bottom:0}.grp .it small{display:block;color:var(--soft);font-size:12.5px}
+.grp .it .v{color:var(--soft);text-align:right}
+.gl{padding:0 30px 6px;font-size:12.5px;color:#6d6d72;text-transform:uppercase;letter-spacing:.02em}
+.gn{padding:0 30px 14px;margin-top:-8px;font-size:12.5px;color:#6d6d72}
+.guess{border:1.5px dashed #d4a017;border-radius:6px;padding:0 5px;background:#fff8e1;color:#6b4e00}
+.big{display:block;margin:6px 16px 0;width:calc(100% - 32px);height:50px;border-radius:13px;border:0;background:var(--wa);color:#fff;font-weight:600;font-size:16.5px}
+.big.ghost{background:#fff;color:var(--blue)}
+.choice{display:flex;gap:12px;align-items:center}
+.choice .cic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;flex:none}
+/* attach menu */
+.att{position:absolute;left:10px;right:10px;bottom:84px;z-index:12;background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;animation:up .22s ease both}
+.att .it{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:.5px solid #e3e3e8;font-size:16px}
+.att .it span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:16px}
+.att .new{margin-left:auto;font-size:11px;font-weight:700;color:var(--wa-d);background:#e7f6ee;padding:2px 7px;border-radius:9px}
+/* full map */
+.full{position:absolute;inset:0;z-index:15;background:#fff;display:flex;flex-direction:column;animation:fade .2s ease both}
+.full .top{position:absolute;top:50px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:3}
+.full .top button{background:#fff;border:0;border-radius:18px;padding:7px 13px;font-weight:600;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.full .mapbig{flex:1;position:relative;background:#eef0ea}
+.full .mapbig svg{position:absolute;inset:0;width:100%;height:100%}
+.full .dsheet{background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:8px 16px 30px;margin-top:-16px;position:relative;z-index:2}
+.tabs3{display:flex;gap:6px;margin:4px 0 10px}.tabs3 span{flex:1;text-align:center;font-size:12.5px;font-weight:600;padding:6px 0;border-radius:8px;background:#f0f2f1;color:var(--soft)}.tabs3 span.on{background:#e7f6ee;color:var(--wa-d)}
+.dsheet h3{margin:0;font-size:18px}.dsheet .sub{color:var(--soft);font-size:13px;margin:2px 0 8px}
+.trips{display:grid;grid-template-columns:1fr auto auto;gap:5px 12px;font-size:13.5px;align-items:center;margin:6px 0 8px}
+.trips .who{display:flex;gap:7px;align-items:center}.trips .who span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+.trips .mins{font-weight:600}.trips .fare{color:var(--soft);font-size:12.5px}
+.trips .longest{color:#a35a00}
+.whyb{background:#f0faf4;border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.4;color:#1d4b33}
+.whyb b{color:var(--wa-d)}
+/* business booking flow */
+.biz{display:flex;gap:10px;align-items:center;padding:2px 16px 12px}
+.biz .lg{width:40px;height:40px;border-radius:50%;background:#0d3b66;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.biz b{display:block;font-size:16px}.biz small{color:var(--soft);font-size:12.5px}
+.vt{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--wa);color:#fff;font-size:9px;margin-left:4px;vertical-align:1px}
+.slots{display:flex;gap:7px;padding:0 16px 14px}.slots span{flex:1;text-align:center;padding:9px 0;border-radius:10px;background:#fff;font-size:14px;font-weight:600;border:1.5px solid transparent}
+.slots span.on{border-color:var(--wa);color:var(--wa-d)}.slots span.off{color:#b8b8bd;text-decoration:line-through}
+.done{text-align:center;padding:10px 20px 4px}.done .ok{width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:32px;margin:6px auto 10px}
+.done b{font-size:19px;display:block}.done p{color:var(--soft);font-size:14px;margin:4px 0 0}
+/* notif */
+.notif{position:absolute;top:52px;left:10px;right:10px;z-index:20;background:rgba(250,250,250,.94);backdrop-filter:blur(10px);border-radius:18px;padding:10px 13px;box-shadow:0 8px 30px rgba(0,0,0,.2);font-size:13.5px;animation:drop .35s ease both}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}}
+.notif .nh{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:2px}.notif .nh b{color:var(--ink);font-weight:600}
+/* tap hint */
+.go{position:relative;animation:ring 1.5s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(29,171,97,.55)}50%{box-shadow:0 0 0 6px rgba(29,171,97,0)}}
+.hide-hints .go{animation:none}
+/* side panel */
+.side{padding-top:24px;position:sticky;top:20px}
+.k2{font-size:12px;color:#6b7176;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.side h1{font:700 30px/1.1 var(--sys);letter-spacing:-.02em;margin:8px 0 10px}
+.side .st{font-size:13px;color:#6b7176;margin-bottom:4px}
+.side h2{font:700 21px/1.2 var(--sys);margin:0 0 8px;letter-spacing:-.01em}
+.side p{color:#3a3f43;margin:0 0 12px}
+.dec{border-left:3px solid #d4a017;background:#fff8e1;border-radius:0 10px 10px 0;padding:9px 12px;font-size:14px;color:#4a3a00;margin-bottom:14px}
+.dec b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a6400;margin-bottom:2px}
+.ctr{display:flex;gap:8px;align-items:center;margin-top:16px}
+.ctr button{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid #ddd;background:#fff;font-weight:600}
+.ctr .pri{background:#15181a;color:#fff;border-color:#15181a}
+.dots{display:flex;gap:5px;margin-left:8px}.dots i{width:7px;height:7px;border-radius:50%;background:#d5d5d5}.dots i.on{background:#15181a;width:18px;border-radius:4px}
+.side .tip{font-size:13px;color:#6b7176;margin-top:10px}
+@media (max-width:900px){
+ .stage{display:block;padding:0}
+ .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .scr{border-radius:0}.island{display:none}
+ .side{position:static;padding:18px 16px 30px;background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body>
+<div class="concept">Concept by Skanda Prabhakar. Not made by or for WhatsApp or Meta. Demo people, places and prices.</div>
+<div class="stage">
+ <div class="phone"><div class="scr" id="scr"></div><div class="island" aria-hidden="true"></div></div>
+ <aside class="side" aria-live="polite">
+  <div class="k2">Prototype · WhatsApp Group Plans</div>
+  <h1>Pick a place that’s fair for everyone, and book it in the chat</h1>
+  <div class="st" id="sn"></div>
+  <h2 id="stt"></h2>
+  <p id="sex"></p>
+  <div class="dec" id="sdec"><b>Decision · mine, to confirm</b><span></span></div>
+  <div class="ctr"><button id="prev">Back</button><button class="pri" id="next">Next</button><div class="dots" id="dots"></div></div>
+  <div class="tip">Tap the glowing thing on the phone, or use Next. Arrow keys work too.</div>
+ </aside>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- people & places (demo) ---------- */
+const P={S:{n:'You',c:'#1dab61',a:'Koramangala'},A:{n:'Arjun',c:'#e5534b',a:'Whitefield'},D:{n:'Dev',c:'#7b5cd6',a:'Jayanagar'},R:{n:'Rahul',c:'#0f8bd6',a:'Indiranagar'},K:{n:'Kiran',c:'#d98b00',a:'BTM Layout'},M:{n:'Manoj',c:'#c2417a',a:'Hebbal'}};
+const NC={A:'#e5534b',D:'#7b5cd6',R:'#0f8bd6',K:'#d98b00',M:'#c2417a'};
+/* trips: [minutes, fare] per person, from each area */
+const V=[
+ {id:1,name:'Turf 9, Domlur',price:240,trips:{S:[15,'₹90 auto'],A:[28,'₹40 metro'],D:[25,'₹130 auto'],R:[8,'₹50 auto'],K:[22,'₹110 auto'],M:[30,'₹55 metro']},slots:['6 AM','7 AM','8 AM'],off:[]},
+ {id:2,name:'Kick Off Arena, HAL',price:200,trips:{S:[18,'₹100 auto'],A:[20,'₹120 auto'],D:[35,'₹170 auto'],R:[10,'₹60 auto'],K:[28,'₹140 auto'],M:[32,'₹160 auto']}},
+ {id:3,name:'GoalBox, Koramangala',price:260,trips:{S:[5,'walk'],A:[52,'₹250 auto'],D:[15,'₹80 auto'],R:[18,'₹90 auto'],K:[10,'₹60 auto'],M:[50,'₹60 metro']}}
+];
+const longest=v=>Math.max(...Object.values(v.trips).map(t=>t[0]));
+const who=v=>Object.entries(v.trips).find(([k,t])=>t[0]===longest(v))[0];
+/* ---------- icons ---------- */
+const I={back:'<svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ vid:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 6-3v10l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ call:'<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};
+const sb=()=>`<div class="sb"><span>9:41</span><span class="r">●●●● <span style="font-weight:600">5G</span> ▮▮▮</span></div>`;
+const nav=()=>`<div class="nav"><span class="bk">${I.back}<span style="margin-left:4px">12</span></span><span class="gav">⚽</span><div class="t"><b>Sunday Football</b><small>Arjun, Dev, Kiran, Manoj, Rahul, You</small></div><span class="ic">${I.vid}${I.call}</span></div>`;
+const bar=(plus='')=>`<div class="bar"><button class="plus ${plus}" ${plus?'data-next':''} aria-label="Attach">+</button><div class="fld"></div>${I.cam}${I.mic}</div>`;
+const m=(t,o={})=>`<div class="m ${o.o?'o':''} ${o.g?'gap':''} ${o.nw?'new':''}">${o.n?`<div class="n" style="color:${NC[o.n]}">${P[o.n].n}</div>`:''}${t}<span class="tm">${o.t||''}${o.o?'<span class="tk">✓✓</span>':''}</span></div>`;
+const base=[
+ '<div class="day">Today</div>',
+ m('football this sunday? 🙌',{n:'R',t:'6:02 PM'}),
+ m('in',{n:'D',g:1,t:'6:03 PM'}),
+ m('in, but not koramangala again pls 😭 whitefield to there is 1 hour',{n:'A',g:1,t:'6:05 PM'}),
+ m('in',{n:'K',g:1,t:'6:06 PM'}),
+ m('where tho',{n:'M',g:1,t:'6:11 PM'}),
+ m('im in',{o:1,g:1,t:'6:12 PM'})
+].join('');
+const chat=(extra='',o={})=>sb()+nav()+`<div class="wall" id="wall">${o.noBase?'':base}${extra}</div>`+bar(o.plus);
+/* ---------- maps ---------- */
+const mapSVG=(o={})=>{const W=o.big?353:270,H=o.big?440:150,sx=W/270,sy=H/150;
+ const pos={1:[150,70],2:[205,62],3:[120,104]},fr={S:[118,98],A:[248,58],D:[78,128],R:[170,52],K:[100,126],M:[140,26]};
+ const X=(p)=>[p[0]*sx,p[1]*sy];
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of three turfs, numbered by fairness, and each friend's area as a soft circle"><rect width="${W}" height="${H}" fill="#eef0ea"/>`;
+ s+=`<path d="M0 ${80*sy} Q ${120*sx} ${70*sy} ${W} ${40*sy}" stroke="#fff" stroke-width="${10}" fill="none"/><path d="M${60*sx} 0 L ${100*sx} ${H}" stroke="#fff" stroke-width="7" fill="none"/><path d="M${150*sx} 0 Q ${170*sx} ${80*sy} ${230*sx} ${H}" stroke="#fde9b5" stroke-width="8" fill="none"/>`;
+ s+=`<ellipse cx="${210*sx}" cy="${120*sy}" rx="${30*sx}" ry="${14*sy}" fill="#cfe0ee"/><rect x="${20*sx}" y="${20*sy}" width="${40*sx}" height="${26*sy}" rx="8" fill="#d6ead0"/>`;
+ if(o.friends!==false) for(const [k,p] of Object.entries(fr)){const [x,y]=X(p),c=k==='S'?'#1dab61':NC[k];s+=`<circle cx="${x}" cy="${y}" r="${o.big?16:11}" fill="${c}" opacity=".16"/><text x="${x}" y="${y+3.5}" font-size="${o.big?10:8}" text-anchor="middle" fill="${c}" font-weight="700" font-family="-apple-system,Helvetica">${k==='S'?'You':P[k].n}</text>`}
+ if(o.pins!==false) for(const [id,p] of Object.entries(pos)){const [x,y]=X(p),sel=o.sel==id,r=o.big?15:11;s+=`<g><circle cx="${x}" cy="${y}" r="${r+(sel?3:0)}" fill="${sel?'#111b21':'#1dab61'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" font-size="${o.big?14:11}" text-anchor="middle" fill="#fff" font-weight="700" font-family="-apple-system,Helvetica">${id}</text></g>`}
+ return s+'</svg>'};
+/* ---------- plan card states ---------- */
+const faces=keys=>`<span class="faces">${keys.map(k=>`<span style="background:${k==='S'?'#1dab61':NC[k]}">${k==='S'?'Y':P[k].n[0]}</span>`).join('')}</span>`;
+const cardHead=(sub)=>`<div class="hd"><span class="ico">⚽</span><div><b>Football</b><small>${sub}</small></div></div>`;
+const cWaiting=(n,go)=>`<div class="m o new"><div class="card">${cardHead('Plan · Sun 14 Dec, 7:00 AM')}
+<div class="row"><span class="k">Who</span>6 in ${faces(['R','D','A','K','M','S'])}</div>
+<div class="row"><span class="k">Budget</span>Up to ₹300 each</div>
+<div class="row" style="display:block"><span class="k" style="width:auto">Where · finding a place fair for everyone</span><div class="prog"><i style="width:${n/6*100}%"></i></div><small style="color:var(--soft);font-size:12px">${n} of 6 said where they’re coming from</small></div>
+<button class="cbtn ${go?'go':''}" ${go?'data-next':''}>I’m coming from…</button></div><span class="tm">6:14 PM<span class="tk">✓✓</span></span></div>`;
+const optRow=(v,i,o={})=>{const L=longest(v),w=who(v),fair=i===0;return `<div class="opt"><div class="l1"><span class="rad ${o.on?'on':''}"></span><div style="flex:1;min-width:0"><b>${v.id} · ${v.name}</b><div class="meta">₹${v.price} each · longest trip ${L} min (${P[w].n})</div>${fair?'<div class="fair">Fairest for the group</div>':v.id===2?'<div class="fair" style="color:#54656f">Cheapest</div>':'<div class="warn">Closest to you, 52 min for Arjun</div>'}</div></div>${o.votes!=null?`<div class="vb"><span class="bb"><i style="width:${o.votes/6*100}%"></i></span><small>${o.votes}</small></div>`:''}</div>`};
+const cFound=(o={})=>`<div class="m o ${o.nw?'new':''}"><div class="card">${cardHead(o.sub||'Plan · Sun 14 Dec, 7:00 AM · vote by 9 PM')}
+<div class="minimap">${mapSVG()}</div>
+${V.map((v,i)=>optRow(v,i,{on:o.my===v.id,votes:o.votes?o.votes[i]:null})).join('')}
+<button class="cbtn ${o.go?'go':''}" ${o.go?'data-next':''}>${o.btn||'See trips for everyone'}</button></div><span class="tm">6:31 PM<span class="tk">✓✓</span></span></div>`;
+const cBooked=(paid)=>`<div class="m o new"><div class="card">${cardHead('Booked · Sun 14 Dec, 7–8 AM')}
+<div class="row"><span class="k">Where</span><b style="font-size:13.5px">Turf 9, Domlur</b><span style="margin-left:auto;color:var(--blue);font-size:13px">Directions</span></div>
+<div class="row"><span class="k">Paid</span>₹1,440 by you · confirmation #T9-2241</div>
+<div class="row" style="display:block"><span class="k" style="width:auto">Split · ₹240 each</span><div class="prog"><i style="width:${paid/5*100}%"></i></div><small style="color:var(--soft);font-size:12px">${paid} of 5 paid you back by UPI</small></div>
+<button class="cbtn">Add to calendar</button></div><span class="tm">7:02 PM<span class="tk">✓✓</span></span></div>`;
+/* ---------- sheets ---------- */
+const planSheet=()=>`<div class="dim"><div class="sheet"><div class="grab"></div>
+<div class="shd"><button class="x">Cancel</button><b>New plan</b><button class="sv go" data-next>Send</button></div>
+<div class="gl">From the chat · tap to change</div>
+<div class="grp"><div class="it"><span>What</span><span class="v">⚽ Football</span></div>
+<div class="it"><span>When</span><span class="v"><span class="guess">Sun 14 Dec, 7:00 AM?</span></span></div>
+<div class="it"><span>Who</span><span class="v">6 said “in”</span></div></div>
+<div class="gn">“This sunday” is clear. The time is my guess: you played at 7 AM the last 3 times.</div>
+<div class="gl">Where</div>
+<div class="grp"><div class="it"><span>Find places fair for everyone<small>Each person shares only their area</small></span><span style="width:46px;height:28px;border-radius:14px;background:var(--wa);position:relative"><span style="position:absolute;right:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff"></span></span></div>
+<div class="it"><span>Budget</span><span class="v">Up to ₹300 each</span></div>
+<div class="it"><span>Type</span><span class="v">Turf, 5-a-side</span></div></div>
+</div></div>`;
+const fromSheet=()=>`<div class="dim"><div class="sheet"><div class="grab"></div>
+<div class="shd"><button class="x">Cancel</button><b>Where are you coming from?</b><span style="width:44px"></span></div>
+<div class="grp">
+<div class="it go" data-next style="cursor:pointer"><span class="choice"><span class="cic" style="background:#e7f6ee">📍</span><span>Use my area<small>Koramangala · approximate</small></span></span><span style="color:#c7c7cc">›</span></div>
+<div class="it"><span class="choice"><span class="cic" style="background:#e8f1fb">🔎</span><span>Pick an area<small>Coming from work or somewhere else</small></span></span><span style="color:#c7c7cc">›</span></div>
+<div class="it"><span class="choice"><span class="cic" style="background:#f2f2f7">🚫</span><span>Don’t include me in the fairness<small>You’ll still see the options</small></span></span><span style="color:#c7c7cc">›</span></div></div>
+<div class="gn" style="margin-top:0">Friends never see your location. They only see how long your trip is, like “You · 15 min”.</div>
+</div></div>`;
+const attMenu=()=>`<div class="att"><div class="it"><span style="background:#e8f1fb">🖼️</span>Photos & Videos</div><div class="it"><span style="background:#f2f2f7">📷</span>Camera</div><div class="it"><span style="background:#e7f6ee">📍</span>Location</div><div class="it"><span style="background:#fff3dc">📊</span>Poll</div><div class="it"><span style="background:#fde8ef">📅</span>Event</div><div class="it go" data-next style="cursor:pointer"><span style="background:#e7f6ee">🗺️</span><b>Plan</b><span class="new">NEW</span></div></div>`;
+const fullMap=()=>{const v=V[0];return `<div class="full">${sb()}<div class="top"><button>‹ Chat</button><button>List</button></div>
+<div class="mapbig">${mapSVG({big:1,sel:1})}</div>
+<div class="dsheet"><div class="grab"></div>
+<div class="tabs3"><span class="on">1 · Fairest</span><span>2 · Cheapest</span><span>3 · Closest to you</span></div>
+<h3>Turf 9, Domlur</h3><div class="sub">5-a-side · ₹240 each (₹1,440 for 6) · 7 AM free</div>
+<div class="trips">${Object.entries(v.trips).map(([k,t])=>`<span class="who"><span style="background:${k==='S'?'#1dab61':NC[k]}">${k==='S'?'Y':P[k].n[0]}</span>${P[k].n}</span><span class="mins ${t[0]===longest(v)?'longest':''}">${t[0]} min</span><span class="fare">${t[1]}</span>`).join('')}</div>
+<div class="whyb"><b>Why it’s first:</b> nobody travels more than 30 min. GoalBox is 5 min from you, but 52 min for Arjun.</div>
+<button class="big go" data-next style="margin:12px 0 0;width:100%">Vote for Turf 9</button></div></div>`};
+const bizSheet=(step)=>`<div class="dim"><div class="sheet"><div class="grab"></div>
+<div class="shd"><button class="x">Cancel</button><b>Book</b><span style="width:44px"></span></div>
+<div class="biz"><span class="lg">T9</span><div><b>Turf 9, Domlur<span class="vt">✓</span></b><small>Business account · replies in minutes</small></div></div>
+${step===0?`<div class="gl">Sun 14 Dec · 5-a-side turf</div><div class="slots"><span class="off">6 AM</span><span class="on">7 AM</span><span>8 AM</span></div>
+<div class="grp"><div class="it"><span>Players</span><span class="v">6</span></div><div class="it"><span>Turf, 1 hour</span><span class="v">₹1,440</span></div><div class="it"><span>Split after booking</span><span class="v">₹240 × 5 friends</span></div></div>
+<div class="gn">You pay the turf now. WhatsApp then asks the other 5 for ₹240 each by UPI, inside this chat.</div>
+<button class="big go" data-next>Pay ₹1,440 with UPI</button>`:`<div class="done"><div class="ok">✓</div><b>Booked: Sun 7–8 AM</b><p>Turf 9 confirmed in their chat. Confirmation #T9-2241</p></div>
+<div class="grp" style="margin-top:14px"><div class="it"><span>Ask the group for ₹240 each<small>Arjun, Dev, Kiran, Manoj, Rahul</small></span><span style="width:46px;height:28px;border-radius:14px;background:var(--wa);position:relative"><span style="position:absolute;right:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff"></span></span></div></div>
+<button class="big go" data-next>Done</button>`}
+</div></div>`;
+/* ---------- steps ---------- */
+const S=[
+ {t:'The group wants to play, nobody knows where',x:'A real-looking group chat. Everyone is “in”, Arjun is tired of travelling an hour, and Manoj asks the question that usually starts 40 messages: “where tho”. WhatsApp notices a plan forming and offers one small chip. It does nothing unless someone taps it.',
+  d:'Start with a quiet suggestion under the message, not a pop-up and not Meta AI jumping into the chat. People can ignore it.',
+  r:()=>chat(`<button class="sugg go" data-next>🗺️ Plan this <i>· football, Sunday</i></button>`)},
+ {t:'Or start it yourself from the + menu',x:'The same thing has a permanent home: Plan sits in the + menu next to Location, Poll and Event, where people already look for “group things”. (The chip on the last screen is a shortcut to this.)',
+  d:'Two doors, one feature: the chip for discovery, the + menu for people who know it exists. No new tab, no new app.',
+  r:()=>chat('',{plus:'go'})+`<div class="dim" style="background:rgba(0,0,0,.18)"></div>`+attMenu()},
+ {t:'WhatsApp fills the plan from the chat, and marks its guess',x:'What, when and who come from the messages above. “This Sunday” is clear; the time isn’t, so it’s dashed, with the reason (the group played at 7 AM the last 3 times). The key switch: find places that are <b>fair for everyone</b>, not just close to whoever is organising.',
+  d:'Show what the AI understood before anything is sent, with its guess dashed. One tap to fix it.',
+  r:()=>chat()+planSheet()},
+ {t:'The plan lands in the chat and asks one thing',x:'The plan is a card in the chat, like a poll or an event, so everyone sees it where they already are. It needs one thing from each person: where they’re coming from. 2 of 6 have answered.',
+  d:'Ask everyone the same single question, right in the card. No forms, no links to another app.',
+  r:()=>chat(cWaiting(2,true))},
+ {t:'You share your area, never your location',x:'Three choices. “Use my area” sends Koramangala, approximately, not your live location. Friends will only ever see your trip time, like “You · 15 min”. You can also leave yourself out of the fairness maths.',
+  d:'Area, not GPS. Travel time, not pins. Nobody in the group learns where anyone lives.',
+  r:()=>chat(cWaiting(2))+fromSheet()},
+ {t:'6 of 6 answered: 3 places, ranked by fairness',x:'Once everyone has answered, the card turns into a map and three options. Number 1 is the <b>fairest</b>: the longest trip is 30 min. Number 2 is the cheapest. Number 3, GoalBox, is 5 min from you, and the card says plainly it’s 52 min for Arjun.',
+  d:'“Best” means the longest trip is as short as possible. The closest-to-me option is still shown, but with its cost to someone else.',
+  r:()=>chat(m('from jayanagar 👍',{n:'D',t:'6:30 PM'})+cFound({nw:1,go:1}))},
+ {t:'Every friend’s trip, time and fare',x:'Tap through and you see what nobody can work out in a chat: each friend’s travel time and what it costs them to get there (auto or metro), next to the turf price. The longest trip is highlighted, and there’s one line saying why this one is first.',
+  d:'Show each person’s trip and fare, not one average. Fairness has to be visible to be trusted.',
+  r:()=>chat(cFound({}))+fullMap()},
+ {t:'The group votes like a poll',x:'Votes work like WhatsApp polls people already know. 4 of 6 pick Turf 9 within 20 minutes. The organiser sees one button: book it.',
+  d:'Reuse the poll pattern everyone knows. The organiser decides when to book; WhatsApp doesn’t book on its own.',
+  r:()=>chat(cFound({my:1,votes:[4,1,1],sub:'Plan · 4 of 6 voted Turf 9 · closes 9 PM',btn:'Book Turf 9 · ₹1,440',go:1})+m('turf 9 works, metro straight there',{n:'A',t:'6:52 PM',nw:1}))},
+ {t:'Book with the turf’s own WhatsApp, without leaving the chat',x:'The booking happens with Turf 9’s business account, in a sheet over the chat: the 6 AM slot has already gone, 7 AM is free. You pay with UPI once, and the split to the other 5 is set up in the same step.',
+  d:'Book through the venue’s WhatsApp Business account, not a link to another app. One person pays, WhatsApp handles asking for the shares.',
+  r:()=>chat(cFound({my:1,votes:[4,1,1],sub:'Plan · 4 of 6 voted Turf 9 · closes 9 PM',btn:'Book Turf 9 · ₹1,440'}))+bizSheet(0)},
+ {t:'Booked. Now it’s just a matter of being paid back',x:'Confirmation from the turf, and the split is on: each friend gets a ₹240 request inside this chat.',
+  d:'Booking and splitting are one flow. Nobody has to open a payments app and type amounts.',
+  r:()=>chat(cFound({my:1,votes:[4,1,1],sub:'Plan · 4 of 6 voted Turf 9 · closes 9 PM',btn:'Book Turf 9 · ₹1,440'}))+bizSheet(1)},
+ {t:'One card, from “where tho” to booked and paid',x:'The plan card is now the booking: place, time, directions, and who has paid back. The chat carries on as normal around it.',
+  d:'The card updates in place, so the chat isn’t buried in bot messages. One card per plan.',
+  r:()=>chat(cBooked(3)+m('paid 👍',{n:'K',t:'7:05 PM',nw:1})+m('paid. see you 7 sharp',{n:'R',g:1,t:'7:06 PM',nw:1}))+`<div class="notif"><div class="nh"><b>WHATSAPP</b><span>now</span></div><b>Sunday Football</b><br>Manoj paid you ₹240 · 3 of 5 paid back</div>`}
+];
+let i=0;
+function render(){const s=S[i];$('#scr').innerHTML=s.r();$('#sn').textContent=`Step ${i+1} of ${S.length}`;$('#stt').textContent=s.t;$('#sex').innerHTML=s.x;$('#sdec span').textContent=s.d;
+ $('#dots').innerHTML=S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');$('#prev').disabled=i===0;$('#next').textContent=i===S.length-1?'Start again':'Next';
+ const w=document.getElementById('wall');if(w)w.scrollTop=w.scrollHeight}
+function go(n){i=(n+S.length)%S.length;render()}
+$('#next').onclick=()=>go(i+1);$('#prev').onclick=()=>go(i-1);
+document.addEventListener('click',e=>{if(e.target.closest('[data-next]'))go(i+1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(Math.min(i+1,S.length-1));if(e.key==='ArrowLeft')go(Math.max(i-1,0))});
+render();
+</script>
+</body></html>

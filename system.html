@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design system · Skanda Prabhakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 80px}
+a.back{font-weight:600;text-decoration:none;font-size:var(--t-s)}
+h1{font-size:var(--t-3xl);margin:18px 0 10px}
+.lead{font-size:var(--t-l);color:var(--ink-2);max-width:62ch}
+h2{font-size:var(--t-xl);margin:44px 0 6px}
+.sub{color:var(--soft);font-size:var(--t-s);margin-bottom:14px;max-width:64ch}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.s{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--card);font-size:12.5px}
+.s i{display:block;height:58px}.s div{padding:8px 10px}.s b{display:block}.s code{color:var(--soft);font-size:11.5px}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.brands{grid-template-columns:minmax(0,1fr)}}
+.brand{padding:16px}.brand h3{font-size:var(--t-l);margin-bottom:10px}
+.brand .demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.type .r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.type code{color:var(--soft);font-size:12px}
+.sp{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.sp div{text-align:center;font-size:11.5px;color:var(--soft)}.sp i{display:block;background:var(--thread);border-radius:3px;margin:0 auto 6px}
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.comp{grid-template-columns:minmax(0,1fr)}}
+.comp .card{padding:16px}.comp h3{font-size:var(--t-m);margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rules li{margin-bottom:8px;max-width:70ch}
+</style></head>
+<body>
+<div class="wrap"><a class="back" href="index.html">← Skanda</a>
+<h1>One system, two products</h1>
+<p class="lead">The CricHeroes and FlipSahi prototypes share one small design system. Spacing, type, radius, states and components stay the same; each product swaps only its brand colours.</p>
+
+<h2>Rules I kept to</h2>
+<ol class="rules"><li><b>States always carry words, not only colour.</b> “Doesn’t hold”, “Full”, “Pin not checked”. Colour adds to the words; it never replaces them.</li><li><b>Touch targets are at least 44 px</b> for buttons, 32 px for chips.</li><li><b>Dashed means “not sure”.</b> Unsure AI chips, missing label data and unchecked pins all use a dashed edge.</li><li><b>AI is always tagged.</b> Anything an AI wrote has an “AI” tag and a source chip.</li><li><b>Concepts say they’re concepts.</b> Every prototype of a real brand has a dark banner saying it isn’t made by or for them.</li></ol>
+
+<h2>Colour</h2><p class="sub">Neutrals and states are shared. The thread red is the portfolio’s own accent.</p>
+<div class="sw" id="neutral"></div>
+<h2>Brand swaps</h2><p class="sub">Set with <code>data-brand</code> on the page. Only these tokens change.</p>
+<div class="brands">
+ <div class="card brand" data-brand="cric"><h3>CricHeroes (concept)</h3><div class="demo"><button class="btn btn-primary">Ask to join</button><span class="tag" style="background:var(--brand-soft);color:var(--brand)">brand-soft</span></div></div>
+ <div class="card brand" data-brand="flip"><h3>FlipSahi</h3><div class="demo"><button class="btn btn-primary">⇄ Compare</button><span class="tag" style="background:var(--brand-soft);color:var(--brand)">brand-soft</span></div></div>
+</div>
+
+<h2>Type</h2><p class="sub">Space Grotesk for headings, Inter for text, Caveat only for sketches and notes.</p>
+<div class="type" id="type"></div>
+
+<h2>Space and radius</h2><p class="sub">A 4-point scale.</p>
+<div class="sp" id="space"></div>
+
+<h2>Components</h2>
+<div class="comp">
+ <div class="card"><h3>Buttons</h3><div class="row"><button class="btn btn-primary">Primary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-quiet">Quiet</button><button class="btn btn-primary" disabled>Disabled</button></div></div>
+ <div class="card"><h3>Chips</h3><div class="row"><button class="chip" aria-pressed="false">Filter</button><button class="chip" aria-pressed="true">Selected</button><button class="chip ai">AI suggestion</button><button class="chip unsure">? Unsure</button></div></div>
+ <div class="card"><h3>Tags (always with words)</h3><div class="row"><span class="tag ok">✓ Holds</span><span class="tag warn">Holds, with a catch</span><span class="tag bad">Doesn’t hold</span><span class="tag info">AI</span><span class="tag mute">from the label</span></div></div>
+ <div class="card"><h3>Note and concept banner</h3><p class="note">A note for something the reader should know.</p><div class="concept" style="margin-top:10px;border-radius:8px">Concept prototype. Not made by or for the brand.</div></div>
+</div>
+</div>
+<script>
+const v=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const N=[['--paper','Paper'],['--card','Card'],['--wash','Wash'],['--line','Line'],['--soft','Soft text'],['--ink-2','Ink 2'],['--ink','Ink'],['--thread','Thread red'],['--ok','OK'],['--ok-soft','OK soft'],['--warn','Warn'],['--warn-soft','Warn soft'],['--bad','Bad'],['--bad-soft','Bad soft'],['--info','Info'],['--info-soft','Info soft']];
+document.getElementById('neutral').innerHTML=N.map(([k,l])=>`<div class="s"><i style="background:var(${k})"></i><div><b>${l}</b><code>${k} · ${v(k)}</code></div></div>`).join('');
+const T=[['--t-3xl','Display','Space Grotesk 700'],['--t-2xl','Heading 1','Space Grotesk 600'],['--t-xl','Heading 2','Space Grotesk 600'],['--t-l','Lead','Inter 400'],['--t-m','Body','Inter 400'],['--t-s','Small','Inter 400'],['--t-xs','Label','Inter 600']];
+document.getElementById('type').innerHTML=T.map(([k,l,f],i)=>`<div class="r"><code>${k}<br>${v(k)}</code><div style="font-size:var(${k});font-family:${i<3?'var(--f-display)':'var(--f-body)'};font-weight:${i<3?700:400};line-height:1.15">${l} · ${f}</div></div>`).join('')+`<div class="r"><code>--f-hand</code><div style="font:600 26px var(--f-hand);color:#9a3b1c">? Will people just tap OK?</div></div>`;
+document.getElementById('space').innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<div><i style="width:var(--s${i});height:var(--s${i})"></i>--s${i}<br>${v('--s'+i)}</div>`).join('')+['--r-s','--r-m','--r-l','--r-pill'].map(k=>`<div><i style="width:56px;height:40px;border-radius:var(${k});background:var(--wash);border:1.5px solid var(--line)"></i>${k}</div>`).join('');
+</script>
+</body></html>

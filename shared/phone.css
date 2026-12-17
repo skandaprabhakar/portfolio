@@ -1,0 +1,26 @@
+/* Phone-frame stage for the app prototypes (FlipSahi, CricHeroes).
+   Laptop: a 390×800 phone next to a "try this" panel. Phone: the app fills the screen. */
+.stage{min-height:100vh;display:grid;grid-template-columns:auto minmax(0,360px);gap:var(--s7);justify-content:center;align-items:center;padding:var(--s6) max(16px,env(safe-area-inset-left,0px))}
+.phone{width:390px;height:800px;border-radius:44px;background:#111;padding:10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;position:relative}
+.status{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 13px var(--f-body)}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.tabs{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);background:var(--card);padding:6px 6px 14px}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--soft);min-height:48px;justify-content:center;border-radius:10px}
+.tabs button[aria-current="page"]{color:var(--brand)}
+.tabs .ic{font-size:18px;line-height:1}
+.side h1{font-size:var(--t-2xl);margin:10px 0 8px}
+.side p{color:var(--ink-2);margin-bottom:12px}
+.side ol{padding-left:20px;margin:0 0 16px;color:var(--ink-2)}
+.side li{margin-bottom:6px}
+.side .k2{font-size:var(--t-xs);color:var(--soft);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.stage-concept{position:fixed;top:0;left:0;right:0;z-index:50}
+@media (max-width:900px){
+  .stage{display:block;padding:0}
+  .side{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+  .screen{border-radius:0}
+  .status{display:none}
+  .tabs{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}

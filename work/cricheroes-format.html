@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CricHeroes case study · format · Skanda Prabhakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+/* A skeleton of the CricHeroes case study, built on UX Anudeep's principles. Dashed boxes = your content goes here.
+   Green notes = why the block exists, with the Anudeep video it comes from. Toggle them with the switch at the top. */
+:root{--ph:#9a6400;--ph-bg:#fffaf0;--note:#1f6b4f;--note-bg:#eef7f2;--pin:#c8323a;--fix:#1f7a4d}
+body{background:#fff}
+.bar{position:sticky;top:0;z-index:20;background:#15181a;color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px max(16px,env(safe-area-inset-left,0px));font-size:13px}
+.bar b{font-family:var(--f-display);font-size:14px}.bar label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.bar a{color:#cfd3d5}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 80px}
+.rail{position:sticky;top:56px;align-self:start;padding-top:40px;font-size:13px}
+.rail .z{font:700 11px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+.rail a{display:block;color:var(--ink-2);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--line)}.rail a:hover{border-color:var(--ink)}
+main{min-width:0;padding-top:40px}
+.zone{font:700 12px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#15181a;display:inline-block;padding:6px 10px;border-radius:4px;margin:56px 0 4px}
+.zone+.zsub{color:var(--soft);font-size:14px;margin:6px 0 0}
+section{padding:40px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}
+h2{font-size:clamp(24px,3vw,32px);margin:6px 0 10px}h3{font-size:19px;margin:0 0 6px}
+.num{font:600 12px/1 var(--f-body);color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+p{max-width:66ch}
+/* placeholders */
+.ph{border:2px dashed var(--ph);background:var(--ph-bg);border-radius:12px;padding:14px 16px;color:#5c4200;position:relative}
+.ph>.lab{display:block;font:700 11px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ph);margin-bottom:6px}
+.ph .eg{display:block;color:#7b6a45;font-style:italic;margin-top:6px}
+.ph.big{font:700 clamp(28px,4.4vw,48px)/1.08 var(--f-display);letter-spacing:-.02em;color:#3d2c00}
+.ph.big .eg{font:italic 400 16px/1.4 var(--f-body)}
+/* notes */
+.note{display:flex;gap:10px;background:var(--note-bg);border-left:3px solid var(--note);border-radius:0 8px 8px 0;padding:9px 12px;margin:12px 0;font-size:13.5px;color:#163d2d;max-width:72ch}
+.note b{white-space:nowrap}.note i{color:var(--note);font-style:normal;font-weight:600}
+body.nonotes .note,body.nonotes .scanline small{display:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}
+.kick{font:600 13px/1 var(--f-body);color:var(--soft);letter-spacing:.04em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.tile{border:2px dashed var(--ph);background:var(--ph-bg);border-radius:12px;padding:12px}
+.tile .v{font:700 26px/1 var(--f-display);color:#3d2c00}.tile small{display:block;color:#7b6a45;margin-top:6px;font-size:12.5px}
+.phone{width:100%;aspect-ratio:9/19;border-radius:36px;border:10px solid #15181a;background:var(--ph-bg);display:grid;place-items:center;text-align:center;padding:20px;color:#5c4200;font-size:14px;position:relative;overflow:hidden}
+.phone.sm{border-width:7px;border-radius:26px;font-size:12.5px;padding:12px}
+.phone b{display:block;font:700 11px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ph);margin-bottom:6px}
+.dl{margin:16px 0 0;padding:0;list-style:none;counter-reset:d}.dl li{counter-increment:d;display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.dl li::before{content:counter(d);font:700 13px/1 var(--f-display);background:#15181a;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.scanline{margin:34px 0 0;border-top:2px dashed #15181a;padding-top:8px;font:600 12px/1.4 var(--f-body);color:#15181a;letter-spacing:.04em}
+.scanline small{display:block;font-weight:400;color:var(--soft);letter-spacing:0}
+/* screenshots with pins */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.shot{margin:0}.shot .img{position:relative;border-radius:18px;overflow:hidden;background:#000}.shot .img.crop{aspect-ratio:1/1}.shot .img.crop img{height:100%;object-fit:cover}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--ink-2);margin-top:8px}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--pin);color:#fff;font:700 13px/26px var(--f-display);text-align:center;box-shadow:0 0 0 3px #fff;transform:translate(-50%,-50%)}
+.pin.good{background:var(--fix)}
+.pinlist{margin:8px 0 0;padding:0;list-style:none;font-size:13px}.pinlist li{display:flex;gap:8px;margin:4px 0}
+.pinlist li::before{content:attr(data-n);flex:none;width:18px;height:18px;border-radius:50%;background:var(--pin);color:#fff;font:700 11px/18px var(--f-display);text-align:center}
+.pinlist.good li::before{background:var(--fix)}
+/* entry points diagram */
+.paths{display:grid;gap:8px;margin:16px 0}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.path span{background:#f1f2f2;border-radius:6px;padding:5px 9px}.path i{color:var(--soft);font-style:normal}
+.path em{font-style:normal;color:var(--pin);font-weight:600;margin-left:4px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+td.phc{color:var(--ph);font-weight:600}
+/* side by side */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:470px;margin-top:16px}
+.vs .lbl{font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+/* decision story */
+.story .steps{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start;margin-top:14px}
+.step{border-left:3px solid var(--line);padding:2px 0 10px 14px;margin-bottom:10px}
+.step>b{display:block;font:700 11px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.step.dec{border-color:#15181a}.step.res{border-color:var(--fix)}
+.story .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.story .pair .phone{margin-top:6px}
+.mine{font-weight:600;color:var(--ink-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+/* folded depth */
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font:600 20px/1 var(--f-display)}details[open] summary::after{content:"–"}
+summary small{display:block;font-weight:400;color:var(--soft)}
+details .in{padding:0 16px 16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.thumbs figure{margin:0;font-size:11.5px;color:var(--ink-2)}.thumbs img{width:100%;border-radius:10px;display:block;margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font-weight:600}.foot a{color:var(--ink)}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .phone{max-width:260px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.story .steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="bar"><b>Format skeleton · CricHeroes</b><span>Dashed = your content · Green = why it’s there</span><label><input type="checkbox" id="nt" checked> Show Anudeep notes</label></div>
+
+<div class="wrap">
+<nav class="rail" aria-label="On this page">
+ <div class="z">1 · Scan (30 s)</div><a href="#top">Headline + tour</a>
+ <div class="z">2 · Story</div><a href="#moment">The moment</a><a href="#good">What’s already good</a><a href="#bad">What gets in the way</a><a href="#why">Why redesign</a><a href="#vs">Official vs mine</a><a href="#d1">Decision 1</a><a href="#d2">Decision 2</a><a href="#d3">Decision 3: the map</a><a href="#d4">Decision 4</a><a href="#wa">Also in WhatsApp</a><a href="#wrong">What went wrong</a><a href="#result">Result + next</a>
+ <div class="z">3 · Depth (folded)</div><a href="#depth">Everything else</a>
+</nav>
+
+<main>
+<!-- ============ 1 · SCAN ============ -->
+<span class="zone">1 · The scan</span><p class="zsub">What a recruiter sees in about 30 seconds, before deciding to read on.</p>
+<section id="top" style="border:0">
+ <div class="hero"><div>
+  <div class="kick">CricHeroes · Redesign + new feature · Concept · 2026</div>
+  <div class="ph big" style="margin-top:12px"><span class="lab">Headline: specific, like a newspaper</span>[Your headline]<span class="eg">e.g. “Finding a Sunday game took 5 places in CricHeroes. I made it one map.”</span></div>
+  <div class="note"><b>Why:</b><span>“Finance app redesign” fails the scan. Write it like a journalist: specific and curious. <i>Video 06</i></span></div>
+  <div class="ph" style="margin-top:14px"><span class="lab">One line: who, what changed, what happened</span>[Who it’s for, what you changed, and the result in one sentence]<span class="eg">e.g. “For club players looking for a game this week: one place to find it, with the fee, distance and day on every card, and a map of the people you shortlisted.”</span></div>
+  <div class="tiles">
+   <div class="tile"><span class="v">__ → __</span><small>taps to judge one tournament, official vs mine</small></div>
+   <div class="tile"><span class="v">__ / 5</span><small>friends found a game without help (silent test)</small></div>
+   <div class="tile"><span class="v">__</span><small>decisions made, 4 shown below</small></div>
+  </div>
+  <div class="note"><b>Why:</b><span>Numbers are what the eye catches in a scan. Fill only from real tests; leave the tile out until then. <i>Videos 10, 25</i></span></div>
+  <ol class="dl" aria-label="The 4 decisions">
+   <li><span class="ph" style="padding:4px 10px;flex:1">[Decision 1 title], e.g. One place to find a game, not five</span></li>
+   <li><span class="ph" style="padding:4px 10px;flex:1">[Decision 2 title], e.g. Fee, distance, day and ball on every card</span></li>
+   <li><span class="ph" style="padding:4px 10px;flex:1">[Decision 3 title], e.g. See your shortlist on a map</span></li>
+   <li><span class="ph" style="padding:4px 10px;flex:1">[Decision 4 title], e.g. Show who actually turns up</span></li>
+  </ol>
+ </div>
+ <div><div class="phone"><div><b>60-second tour</b>[Video of the key flow, or the live prototype to tap]<br><br><span style="color:#7b6a45">Phone in hand, no voice needed. Captions on.</span></div></div>
+  <div class="note"><b>Why:</b><span>Not a grid of screens. A short guided tour of the most important flow, or a prototype they can tap before you talk. <i>Videos 06, 10</i></span></div></div>
+ </div>
+ <div class="scanline">The scan ends about here<small>Everything above must make sense on its own. A recruiter who stops here should still know what you did and why it matters. <i style="font-style:normal;color:var(--note);font-weight:600">Video 10: scan vs scrutiny</i></small></div>
+</section>
+
+<!-- ============ 2 · STORY ============ -->
+<span class="zone">2 · The story</span><p class="zsub">For whoever keeps reading. Told as a story, not as the steps you worked through.</p>
+
+<section id="moment">
+ <span class="num">The moment</span><h2>[A short title for your moment]</h2>
+ <div class="ph"><span class="lab">Your real story, first person, 3 to 5 lines</span>[The last time you tried to find a game or a tournament: what you did, who you messaged, what went wrong]<span class="eg">e.g. “Saturday, 9 pm. I wanted a game on Sunday morning. I opened ‘Looking for’, saw 40 posts that all said ‘Bengaluru, open ground’, messaged three captains, and by the time one replied the game was full.”</span></div>
+ <div class="note"><b>Why:</b><span>Start with the most interesting moment, not with “Problem statement”. The story doesn’t have to follow the order you worked in. <i>Video 30</i></span></div>
+</section>
+
+<section id="good">
+ <span class="num">Being fair to the app</span><h2>What CricHeroes already gets right</h2>
+ <div class="ph"><span class="lab">2 to 3 lines</span>[What you kept, and why. This shows you studied the product, not just disliked it.]</div>
+ <div class="shots">
+  <figure class="shot"><div class="img crop"><img style="object-position:50% 55%" src="../../cricheroes-real/clean/03-live-match.png" alt="Real CricHeroes live match screen, cropped to the scorecard"><span class="pin good" style="left:8%;top:48%">1</span></div><figcaption><ul class="pinlist good"><li data-n="1">[What works here], e.g. live scoring is clear and fast</li></ul></figcaption></figure>
+  <figure class="shot"><div class="img crop"><img style="object-position:50% 75%" src="../../cricheroes-real/clean/16-poster-profile.png" alt="Real CricHeroes player pop-up, cropped to the stats"><span class="pin good" style="left:8%;top:71%">1</span></div><figcaption><ul class="pinlist good"><li data-n="1">[What works here], e.g. stats already introduce a stranger</li></ul></figcaption></figure>
+  <figure class="shot"><div class="img crop"><img style="object-position:50% 45%" src="../../cricheroes-real/clean/08-tournaments-near-me.png" alt="Real CricHeroes tournaments near me, cropped to one card"><span class="pin good" style="left:70%;top:67%">1</span></div><figcaption><ul class="pinlist good"><li data-n="1">[What works here], e.g. distance shows on Near me</li></ul></figcaption></figure>
+ </div>
+ <div class="note"><b>Why:</b><span>Green pins for what stays. Keeping what already works is a design decision too, and it heads off “why change everything?”. <i>Video 45 (red problem, green solution)</i></span></div>
+</section>
+
+<section id="bad">
+ <span class="num">What gets in the way</span><h2>[Title: the problem in plain words]</h2>
+ <div class="shots">
+  <figure class="shot"><div class="img"><img src="../../cricheroes-real/clean/12-looking.png" alt="Real CricHeroes Looking for list"><span class="pin" style="left:20%;top:19%">1</span><span class="pin" style="left:80%;top:31%">2</span><span class="pin" style="left:80%;top:62%">3</span></div>
+   <figcaption><ul class="pinlist"><li data-n="1">[e.g. Filter is city only]</li><li data-n="2">[e.g. No ground, distance or fee]</li><li data-n="3">[e.g. Same team posts again and again]</li></ul></figcaption></figure>
+  <figure class="shot"><div class="img"><img src="../../cricheroes-real/clean/10b-tournament-page.png" alt="Real CricHeroes tournament details"><span class="pin" style="left:6%;top:41.5%">1</span><span class="pin" style="left:6%;top:80.5%">2</span></div>
+   <figcaption><ul class="pinlist"><li data-n="1">[e.g. ₹6000 fee is three scrolls down]</li><li data-n="2">[e.g. Rules say “red hard ball”; details say tennis]</li></ul></figcaption></figure>
+  <figure class="shot"><div class="img"><img src="../../cricheroes-real/clean/13-looking-filters.png" alt="Real CricHeroes filters"><span class="pin" style="left:24%;top:31%">1</span><span class="pin" style="left:93%;top:44%">2</span></div>
+   <figcaption><ul class="pinlist"><li data-n="1">[e.g. No day, distance, role or fee]</li><li data-n="2">[e.g. Every town in India, A to Z]</li></ul></figcaption></figure>
+ </div>
+ <div class="note"><b>Why:</b><span>Real screens, cropped, with numbered pins. Lead with what is happening on the screen, then the insight. Don’t redraw the app, and show crops, not whole pages. <i>Video 45</i></span></div>
+</section>
+
+<section id="why">
+ <span class="num">Why a redesign, not just a new feature</span><h2>[Title: the root cause]</h2>
+ <div class="ph"><span class="lab">Root cause, 2 lines</span>[Not “I didn’t like the layout”. What causes all the problems above?]<span class="eg">e.g. “Finding a game is split across 5 places with 3 names, and none of them shows where, when, how far, how much and who on one screen.”</span></div>
+ <div class="paths" aria-label="The 5 ways into finding a game today">
+  <div class="path"><span>More</span><i>→</i><span>Looking</span><em>posts, city only</em></div>
+  <div class="path"><span>+ button</span><i>→</i><span>Looking for</span><em>make a post</em></div>
+  <div class="path"><span>Search</span><i>→</i><span>Looking for</span><em>same posts, third door</em></div>
+  <div class="path"><span>Search</span><i>→</i><span>Matches near me</span><em>live or finished, can’t join</em></div>
+  <div class="path"><span>Cricket</span><i>→</i><span>Tournaments</span><i>→</i><span>Join</span><em>no fee or distance</em></div>
+ </div>
+ <div class="tw"><table><thead><tr><th>Same task</th><th>Official: taps</th><th>Mine: taps</th></tr></thead><tbody>
+  <tr><td>Find a tournament this weekend and see its fee</td><td class="phc">__</td><td class="phc">__</td></tr>
+  <tr><td>Find a team one player short near you</td><td class="phc">__</td><td class="phc">__</td></tr>
+  <tr><td>Check if a stranger’s team is worth messaging</td><td class="phc">__</td><td class="phc">__</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Why:</b><span>“User said so, therefore I did it” is the danger zone; go to the root cause. And “can you justify this by showing something?”: the tap counts are the something. <i>Videos 17, 24</i></span></div>
+</section>
+
+<section id="vs">
+ <span class="num">Official vs mine</span><h2>The same task, side by side</h2>
+ <div class="vs">
+  <div><div class="lbl">Official (real screens)</div><div class="phone sm"><div><b>Real screenshots</b>[The real path, screen by screen]</div></div></div>
+  <div><div class="lbl">Mine (concept)</div><div class="phone sm"><div><b>Your redesign</b>[The same task in your design, from Figma]</div></div></div>
+ </div>
+ <div class="note"><b>Why:</b><span>“Show me the before, show me the after.” The live version opens both, side by side. <i>Video 24</i></span></div>
+</section>
+
+<!-- decision stories -->
+<section id="d1" class="story">
+ <span class="num">Decision 1 of 4 · layout</span><h2>[Decision title], e.g. One place to find a game, not five</h2>
+ <div class="ph"><span class="lab">Hook, 1 line, makes them curious</span>[The tension]<span class="eg">e.g. “The app had everything I needed. It was just in five different places.”</span></div>
+ <div class="steps"><div>
+  <div class="step"><b>Before</b><div class="ph">[What it was like, plus the options you tried and threw away. Your rough sketches go here.]</div></div>
+  <div class="step dec"><b>Decision</b><div class="ph">[What you chose, and what you gave up for it]</div></div>
+  <div class="step"><b>After</b><div class="ph">[What it’s like now]</div></div>
+  <div class="step res"><b>Result</b><div class="ph">[Proof: taps, time, what testers did]</div></div>
+ </div><div class="pair"><div><div class="mine">Before</div><div class="phone sm"><div><b>Real crop or sketch</b></div></div></div><div><div class="mine">After</div><div class="phone sm"><div><b>Your screen</b></div></div></div></div></div>
+ <div class="note"><b>Why:</b><span>Each decision is a small story: title, hook, before, decision, after, result. Sketches go inside a story, not in their own section. Show 3 to 5 of these, not all 30. <i>Videos 01, 43</i></span></div>
+</section>
+
+<section id="d2" class="story">
+ <span class="num">Decision 2 of 4 · cards</span><h2>[Decision title], e.g. Fee, distance, day and ball on every card</h2>
+ <div class="ph"><span class="lab">Hook</span>[e.g. “I had to open each tournament and scroll three times to see what it cost.”]</div>
+ <div class="steps"><div>
+  <div class="step"><b>Before</b><div class="ph">[…]</div></div><div class="step dec"><b>Decision</b><div class="ph">[…]</div></div>
+  <div class="step"><b>After</b><div class="ph">[…]</div></div><div class="step res"><b>Result</b><div class="ph">[…]</div></div>
+ </div><div class="pair"><div><div class="mine">Before</div><div class="phone sm"><div><b>Real crop</b></div></div></div><div><div class="mine">After</div><div class="phone sm"><div><b>Your card</b></div></div></div></div></div>
+</section>
+
+<section id="d3" class="story">
+ <span class="num">Decision 3 of 4 · the new feature</span><h2>[Decision title], e.g. See your shortlist on a map</h2>
+ <div class="ph"><span class="lab">Hook</span>[e.g. “Even after filtering, I had a truckload of options and no feel for which ones I could actually get to.”]</div>
+ <div class="steps"><div>
+  <div class="step"><b>Before</b><div class="ph">[The long list. Why a list alone wasn’t enough.]</div></div><div class="step dec"><b>Decision</b><div class="ph">[The map of the people and games you picked. Pins at grounds, never homes.]</div></div>
+  <div class="step"><b>After</b><div class="ph">[…]</div></div><div class="step res"><b>Result</b><div class="ph">[…]</div></div>
+ </div><div class="pair"><div><div class="mine">Before</div><div class="phone sm"><div><b>Real list</b></div></div></div><div><div class="mine">After</div><div class="phone sm"><div><b>Your map</b></div></div></div></div></div>
+ <div class="note"><b>Why:</b><span>The AI part, if you include it, sits inside a decision: what it understood, how sure it is, what you can fix. AI is a tool in a decision, not its own chapter. <i>Video 04</i></span></div>
+</section>
+
+<section id="d4" class="story">
+ <span class="num">Decision 4 of 4 · trust</span><h2>[Decision title], e.g. Show who actually turns up</h2>
+ <div class="ph"><span class="lab">Hook</span>[…]</div>
+ <div class="steps"><div>
+  <div class="step"><b>Before</b><div class="ph">[…]</div></div><div class="step dec"><b>Decision</b><div class="ph">[…]</div></div>
+  <div class="step"><b>After</b><div class="ph">[…]</div></div><div class="step res"><b>Result</b><div class="ph">[…]</div></div>
+ </div><div class="pair"><div><div class="mine">Before</div><div class="phone sm"><div><b>Real crop</b></div></div></div><div><div class="mine">After</div><div class="phone sm"><div><b>Your screen</b></div></div></div></div></div>
+</section>
+
+<section id="wa">
+ <span class="num">One more place it could live</span><h2>This can also extend to WhatsApp</h2>
+ <div class="steps" style="display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px">
+  <div class="ph" style="align-self:start"><span class="lab">2 lines + 1 image, no more</span>[Where games actually get filled today, and how a CricHeroes game card could show up there]<span class="eg">e.g. “A ‘need 1 player’ post in a group opens as a CricHeroes card with the fee, ground and time.”</span></div>
+  <div class="phone sm"><div><b>One mock</b>WhatsApp chat with the card</div></div>
+ </div>
+ <div class="note"><b>Why:</b><span>Kept short on purpose: it shows you think beyond one app, without starting a second project. <i>Video 43 (don’t dump everything)</i></span></div>
+</section>
+
+<section id="wrong">
+ <span class="num">The messy part</span><h2>What went wrong</h2>
+ <div class="ph"><span class="lab">Honest, 3 to 5 lines</span>[Something you got wrong, what a tester did that surprised you, what you changed because of it]</div>
+ <div class="note"><b>Why:</b><span>Iterations from a real insight show thinking. A clean straight line looks made up. <i>Video 45</i></span></div>
+</section>
+
+<section id="result">
+ <span class="num">Where it stands</span><h2>Result and what’s next</h2>
+ <div class="ph"><span class="lab">Result</span>[What the silent test with friends showed, in numbers]</div>
+ <div class="ph" style="margin-top:12px"><span class="lab">Next</span>[2 or 3 things you’d do with more time, e.g. the captain’s side]</div>
+</section>
+
+<!-- ============ 3 · DEPTH ============ -->
+<span class="zone">3 · The depth</span><p class="zsub">Folded. For the interview, when someone wants to dig in. This is where the “lot of depth” goes.</p>
+<section id="depth">
+ <div class="note"><b>Why:</b><span>“You don’t open with all this. Nobody will read all this.” Put it after the decisions, and it’s fine to dump it there. <i>Video 43</i></span></div>
+ <details open><summary><span>Every screen I studied<small>20 real screens, with a note on each</small></span></summary><div class="in"><div class="thumbs" id="thumbs"></div></div></details>
+ <details><summary><span>Tap counts, every task<small>Official vs mine, timed</small></span></summary><div class="in"><div class="ph">[Full table from the tap-count session]</div></div></details>
+ <details><summary><span>All decisions<small>Every choice, including what you turned down</small></span></summary><div class="in"><div class="ph">[Decision log, 20 to 30 rows: chose / instead of / because]</div></div></details>
+ <details><summary><span>Sketches and versions I threw away<small>From paper to Figma</small></span></summary><div class="in"><div class="ph">[Photos of your sketches, early Figma frames]</div></div></details>
+ <details><summary><span>Reviews and research<small>What players say on the Play Store</small></span></summary><div class="in"><div class="ph">[The review counts and quotes, sources]</div></div></details>
+ <details><summary><span>Test notes<small>Silent test with 5 friends</small></span></summary><div class="in"><div class="ph">[Tasks, what each person did, where they got stuck]</div></div></details>
+</section>
+<div class="foot"><a href="../index.html#work">← All work</a><a href="flipsahi.html">Next: FlipSahi →</a></div>
+</main></div>
+<script>
+// Notes toggle
+const nt=document.getElementById('nt');nt.onchange=()=>document.body.classList.toggle('nonotes',!nt.checked);
+// The 20 real screens in the folded depth section
+const S=[['01-home','Home'],['02-home-scroll','Home, further down'],['02-home-3','Home feed'],['03-live-match','Live match'],['04-cricket','Your cricket: matches'],['05-my-tournaments','Your tournaments'],['06-my-teams','Your teams'],['07-my-stats','Your stats'],['08-tournaments-near-me','Tournaments near me'],['09-tournaments-join','Tournaments to join'],['10-tournament-page','Tournament page'],['10b-tournament-page','Tournament details'],['11-more','More'],['12-looking','Looking for'],['13-looking-filters','Looking for: filters'],['14-looking-post','What are you looking for?'],['15-post-form-teams-to-join','Post form'],['16-poster-profile','Poster pop-up'],['17-plus-menu','+ menu'],['18-search','Search'],['19-find-cricketers','Find cricketers'],['20-matches-near-me','Matches near me']];
+document.getElementById('thumbs').innerHTML=S.map(([f,n])=>`<figure><img loading="lazy" src="../../cricheroes-real/clean/${f}.png" alt="Real CricHeroes: ${n}">${n}<br><span style="color:var(--ph)">[your note]</span></figure>`).join('');
+</script>
+</body></html>

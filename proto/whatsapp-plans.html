@@ -1,0 +1,409 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WhatsApp @plan · prototype</title>
+<style>
+:root{--wa:#1dab61;--wa-d:#128c4b;--out:#d9fdd3;--in:#fff;--bg:#efeae2;--ink:#111b21;--soft:#667781;--line:#e9edef;--blue:#027eb5;--sys:-apple-system,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+ --pg:#f4f2ee;--pink:#15181a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.4 var(--sys);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.concept{background:#15181a;color:#f2f2f2;font-size:12.5px;text-align:center;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.concept a{color:#fff;font-weight:600}
+.stage{display:grid;grid-template-columns:auto minmax(0,420px);gap:48px;justify-content:center;align-items:start;padding:28px max(16px,env(safe-area-inset-left,0px)) 40px}
+/* phone */
+.phone{width:375px;height:780px;border-radius:52px;background:#0b0b0c;padding:11px;box-shadow:0 40px 90px -35px rgba(0,0,0,.55),inset 0 0 0 2px #2a2a2c;position:relative}
+.scr{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;background:var(--bg);display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:18px;background:#000;z-index:30}
+.sb{height:50px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 8px 36px;font:600 15px var(--sys);background:#f6f6f6}
+.sb .r{display:flex;gap:5px;align-items:center;font-size:12px}
+/* chat header */
+.nav{flex:none;display:flex;align-items:center;gap:9px;padding:4px 10px 8px;background:#f6f6f6;border-bottom:.5px solid #d6d6d6}
+.nav .bk{color:var(--blue);font-size:17px;display:flex;align-items:center;gap:1px;min-width:34px}
+.nav .bk svg{width:12px;height:20px}
+.gav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3aa76d,#1c6d47);display:grid;place-items:center;font-size:18px;flex:none}
+.nav .t{flex:1;min-width:0}.nav .t b{display:block;font-size:16px;font-weight:600}.nav .t small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .ic{display:flex;gap:18px;color:var(--blue)}.nav .ic svg{width:22px;height:22px}
+/* messages */
+.wall{flex:1;overflow-y:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;scrollbar-width:none;
+ background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.4px);background-size:14px 14px}
+.wall::-webkit-scrollbar{display:none}
+.day{align-self:center;background:#fff;color:var(--soft);font-size:12px;font-weight:500;padding:4px 10px;border-radius:8px;margin:6px 0;box-shadow:0 1px .5px rgba(0,0,0,.08)}
+.m{max-width:80%;padding:5px 8px 4px 9px;border-radius:9px;background:var(--in);align-self:flex-start;box-shadow:0 1px .5px rgba(11,20,26,.13);font-size:15px;line-height:1.32;position:relative}
+.m.o{align-self:flex-end;background:var(--out)}
+.m.gap{margin-top:5px}
+.m .n{font-size:13px;font-weight:600;margin-bottom:1px}
+.m .tm{float:right;font-size:11px;color:var(--soft);margin:7px 0 -3px 10px}
+.m.o .tm{color:#5e8a5a}.m .tk{color:#53bdeb;margin-left:2px}
+.m.new{animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sys{align-self:center;background:#fff8c5;color:#54656f;font-size:12.5px;padding:5px 10px;border-radius:8px;margin:4px 0;text-align:center;max-width:90%}
+/* AI suggestion chip */
+.sugg{align-self:flex-start;margin:2px 0 4px 4px;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfe9dc;color:var(--wa-d);font-size:13px;font-weight:600;padding:6px 11px;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sugg i{font-style:normal;color:var(--soft);font-weight:400}
+/* input bar */
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:7px 10px 28px;background:#f6f6f6;border-top:.5px solid #d6d6d6}
+.bar .plus{color:var(--blue);font-size:28px;line-height:1;width:24px;text-align:center;background:none;border:0;padding:0}
+.bar .fld{flex:1;height:34px;border-radius:17px;background:#fff;border:.5px solid #d3d3d3}
+.bar svg{width:23px;height:23px;color:var(--blue)}
+/* plan card (in a bubble) */
+.card{width:276px;padding:3px 3px 4px}
+.card .hd{display:flex;gap:9px;align-items:center;padding:6px 6px 8px}
+.card .ico{width:38px;height:38px;border-radius:10px;background:#e7f6ee;display:grid;place-items:center;font-size:20px;flex:none}
+.card .hd b{display:block;font-size:15.5px}.card .hd small{display:block;color:var(--soft);font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;padding:6px 6px;font-size:13.5px;border-top:.5px solid #dde5e0}
+.row .k{color:var(--soft);width:44px;flex:none;font-size:12.5px}
+.prog{height:4px;border-radius:2px;background:#e3e8e5;overflow:hidden;margin:4px 6px 2px}.prog i{display:block;height:100%;background:var(--wa)}
+.cbtn{display:block;width:100%;text-align:center;color:var(--blue);font-weight:600;font-size:15px;padding:10px 0 6px;border:0;border-top:.5px solid #dde5e0;background:none}
+.faces{display:flex;margin-left:auto}.faces span{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+/* options inside card, poll-like */
+.opt{padding:7px 6px;border-top:.5px solid #dde5e0}
+.opt .l1{display:flex;gap:8px;align-items:flex-start}
+.rad{width:20px;height:20px;border-radius:50%;border:1.8px solid #a7b3ad;flex:none;margin-top:1px;display:grid;place-items:center}
+.rad.on{border-color:var(--wa);background:var(--wa)}.rad.on:after{content:"";width:8px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt b{font-size:14px}.opt .meta{font-size:12.5px;color:var(--soft)}
+.opt .fair{font-size:12px;color:var(--wa-d);font-weight:600}
+.opt .warn{font-size:12px;color:#a35a00;font-weight:600}
+.opt .vb{display:flex;align-items:center;gap:8px;margin:5px 0 0 28px}.opt .vb .bb{flex:1;height:5px;border-radius:3px;background:#e3e8e5}.opt .vb .bb i{display:block;height:100%;border-radius:3px;background:var(--wa)}
+.opt .vb small{font-size:12px;color:var(--soft);min-width:12px}
+.minimap{margin:0 3px 4px;border-radius:8px;overflow:hidden;position:relative}
+.minimap svg{display:block;width:100%;height:auto}
+/* sheets */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:10;display:flex;align-items:flex-end;animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;background:#f2f2f7;border-radius:14px 14px 0 0;padding:8px 0 30px;max-height:92%;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:36px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 8px}
+.shd{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 10px}
+.shd b{font-size:17px}.shd .x{color:var(--blue);font-size:16px;background:none;border:0;padding:0}.shd .sv{color:var(--blue);font-weight:600;font-size:16px;background:none;border:0;padding:0}
+.grp{background:#fff;border-radius:11px;margin:0 16px 14px;overflow:hidden}
+.grp .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:.5px solid #e3e3e8;font-size:15px}
+.grp .it:last-child{border-bottom:0}.grp .it small{display:block;color:var(--soft);font-size:12.5px}
+.grp .it .v{color:var(--soft);text-align:right}
+.gl{padding:0 30px 6px;font-size:12.5px;color:#6d6d72;text-transform:uppercase;letter-spacing:.02em}
+.gn{padding:0 30px 14px;margin-top:-8px;font-size:12.5px;color:#6d6d72}
+.guess{border:1.5px dashed #d4a017;border-radius:6px;padding:0 5px;background:#fff8e1;color:#6b4e00}
+.big{display:block;margin:6px 16px 0;width:calc(100% - 32px);height:50px;border-radius:13px;border:0;background:var(--wa);color:#fff;font-weight:600;font-size:16.5px}
+.big.ghost{background:#fff;color:var(--blue)}
+.choice{display:flex;gap:12px;align-items:center}
+.choice .cic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;flex:none}
+/* attach menu */
+.att{position:absolute;left:10px;right:10px;bottom:84px;z-index:12;background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;animation:up .22s ease both}
+.att .it{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:.5px solid #e3e3e8;font-size:16px}
+.att .it span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:16px}
+.att .new{margin-left:auto;font-size:11px;font-weight:700;color:var(--wa-d);background:#e7f6ee;padding:2px 7px;border-radius:9px}
+/* full map */
+.full{position:absolute;inset:0;z-index:15;background:#fff;display:flex;flex-direction:column;animation:fade .2s ease both}
+.full .top{position:absolute;top:50px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:3}
+.full .top button{background:#fff;border:0;border-radius:18px;padding:7px 13px;font-weight:600;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.full .mapbig{flex:1;position:relative;background:#eef0ea}
+.full .mapbig svg{position:absolute;inset:0;width:100%;height:100%}
+.full .dsheet{background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:8px 16px 30px;margin-top:-16px;position:relative;z-index:2}
+.tabs3{display:flex;gap:6px;margin:4px 0 10px}.tabs3 span{flex:1;text-align:center;font-size:12.5px;font-weight:600;padding:6px 0;border-radius:8px;background:#f0f2f1;color:var(--soft)}.tabs3 span.on{background:#e7f6ee;color:var(--wa-d)}
+.dsheet h3{margin:0;font-size:18px}.dsheet .sub{color:var(--soft);font-size:13px;margin:2px 0 8px}
+.trips{display:grid;grid-template-columns:1fr auto auto;gap:5px 12px;font-size:13.5px;align-items:center;margin:6px 0 8px}
+.trips .who{display:flex;gap:7px;align-items:center}.trips .who span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+.trips .mins{font-weight:600}.trips .fare{color:var(--soft);font-size:12.5px}
+.trips .longest{color:#a35a00}
+.whyb{background:#f0faf4;border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.4;color:#1d4b33}
+.whyb b{color:var(--wa-d)}
+/* business booking flow */
+.biz{display:flex;gap:10px;align-items:center;padding:2px 16px 12px}
+.biz .lg{width:40px;height:40px;border-radius:50%;background:#0d3b66;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.biz b{display:block;font-size:16px}.biz small{color:var(--soft);font-size:12.5px}
+.vt{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--wa);color:#fff;font-size:9px;margin-left:4px;vertical-align:1px}
+.slots{display:flex;gap:7px;padding:0 16px 14px}.slots span{flex:1;text-align:center;padding:9px 0;border-radius:10px;background:#fff;font-size:14px;font-weight:600;border:1.5px solid transparent}
+.slots span.on{border-color:var(--wa);color:var(--wa-d)}.slots span.off{color:#b8b8bd;text-decoration:line-through}
+.done{text-align:center;padding:10px 20px 4px}.done .ok{width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:32px;margin:6px auto 10px}
+.done b{font-size:19px;display:block}.done p{color:var(--soft);font-size:14px;margin:4px 0 0}
+/* notif */
+.notif{position:absolute;top:52px;left:10px;right:10px;z-index:20;background:rgba(250,250,250,.94);backdrop-filter:blur(10px);border-radius:18px;padding:10px 13px;box-shadow:0 8px 30px rgba(0,0,0,.2);font-size:13.5px;animation:drop .35s ease both}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}}
+.notif .nh{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:2px}.notif .nh b{color:var(--ink);font-weight:600}
+/* tap hint */
+.go{position:relative;animation:ring 1.5s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(29,171,97,.55)}50%{box-shadow:0 0 0 6px rgba(29,171,97,0)}}
+.hide-hints .go{animation:none}
+/* side panel */
+.side{padding-top:24px;position:sticky;top:20px}
+.k2{font-size:12px;color:#6b7176;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.side h1{font:700 30px/1.1 var(--sys);letter-spacing:-.02em;margin:8px 0 10px}
+.side .st{font-size:13px;color:#6b7176;margin-bottom:4px}
+.side h2{font:700 21px/1.2 var(--sys);margin:0 0 8px;letter-spacing:-.01em}
+.side p{color:#3a3f43;margin:0 0 12px}
+.dec{border-left:3px solid #d4a017;background:#fff8e1;border-radius:0 10px 10px 0;padding:9px 12px;font-size:14px;color:#4a3a00;margin-bottom:14px}
+.dec b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a6400;margin-bottom:2px}
+.ctr{display:flex;gap:8px;align-items:center;margin-top:16px}
+.ctr button{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid #ddd;background:#fff;font-weight:600}
+.ctr .pri{background:#15181a;color:#fff;border-color:#15181a}
+.dots{display:flex;gap:5px;margin-left:8px}.dots i{width:7px;height:7px;border-radius:50%;background:#d5d5d5}.dots i.on{background:#15181a;width:18px;border-radius:4px}
+.side .tip{font-size:13px;color:#6b7176;margin-top:10px}
+@media (max-width:900px){
+ .stage{display:block;padding:0}
+ .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .scr{border-radius:0}.island{display:none}
+ .side{position:static;padding:18px 16px 30px;background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- round 2: @plan ---------- */
+.fld.typed{display:flex;align-items:center;padding:0 12px;font-size:16px;color:var(--ink)}
+.fld.typed .mn{color:var(--blue)}.fld.typed .cur{width:2px;height:19px;background:var(--blue);margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mpop{position:absolute;left:10px;right:10px;bottom:84px;z-index:12;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);overflow:hidden;animation:up .22s ease both}
+.mpop .it{display:flex;gap:11px;align-items:center;padding:10px 14px;border-bottom:.5px solid #e3e3e8;font-size:15px}
+.mpop .it:last-child{border-bottom:0}
+.mpop .it small{display:block;color:var(--soft);font-size:12.5px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.av.s{width:26px;height:26px;font-size:11px}
+.newb{margin-left:auto;font-size:11px;font-weight:700;color:var(--wa-d);background:#e7f6ee;padding:2px 7px;border-radius:9px}
+.seg{display:flex;background:#e3e3e8;border-radius:9px;padding:2px;margin:0 16px 14px}
+.seg span{flex:1;text-align:center;padding:7px 0;font-size:14px;font-weight:600;border-radius:7px;color:#3c3c43}
+.seg span.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--ink)}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 16px 14px}
+.types span{background:#fff;border-radius:12px;padding:12px 4px 10px;text-align:center;font-size:13px;font-weight:600;border:1.8px solid transparent}
+.types span i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
+.types span.on{border-color:var(--wa);color:var(--wa-d)}
+.ck{width:22px;height:22px;border-radius:50%;border:1.8px solid #c7c7cc;flex:none;display:grid;place-items:center}
+.ck.on{background:var(--wa);border-color:var(--wa)}.ck.on:after{content:"";width:8px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.step{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f2f2f7;color:var(--blue);font-size:17px}
+.step em{font-style:normal;font-weight:700;min-width:14px;text-align:center}
+.ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;padding:8px 6px 4px;border-top:.5px solid #dde5e0}
+.ppl div{text-align:center;font-size:11px;color:var(--soft);position:relative}
+.ppl .av{margin:0 auto 3px;position:relative}
+.ppl .av.wait{background:#e3e8e5!important;color:#8a9691}
+.ppl .tick{position:absolute;right:-3px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:var(--wa);border:2px solid #fff;color:#fff;font-size:8px;display:grid;place-items:center}
+.ppl .mini{height:3px;border-radius:2px;background:#e3e8e5;margin:3px 8px 0;overflow:hidden}.ppl .mini i{display:block;height:100%;background:var(--wa)}
+.join{display:flex;gap:8px;align-items:center;padding:7px 6px;border-top:.5px solid #dde5e0;font-size:13px}
+.join .bt{margin-left:auto;display:flex;gap:6px}.join .bt span{font-weight:600;font-size:12.5px;padding:4px 10px;border-radius:12px;background:#f0f2f1;color:var(--soft)}.join .bt span.y{background:#e7f6ee;color:var(--wa-d)}
+.finding{display:flex;gap:8px;align-items:center;padding:8px 6px;border-top:.5px solid #dde5e0;font-size:13px;color:var(--wa-d);font-weight:600}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid #cfe9dc;border-top-color:var(--wa);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:5px;padding:6px 6px 2px;overflow:hidden}
+.chips span{font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:12px;background:#f0f2f1;color:var(--soft);white-space:nowrap}
+.chips span.on{background:#111b21;color:#fff}
+.ven{display:flex;gap:8px;padding:8px 6px;border-top:.5px solid #dde5e0}
+.ph{width:56px;height:56px;border-radius:8px;flex:none;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#2f9a57 0 8px,#36a862 8px 16px)}
+.ph:after{content:"";position:absolute;inset:8px;border:1.5px solid rgba(255,255,255,.75);border-radius:2px}
+.ph.b{background:repeating-linear-gradient(90deg,#3b8f5c 0 8px,#449c66 8px 16px)}.ph.c{background:repeating-linear-gradient(90deg,#4a9b4f 0 8px,#55a75a 8px 16px)}
+.ph .n{position:absolute;left:3px;top:3px;z-index:2;width:16px;height:16px;border-radius:50%;background:#111b21;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.ven .info{flex:1;min-width:0}.ven b{font-size:14px;display:block}
+.rec{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--wa);padding:1px 6px;border-radius:5px;margin-bottom:2px}
+.mets{display:flex;flex-wrap:wrap;gap:2px 9px;font-size:12px;color:#3b4a54;margin-top:2px}.mets .hi{color:#a35a00;font-weight:600}
+.sl{font-size:11.5px;color:var(--soft);margin-top:2px}
+.tal{display:flex;align-items:center;gap:6px;margin-top:4px}.tal .bb{flex:1;height:5px;border-radius:3px;background:#e3e8e5}.tal .bb i{display:block;height:100%;border-radius:3px;background:var(--wa)}.tal small{font-size:11.5px;color:var(--soft)}
+.ven .rad{margin-top:18px}
+.late{margin:3px 3px 4px;background:#fff8e1;border-radius:8px;padding:8px 9px;font-size:12.5px;color:#4a3a00}
+.late .bt{display:flex;gap:6px;margin-top:6px}.late .bt span{flex:1;text-align:center;font-weight:600;padding:6px 0;border-radius:8px;background:#fff;color:var(--blue)}
+.late .bt span.y{background:var(--wa);color:#fff}
+.upd{margin:3px 3px 4px;background:#e7f6ee;border-radius:8px;padding:7px 9px;font-size:12.5px;color:#1d4b33}
+.hero{height:150px;position:relative;background:repeating-linear-gradient(90deg,#2f9a57 0 22px,#36a862 22px 44px)}
+.hero:after{content:"";position:absolute;inset:22px 26px;border:2px solid rgba(255,255,255,.75);border-radius:3px}
+.hero .lbl{position:absolute;right:10px;bottom:24px;z-index:2;font-size:11px;color:#fff;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:8px}
+.pay .it{cursor:default}
+.handoff{position:absolute;inset:0;z-index:16;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:24px;animation:fade .2s ease both}
+.handoff .bx{background:#fff;border-radius:16px;padding:22px 18px 16px;text-align:center;width:100%;animation:up .25s ease both}
+.handoff .lg{width:56px;height:56px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;background:#f2f2f7;font-size:26px}
+.handoff b{font-size:17px;display:block;margin-bottom:6px}.handoff p{font-size:13.5px;color:var(--soft);margin:0 0 14px}
+.trk .it .st{font-size:12.5px;font-weight:600}.trk .ok{color:var(--wa-d)}.trk .wt{color:var(--soft)}
+.trk .cf{background:var(--wa);color:#fff;border-radius:12px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.paths{display:flex;gap:6px;margin:4px 0 14px}.paths a{flex:1;text-align:center;padding:9px 6px;border-radius:10px;border:1.5px solid #ddd;font-weight:600;font-size:14px;color:#3a3f43;text-decoration:none;background:#fff}
+.paths a[aria-current]{background:#15181a;color:#fff;border-color:#15181a}
+.notif.go{position:absolute}
+.dec.mine{border-left-color:#c8c8c8;background:#f4f4f4;color:#333}.dec.mine b{color:#6b7176}
+</style></head>
+<body>
+<div class="concept">Concept by Skanda Prabhakar. Not made by or for WhatsApp, Meta or Playo. Demo people, places and prices.</div>
+<div class="stage">
+ <div class="phone"><div class="scr" id="scr"></div><div class="island" aria-hidden="true"></div></div>
+ <aside class="side" aria-live="polite">
+  <div class="k2">Prototype · WhatsApp @plan</div>
+  <h1>Type @plan, and the group finds a place that works for everyone</h1>
+  <nav class="paths" id="paths" aria-label="Two ways to start"><a href="#people">Start with people</a><a href="#place">Start with a place</a></nav>
+  <div class="st" id="sn"></div>
+  <h2 id="stt"></h2>
+  <p id="sex"></p>
+  <div class="dec" id="sdec"><b></b><span></span></div>
+  <div class="ctr"><button id="prev">Back</button><button class="pri" id="next">Next</button><div class="dots" id="dots"></div></div>
+  <div class="tip">Tap the glowing thing on the phone, or use Next. Arrow keys work too.</div>
+ </aside>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- people & places (demo) ---------- */
+const P={S:{n:'You',c:'#1dab61',a:'Koramangala'},A:{n:'Arjun',c:'#e5534b',a:'Whitefield'},D:{n:'Dev',c:'#7b5cd6',a:'Jayanagar'},R:{n:'Rahul',c:'#0f8bd6',a:'Indiranagar'},
+ K:{n:'Kiran',c:'#d98b00',a:'BTM Layout'},N:{n:'Nikhil',c:'#0a8f8f',a:'HSR Layout'},V:{n:'Varun',c:'#8a6d3b',a:'Marathahalli'},M:{n:'Manoj',c:'#c2417a',a:'Hebbal'},
+ Z:{n:'Sid',c:'#5b6b7a',a:''}};
+const SQ=['S','A','D','R','K','N','V','M'];
+const col=k=>P[k].c, ini=k=>k==='S'?'Y':P[k].n[0];
+const av=(k,c='')=>`<span class="av ${c}" style="background:${col(k)}">${ini(k)}</span>`;
+/* trips in minutes from each person's area; Manoj shares late */
+const T=[
+ {id:1,name:'Turf 9, Domlur',price:240,km:7.5,ph:'',slots:['7:00','7:30'],t:{S:15,A:28,D:25,R:8,K:22,N:20,V:18},tm:30},
+ {id:2,name:'Kick Off Arena, HAL',price:200,km:8.9,ph:'b',slots:['7:30'],t:{S:18,A:20,D:35,R:10,K:28,N:25,V:12},tm:32},
+ {id:3,name:'GoalBox, Koramangala',price:260,km:9.6,ph:'c',slots:['6:30','7:00','8:00'],t:{S:5,A:52,D:15,R:18,K:10,N:8,V:40},tm:50}];
+const mx=v=>Math.max(...Object.values(v.t)), avg=v=>Math.round(Object.values(v.t).reduce((a,b)=>a+b,0)/7);
+const mxWho=v=>P[Object.keys(v.t).find(k=>v.t[k]===mx(v))].n;
+/* ---------- icons & chrome ---------- */
+const I={back:'<svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ vid:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 6-3v10l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ call:'<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ send:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1dab61"/><path d="M7 12h9m-4-4 4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const sb=()=>`<div class="sb"><span>9:41</span><span class="r">●●●● <span style="font-weight:600">5G</span> ▮▮▮</span></div>`;
+const nav=()=>`<div class="nav"><span class="bk">${I.back}<span style="margin-left:4px">12</span></span><span class="gav">⚽</span><div class="t"><b>Koramangala Ballers</b><small>15 members · Arjun, Dev, Kiran, Manoj, Nikhil, Rahul…</small></div><span class="ic">${I.vid}${I.call}</span></div>`;
+const bar=(typed)=>typed?`<div class="bar"><button class="plus" aria-label="Attach">+</button><div class="fld typed"><span class="mn">@plan</span><span class="cur"></span></div>${I.send}</div>`
+ :`<div class="bar"><button class="plus" aria-label="Attach">+</button><div class="fld"></div>${I.cam}${I.mic}</div>`;
+const m=(t,o={})=>`<div class="m ${o.o?'o':''} ${o.g?'gap':''} ${o.nw?'new':''}">${o.n?`<div class="n" style="color:${col(o.n)}">${P[o.n].n}</div>`:''}${t}<span class="tm">${o.t||''}${o.o?'<span class="tk">✓✓</span>':''}</span></div>`;
+const base=['<div class="day">Today</div>',
+ m('football this sunday? 🙌',{n:'R',t:'6:02 PM'}),
+ m('in',{n:'D',g:1,t:'6:03 PM'}),
+ m('in, but not koramangala again pls 😭 whitefield to there is 1 hour',{n:'A',g:1,t:'6:05 PM'}),
+ m('in in',{n:'N',g:1,t:'6:06 PM'}),
+ m('where tho',{n:'M',g:1,t:'6:11 PM'})].join('');
+const chat=(extra='',o={})=>sb()+nav()+`<div class="wall" id="wall">${base}${extra}</div>`+bar(o.typed);
+/* ---------- map: soft area circles meeting at the turf ---------- */
+const mapSVG=(o={})=>{const W=o.big?353:270,H=o.big?300:140,sx=W/270,sy=H/140;
+ const pos={1:[150,66],2:[205,58],3:[118,98]},fr={S:[112,96],A:[250,52],D:[74,120],R:[178,44],K:[92,124],N:[140,118],V:[232,92],M:[140,18]};
+ const X=p=>[p[0]*sx,p[1]*sy];const [tx,ty]=X(pos[1]);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map: each friend's neighbourhood as a soft circle, with lines meeting at Turf 9"><rect width="${W}" height="${H}" fill="#eef0ea"/>`;
+ s+=`<path d="M0 ${76*sy} Q ${120*sx} ${66*sy} ${W} ${36*sy}" stroke="#fff" stroke-width="10" fill="none"/><path d="M${60*sx} 0 L ${100*sx} ${H}" stroke="#fff" stroke-width="7" fill="none"/><path d="M${150*sx} 0 Q ${170*sx} ${76*sy} ${230*sx} ${H}" stroke="#fde9b5" stroke-width="8" fill="none"/>`;
+ s+=`<ellipse cx="${200*sx}" cy="${122*sy}" rx="${26*sx}" ry="${10*sy}" fill="#cfe0ee"/><rect x="${18*sx}" y="${16*sy}" width="${40*sx}" height="${24*sy}" rx="8" fill="#d6ead0"/>`;
+ const who=o.who||SQ.filter(k=>k!=='M');
+ for(const k of who){const [x,y]=X(fr[k]);s+=`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" stroke="${col(k)}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".55"/>`}
+ for(const k of who){const [x,y]=X(fr[k]),r=o.big?19:13;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col(k)}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="${col(k)}" opacity=".12"/><text x="${x}" y="${y+3.5}" font-size="${o.big?10.5:8.5}" text-anchor="middle" fill="${col(k)}" font-weight="700" font-family="-apple-system,Helvetica">${k==='S'?'You':P[k].n}</text>`}
+ for(const [id,p] of Object.entries(pos)){const [x,y]=X(p),sel=id==1,r=o.big?14:10;s+=`<circle cx="${x}" cy="${y}" r="${r+(sel?3:0)}" fill="${sel?'#111b21':'#1dab61'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.3}" font-size="${o.big?13:10.5}" text-anchor="middle" fill="#fff" font-weight="700" font-family="-apple-system,Helvetica">${id}</text>`}
+ return s+'</svg>'};
+/* ---------- the @plan card in its states ---------- */
+const head=(sub)=>`<div class="hd"><span class="ico">⚽</span><div><b>@plan · Football turf</b><small>${sub}</small></div></div>`;
+const pplGrid=(done,mins)=>`<div class="ppl">${SQ.map(k=>{const d=done.includes(k);return `<div><span class="av s ${d?'':'wait'}" style="background:${col(k)}">${ini(k)}${d?'<span class="tick">✓</span>':''}</span>${k==='S'?'You':P[k].n}<div class="mini"><i style="width:${d?100:(mins&&mins[k])||0}%"></i></div></div>`}).join('')}</div>`;
+const cWait=(o)=>`<div class="m o ${o.nw?'new':''}"><div class="card">${head('Sun 14 Dec, around 7 AM · by Sat 10 PM')}
+<div class="row" style="display:block"><span class="k" style="width:auto">${o.done.length} of 8 shared where they’re starting from · finds places at 7</span><div class="prog"><i style="width:${Math.min(o.done.length/7,1)*100}%"></i></div></div>
+${pplGrid(o.done,o.mins)}
+${o.join?`<div class="join">${av('Z','s')}<span><b>Sid</b> asked to join</span><span class="bt"><span>Not now</span><span class="y">Approve</span></span></div>`:''}
+${o.finding?`<div class="finding"><span class="spin"></span>7 of 8 are in. Finding places that work for everyone…</div>`:''}
+${o.btn?`<button class="cbtn ${o.go?'go':''}" ${o.go?'data-next':''}>${o.btn}</button>`:''}</div><span class="tm">6:14 PM<span class="tk">✓✓</span></span></div>`;
+const venRow=(v,o={})=>`<div class="ven"><span class="ph ${v.ph}"><span class="n">${v.id}</span></span><div class="info">${v.id===1?'<span class="rec">RECOMMENDED</span>':''}<b>${v.name}</b>
+<div class="mets"><span class="${v.id===3?'hi':''}">⏱ up to ${mx(v)} min${v.id===3?` (${mxWho(v)})`:''}</span><span>📍 ${v.km} km avg</span><span>₹${v.price} each</span></div>
+<div class="sl">Free near 7 AM: ${v.slots.join(' · ')}</div>
+${o.votes!=null?`<div class="tal"><span class="bb"><i style="width:${o.votes/8*100}%"></i></span><small>${o.votes}</small></div>`:''}</div><span class="rad ${o.on?'on':''}"></span></div>`;
+const cFound=(o={})=>`<div class="m o ${o.nw?'new':''}"><div class="card">${head(o.sub||'Sun 14 Dec, around 7 AM · 7 of 8 shared')}
+<div class="minimap">${mapSVG()}</div>
+<div class="chips"><span class="on">Best overall</span><span>Travel time</span><span>Distance</span><span>Price</span></div>
+${T.map((v,i)=>venRow(v,{on:o.my===v.id,votes:o.votes?o.votes[i]:null})).join('')}
+${o.late?`<div class="late"><b>Only you see this:</b> Manoj shared late, from Hebbal. Update the places with Manoj in?<div class="bt"><span>Keep as is</span><span class="y go" data-next>Update</span></div></div>`:''}
+${o.upd?`<div class="upd">✓ Updated with Manoj (30 min to Turf 9). Turf 9 is still recommended.</div>`:''}
+<button class="cbtn ${o.go?'go':''}" ${o.go?'data-next':''}>${o.btn||'Tap a place to see everyone’s trip'}</button></div><span class="tm">${o.tm||'8:40 PM'}<span class="tk">✓✓</span></span></div>`;
+const cBooked=(paid,o={})=>`<div class="m o ${o.nw?'new':''}"><div class="card"><div class="hd"><span class="ico">✅</span><div><b>Booked · Turf 9, Domlur</b><small>Sun 14 Dec, 7–8 AM · booked on Playo</small></div></div>
+<div class="row"><span class="k">Ref</span>PL-58213 · ₹1,920 paid by you<span style="margin-left:auto;color:var(--blue);font-size:13px">Directions</span></div>
+<div class="row" style="display:block"><span class="k" style="width:auto">Paying you back · ₹240 each</span><div class="prog"><i style="width:${paid/7*100}%"></i></div><small style="color:var(--soft);font-size:12px">${paid} of 7 confirmed</small></div>
+<button class="cbtn ${o.go?'go':''}" ${o.go?'data-next':''}>Who’s paid</button></div><span class="tm">9:12 PM<span class="tk">✓✓</span></span></div>`;
+/* ---------- sheets ---------- */
+const sheet=(title,body,o={})=>`<div class="dim"><div class="sheet"><div class="grab"></div><div class="shd"><button class="x">Cancel</button><b>${title}</b>${o.right||'<span style="width:44px"></span>'}</div>${body}</div></div>`;
+const mentionPop=()=>`<div class="mpop"><div class="it go" data-next style="cursor:pointer"><span class="av" style="background:#e7f6ee;color:var(--wa-d);font-size:16px">🗺️</span><span><b>@plan</b><small>Find a place that works for everyone</small></span><span class="newb">NEW</span></div>
+${['A','D','K'].map(k=>`<div class="it">${av(k)}<span>${P[k].n}</span></div>`).join('')}</div>`;
+const startSeg=(p)=>`<div class="gl">Start with</div><div class="seg"><span class="${p==='people'?'on':''}">👥 People</span><span class="${p==='place'?'on':''}">📍 Place</span></div>`;
+const squadSheet=()=>sheet('@plan',startSeg('people')+`<div class="gl">Saved in this group</div><div class="grp">
+<div class="it go" data-next style="cursor:pointer"><span class="choice"><span class="cic" style="background:#e7f6ee">⚽</span><span>Sunday football · 8<small>You, Arjun, Dev, Rahul, Kiran, Nikhil, Varun, Manoj · used 3 times</small></span></span><span style="color:#c7c7cc">›</span></div>
+<div class="it"><span class="choice"><span class="cic" style="background:#fff3dc">🏸</span><span>Badminton · 4<small>You, Rahul, Kiran, Sid</small></span></span><span style="color:#c7c7cc">›</span></div></div>
+<div class="grp"><div class="it"><span class="choice"><span class="cic" style="background:#e8f1fb">＠</span><span>Tag people<small>Pick who’s in this time</small></span></span><span style="color:#c7c7cc">›</span></div></div>
+<div class="gn" style="margin-top:0">Only the people you pick are asked. Everyone else in the group can see the plan and ask to join.</div>`);
+const types=(on)=>`<div class="types">${[['⚽','Football turf'],['🏏','Cricket nets'],['☕','Meeting'],['🍨','Dessert'],['🏨','Hotel'],['➕','Something else']].map(([e,l])=>`<span class="${l===on?'on':''} ${!on&&l==='Football turf'?'go':''}" ${!on&&l==='Football turf'?'data-next style="cursor:pointer"':''}><i>${e}</i>${l}</span>`).join('')}</div>`;
+const typeSheet=(p)=>sheet('@plan',(p==='place'?startSeg('place'):`<div class="gl">Who</div><div class="grp"><div class="it"><span class="choice"><span class="cic" style="background:#e7f6ee">⚽</span><span>Sunday football · 8</span></span><span class="v">Change</span></div></div>`)+`<div class="gl">What kind of place?</div>`+types(null)+`<div class="gn" style="margin-top:0">Pick the kind of place now. The actual places come later, once everyone has shared where they’re starting from.</div>`);
+const tagSheet=()=>sheet('@plan · Who’s in?',`<div class="gl">What</div><div class="grp"><div class="it"><span class="choice"><span class="cic" style="background:#e7f6ee">⚽</span><span>Football turf</span></span><span class="v">Change</span></div></div>
+<div class="gl">Tag people · 8 of 15</div><div class="grp">${['S','A','D','R','K','N','V','M','Z'].map(k=>`<div class="it"><span class="choice">${av(k,'s')}<span>${k==='S'?'You':P[k].n}</span></span><span class="ck ${k==='Z'?'':'on'}"></span></div>`).join('')}</div>
+<div class="grp"><div class="it"><span>Save as a squad in this group<small>“Sunday football · 8”</small></span><span style="width:46px;height:28px;border-radius:14px;background:var(--wa);position:relative"><span style="position:absolute;right:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff"></span></span></div></div>`,{right:'<button class="sv go" data-next>Next</button>'});
+const detSheet=()=>sheet('@plan · Football turf',`<div class="gl">Who</div><div class="grp"><div class="it"><span>Sunday football</span><span class="v">8 people</span></div></div>
+<div class="gl">When</div><div class="grp"><div class="it"><span>Day and time</span><span class="v">Sun 14 Dec, around 7 AM</span></div></div>
+<div class="gn">Needed to check which places have a free slot and what they cost.</div>
+<div class="gl">Finding places</div><div class="grp">
+<div class="it"><span>Find places when<small>No need to wait for everyone</small></span><span class="step"><b>−</b><em>7</em><b>+</b><span style="color:var(--soft)">of 8</span></span></div>
+<div class="it"><span>Deadline<small>Then it goes with whoever has shared</small></span><span class="v">Sat 13 Dec, 10 PM</span></div>
+<div class="it"><span>If someone shares late</span><span class="v">Ask me</span></div></div>
+<div class="gn">Friends see each other’s neighbourhood as a soft circle on the map, never the exact spot.</div>`,{right:'<button class="sv go" data-next>Send</button>'});
+const fromSheet=()=>sheet('Where will you start from?',`<div class="gn" style="margin:0 0 10px;padding-top:0">Football turf · Sun 14 Dec, around 7 AM</div><div class="grp">
+<div class="it go" data-next style="cursor:pointer"><span class="choice"><span class="cic" style="background:#e7f6ee">📍</span><span>Current location<small>Koramangala, right now</small></span></span><span style="color:#c7c7cc">›</span></div>
+<div class="it"><span class="choice"><span class="cic" style="background:#fff3dc">🏠</span><span>Saved: Home<small>Koramangala 4th Block</small></span></span><span style="color:#c7c7cc">›</span></div>
+<div class="it"><span class="choice"><span class="cic" style="background:#e8f1fb">🔎</span><span>Type a place<small>Leaving from work, college or a friend’s place</small></span></span><span style="color:#c7c7cc">›</span></div></div>
+<div class="gn" style="margin-top:0">The group sees your neighbourhood as a soft circle, never your exact spot, and never how you shared it.</div>`);
+const detail=()=>{const v=T[0];return `<div class="full">${sb()}<div class="top"><button>‹ Chat</button><button>1 of 3</button></div>
+<div style="padding-top:50px"><div class="hero"><span class="lbl">Venue photo</span></div></div>
+<div class="dsheet" style="margin-top:-12px;flex:1;overflow:auto"><div class="grab"></div><span class="rec">RECOMMENDED</span>
+<h3>Turf 9, Domlur</h3><div class="sub">5-a-side · ₹1,920 an hour · ₹240 each for 8 · on Playo</div>
+<div class="slots" style="padding:2px 0 10px"><span class="off">6:30</span><span class="on">7:00</span><span>7:30</span><span class="off">8:00</span></div>
+<div class="trips">${Object.entries(v.t).map(([k,t])=>`<span class="who"><span style="background:${col(k)}">${ini(k)}</span>${k==='S'?'You':P[k].n} · ${P[k].a}</span><span class="mins ${t===mx(v)?'longest':''}">${t} min</span><span class="fare"></span>`).join('')}</div>
+<div class="whyb"><b>Why it’s recommended:</b> nobody travels more than 28 min, it’s ₹20 cheaper than GoalBox, and 7 AM is free. GoalBox is 5 min from you but 52 min for Arjun.</div>
+<button class="big go" data-next style="margin:12px 0 0;width:100%">Pick Turf 9</button></div></div>`};
+const paySheet=()=>sheet('Go with Turf 9',`<div class="biz"><span class="lg" style="background:#2f9a57">T9</span><div><b>Turf 9, Domlur</b><small>Sun 14 Dec · 7–8 AM · ₹1,920 for 8</small></div></div>
+<div class="gl">How do you want to pay?</div><div class="grp pay">
+<div class="it"><span class="choice"><span class="rad on"></span><span>I pay first<small>Book on Playo, then everyone pays you back ₹240</small></span></span></div>
+<div class="it"><span class="choice"><span class="rad"></span><span>Everyone pays first<small>You book once all 7 have paid you</small></span></span></div></div>
+<div class="gl">Who’s paid</div><div class="grp">
+<div class="it"><span>Show the group</span><span class="v">Names ›</span></div>
+<div class="it"><span>Tracked by<small>Busy? Hand it to someone in the group</small></span><span class="v">You ›</span></div></div>
+<button class="big go" data-next>Continue on Playo</button>`);
+const handoff=()=>`<div class="handoff"><div class="bx"><div class="lg">↗︎</div><b>Continue on Playo</b><p>Book Turf 9 for Sun 7–8 AM on Playo. When it’s booked, Playo sends the confirmation back to this chat.</p><button class="big go" data-next style="margin:0;width:100%">Open Playo</button><button class="big ghost" style="margin:8px 0 0;width:100%">Cancel</button></div></div>`;
+const notif=()=>`<div class="notif go" data-next style="cursor:pointer"><div class="nh"><b>WHATSAPP</b><span>now</span></div><b>Koramangala Ballers</b><br>Kiran says they paid you ₹240. Tap to confirm.</div>`;
+const trkSheet=()=>{const st={A:'ok',D:'ok',R:'ok',K:'cf',N:'wt',V:'wt',M:'wt'};return sheet('Who’s paid · ₹240 each',`<div class="grp trk">${Object.entries(st).map(([k,s])=>`<div class="it"><span class="choice">${av(k,'s')}<span>${P[k].n}</span></span>${s==='ok'?'<span class="st ok">✓ Confirmed</span>':s==='cf'?'<span style="display:flex;gap:8px;align-items:center"><span class="st wt">Says paid</span><span class="cf go" data-next style="cursor:pointer">Confirm</span></span>':'<span class="st wt">Waiting</span>'}</div>`).join('')}</div>
+<div class="gn" style="margin-top:0">Check your UPI app before you confirm. The group sees names; you can switch to just the count.</div>
+<div class="grp"><div class="it"><span>Hand tracking to someone else</span><span class="v">›</span></div></div>`)};
+/* ---------- steps ---------- */
+const me=(t)=>({who:'you',d:t}), sg=(t)=>({who:'mine',d:t});
+const START={
+ people:[
+  {t:'Pick who’s in: a saved squad, or tag people',x:'@plan opens with two ways to start. Here you start with <b>people</b>. This group has used it before, so “Sunday football · 8” is saved. One tap instead of tagging 8 names again. “Tag people” is there for a one-off plan.',
+   ...me('Start with people or a place, then pick the other. Saved squads save re-tagging the same 8 every week.'),r:()=>chat('',{typed:1})+squadSheet()},
+  {t:'Then the kind of place',x:'Turf, cricket nets, a meeting spot, dessert, a hotel. This is the <b>kind</b> of place, not a specific one. The actual turfs come later, once WhatsApp knows where everyone is starting from.',
+   ...me('Choose the kind of place first. Specific places are found later, for the whole group.'),r:()=>chat('',{typed:1})+typeSheet('people')}],
+ place:[
+  {t:'Or start with the kind of place',x:'The other way in: you know what you want to do (football, dessert, a meeting) but not yet who’s coming. Pick the kind of place first.',
+   ...me('Two ways to start, because some plans start with “who” and some with “what”.'),r:()=>chat('',{typed:1})+typeSheet('place')},
+  {t:'Then tag who’s in',x:'Tag the people you want: 8 of the 15 in the group. Save them as a squad and next time it’s one tap. Sid isn’t tagged, but can still see the plan and ask to join.',
+   ...me('Tagging decides who is asked. Anyone untagged can ask to join.'),r:()=>chat('',{typed:1})+tagSheet()}]};
+function steps(path){return [
+ {t:'Type @plan, like tagging a person',x:'The group is “in”, Arjun is tired of travelling an hour, and Manoj asks “where tho”. Instead of 40 messages, you type <b>@plan</b>. It shows up where @mentions already do.',
+  ...me('Start @plan the way you tag someone, not from a menu or a suggestion that pops up. Anyone in the group can use it.'),r:()=>chat('',{typed:1})+mentionPop()},
+ ...START[path],
+ {t:'When, how many, and by when',x:'A rough day and time, so places can be checked for free slots and prices. Then the rules for waiting: find places once <b>7 of 8</b> have shared, or at the <b>Saturday 10 PM deadline</b> with whoever has. If someone shares late, you decide.',
+  who:'you',d:'The sender sets the minimum and a deadline, so one person can’t hold everyone up. Late answers: the sender decides. (Asking for the time here was my suggestion.)',r:()=>chat('',{typed:1})+detSheet()},
+ {t:'The plan lands in the chat, with a bar for each person',x:'Everyone sees the card. Each tagged person has their own little bar, so you can see who has shared and who hasn’t. 3 of 8 so far.',
+  ...me('A bar for each person: waiting is visible, and nobody needs to be chased by name in the chat.'),r:()=>chat(cWait({nw:1,done:['S','R','N'],mins:{D:40,K:15},btn:'Share where I’m starting from'})+m('sharing now',{n:'D',t:'6:16 PM',nw:1}))},
+ {t:'Each friend picks where they’ll start from',x:'Everyone tagged gets the same question, you included. Current location, a saved place, or type one: where you are on Friday isn’t always where you leave from on Sunday. Nobody sees the exact spot, or how you shared it.',
+  ...me('Three ways to share: current, saved or typed. Only the neighbourhood is shown; how you shared stays private.'),r:()=>chat(cWait({done:['S','R','N'],mins:{D:40,K:15},btn:'Share where I’m starting from',go:1}))+fromSheet()},
+ {t:'7 of 8 are in: no waiting for Manoj',x:'Seven have shared, which was the minimum, so WhatsApp starts finding places. Manoj hasn’t answered, and nobody waits for him. Sid, who wasn’t tagged, asked to join; you approve.',
+  ...me('The minimum means one slow reply doesn’t block the group. Untagged people can ask to join.'),r:()=>chat(cWait({done:['S','A','D','R','K','N','V'],mins:{M:0},join:1,finding:1,btn:'See places',go:1})+m('done 👍',{n:'V',t:'8:38 PM',nw:1}))},
+ {t:'Places that work for everyone',x:'Everyone’s neighbourhood is a soft circle, with lines meeting at the turfs. Each place shows the same three things: the <b>longest trip</b>, the <b>average distance</b> and the <b>price</b>, plus free slots near 7 AM. One is recommended; you can re-sort by any of them.',
+  who:'you',d:'Balance travel time, distance and price, and show all three. The card layout (chips to re-sort, numbers on every place) is my suggestion, to confirm.',
+  r:()=>chat(cFound({nw:1,go:1,btn:'See Turf 9'}))},
+ {t:'Why this one is recommended',x:'Tap a place: a photo, the price, the free slots, and every friend’s trip time from their neighbourhood. One line says why it’s recommended, including what the closest-to-you option would cost Arjun.',
+  ...me('Each place shows a photo, price, free slots and travel time. The recommendation says why.'),r:()=>chat(cFound({}))+detail()},
+ {t:'Everyone picks a place. Manoj shares late',x:'Each person taps the place they want, right on the card: 6 for Turf 9. Then Manoj shares, after the places were found. Only you, the sender, are asked: keep the result, or update it with Manoj in?',
+  ...me('Everyone picks; the sender decides. When someone shares late, the sender chooses whether to update.'),r:()=>chat(cFound({my:1,votes:[6,1,0],late:1,sub:'6 of 7 picked Turf 9',tm:'8:55 PM'}))},
+ {t:'Updated, and still Turf 9. Go with it',x:'With Manoj in, Turf 9 is still recommended: his trip is 30 minutes. Most picked it, so you go with it.',
+  ...me('The sender makes the final call, usually with what most picked.'),r:()=>chat(cFound({my:1,votes:[7,1,0],upd:1,sub:'7 of 8 picked Turf 9',btn:'Go with Turf 9',go:1,tm:'8:58 PM'}))},
+ {t:'Choose how to pay',x:'Pay first and get paid back, or have everyone pay first. You also choose whether the group sees names or just a count, and you can hand the tracking to someone else if you’re busy.',
+  ...me('Two ways to pay. Names or a count is the sender’s choice. Tracking can be handed to someone else.'),r:()=>chat(cFound({my:1,votes:[7,1,0],upd:1,sub:'7 of 8 picked Turf 9',btn:'Go with Turf 9',tm:'8:58 PM'}))+paySheet()},
+ {t:'Book on Playo',x:'Turf slots and prices live on Playo, so booking happens there. WhatsApp says what will happen: book, and the confirmation comes back to the chat.',
+  ...me('Send people to Playo to book, rather than rebuilding booking inside WhatsApp.'),r:()=>chat(cFound({my:1,votes:[7,1,0],upd:1,sub:'7 of 8 picked Turf 9',btn:'Go with Turf 9',tm:'8:58 PM'}))+handoff()},
+ {t:'Booked. The card comes back to the chat',x:'Playo sends the booking back and the plan card turns into it: place, time, reference and who has paid you back. Kiran taps “I paid”, and you get a notification to confirm.',
+  who:'you',d:'Playo sends the confirmation back, so the card updates by itself. (How it looks is still being worked out.) Friends tap “I paid”; the sender confirms.',
+  r:()=>chat(cBooked(3,{nw:1})+m('sent 240',{n:'K',t:'9:20 PM',nw:1}))+notif()},
+ {t:'Confirm who has paid',x:'You check your UPI app, then confirm Kiran. Three are confirmed, three are still waiting. If you’re busy, hand the list to someone else in the group.',
+  ...me('“I paid” then “Confirm”: friends say it, the sender checks. Nobody is marked paid by mistake.'),r:()=>chat(cBooked(3))+trkSheet()},
+ {t:'From “where tho” to booked, in one card',x:'The plan card has gone from “who’s in” to “where” to “booked” to “paid back”. The chat carries on around it.',
+  ...me('One card that updates in place, so the chat isn’t buried under plan messages.'),r:()=>chat(cBooked(4)+m('confirmed, thanks kiran',{o:1,t:'9:24 PM',nw:1})+m('7 sharp. no excuses manoj 😂',{n:'A',g:1,t:'9:25 PM',nw:1}))}
+]}
+let path='people',S=steps(path),i=0;
+function render(){const s=S[i];$('#scr').innerHTML=s.r();$('#sn').textContent=`Step ${i+1} of ${S.length}`;$('#stt').textContent=s.t;$('#sex').innerHTML=s.x;
+ const dc=$('#sdec');dc.className='dec'+(s.who==='mine'?' mine':'');dc.querySelector('b').textContent=s.who==='mine'?'Suggestion · to confirm':'Decision · round 2';dc.querySelector('span').textContent=s.d;
+ document.querySelectorAll('#paths a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+path));
+ $('#dots').innerHTML=S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');$('#prev').disabled=i===0;$('#next').textContent=i===S.length-1?'Start again':'Next';
+ const w=document.getElementById('wall');if(w)w.scrollTop=w.scrollHeight}
+function go(n){i=(n+S.length)%S.length;render()}
+function fromHash(){const h=location.hash.slice(1);const p=h==='place'?'place':'people';if(p!==path||!S){path=p;S=steps(path);i=0}render()}
+$('#next').onclick=()=>go(i+1);$('#prev').onclick=()=>go(i-1);
+document.addEventListener('click',e=>{if(e.target.closest('[data-next]'))go(i+1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(Math.min(i+1,S.length-1));if(e.key==='ArrowLeft')go(Math.max(i-1,0))});
+addEventListener('hashchange',fromHash);fromHash();
+</script>
+</body></html>
