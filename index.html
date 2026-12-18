@@ -269,6 +269,7 @@ html{scroll-behavior:smooth}
 .proj .go .btn::before{content:"";position:absolute;left:-12%;width:124%;height:260%;top:100%;border-radius:50%;background:#111b21;z-index:-1;transition:transform .42s cubic-bezier(.45,0,.2,1);pointer-events:none}
 @media(hover:hover){.proj .go .btn:hover{color:#fff}.proj .go .btn:hover::before{transform:translateY(-67.5%)}}
 .proj .go .btn:focus-visible{color:#fff}.proj .go .btn:focus-visible::before{transform:translateY(-67.5%)}
+.proj .go .btn>span{font-weight:inherit;display:inline}
 </style>
 </head>
 <body>
@@ -301,7 +302,7 @@ const ph=s=>String(s).replace(/\[(X|N|X%|X min|N\/5|N)\]/g,'<span class="ph">[$1
 // project cards
 document.getElementById('workList').innerHTML=O.map(k=>{const p=S[k];return `<article class="card proj" data-brand="${p.brand}" id="p-${k}"><div class="ribbon">Concept by Skanda</div>
  <div class="txt">${p.sub?`<div class="ttl"><h3>${p.name.replace('@where','<b>@where</b>')}</h3><p class="sub">${p.title}.</p></div>`:`<h3>${p.name.replace('@where','<b>@where</b>')}: ${p.title.charAt(0).toLowerCase()+p.title.slice(1)}</h3>`}
-  <div><div class="go"><a class="btn btn-primary" href="${p.work}">Read the case study</a><a class="btn btn-ghost" href="${p.proto}">Try ${p.name.includes('@where')?'<b>@where</b>':p.name}</a><a class="btn btn-ghost" href="work/${k}-deck.html">Skim the highlights</a></div>
+  <div><div class="go"><a class="btn btn-primary" href="${p.work}">Read the case study</a><a class="btn btn-ghost" href="${p.proto}"><span>Try ${p.name.includes('@where')?'<b>@where</b>':p.name}</span></a><a class="btn btn-ghost" href="work/${k}-deck.html">Skim the highlights</a></div>
   <div class="scan"><div class="q" data-qr="${p.proto}" data-qr-light="transparent"></div><p>Scan to try ${p.name.includes('@where')?'<b>@where</b>':p.name}<br>on your phone</p></div></div></div>
  <div class="vis"><div class="pdev"><div class="bez"><div class="clip"><iframe src="${p.proto}?demo=1" title="${p.name}: prototype playing by itself" loading="lazy" tabindex="-1"></iframe><a class="tryov" href="${p.proto}" aria-label="Try ${p.name}"><span>Try <b>@where</b> ↗</span></a></div></div></div></div></article>`}).join('');
 function fitCards(){document.querySelectorAll('.pdev .clip').forEach(c=>{const f=c.querySelector('iframe');const big=/proto\/where\//.test(f.getAttribute('src')||''),FW=big?440:390,FH=big?956:844;const w=Math.min(270,c.closest('.vis').clientWidth-48);const sc=w/FW;f.style.width=FW+'px';f.style.height=FH+'px';f.style.transform=`scale(${sc})`;f.style.borderRadius=(42/sc)+'px';c.style.width=FW*sc+'px';c.style.height=Math.round(FH*sc)+'px'})}
