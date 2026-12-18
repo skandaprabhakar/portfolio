@@ -128,7 +128,12 @@ html:active-view-transition-type(back)::view-transition-new(root){animation-name
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html{scroll-behavior:auto}}
 </style><script>addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const a=window.navigation&&navigation.activation;if(/(\/index\.html|\/)$/.test(location.pathname)||(a&&a.navigationType==='traverse'))e.viewTransition.types.add('back')})</script>
-</head><body>
+<style>
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .3s ease}
+.btn::before{content:"";position:absolute;left:-12%;width:124%;height:260%;top:100%;border-radius:50%;background:#111b21;z-index:-1;transition:transform .42s cubic-bezier(.45,0,.2,1);pointer-events:none}
+@media(hover:hover){.btn:hover{color:#fff}.btn:hover::before{transform:translateY(-67.5%)}.btn.o:hover,.btn.p:hover{background:revert-layer}.btn.p:hover{background:var(--g)}.btn.o:hover{background:transparent}}
+.btn:focus-visible{color:#fff}.btn:focus-visible::before{transform:translateY(-67.5%)}
+</style></head><body>
 
 
 <nav class="nav"><div class="wrap">
