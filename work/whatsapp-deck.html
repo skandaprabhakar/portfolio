@@ -87,12 +87,13 @@ h1{font-size:clamp(28px,2.6vw,48px)!important}
 .deck .rib{width:17cqw;height:2.4cqw;font-size:1.05cqw;top:3.3cqw;left:-4.2cqw}
 @media(max-width:700px){.deck .sl h2,.deck .sl.noimg h2{font-size:26px!important}.deck .sl p{font-size:14px!important}.deck .sl .k{font-size:11px!important}.deck .rib{width:200px;height:28px;font-size:12px;top:40px;left:-52px}}
 </style><style>
-.lph{position:absolute;top:7%;left:50%;height:86%;transform:translateX(-50%);aspect-ratio:440/956;border:clamp(4px,.45cqw,7px) solid #111b21;border-radius:clamp(26px,3cqw,46px);background:#111b21;box-shadow:0 14px 34px rgba(0,0,0,.25);overflow:hidden}
-.lclip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
+.lph{position:absolute;top:7%;left:50%;height:86%;transform:translateX(-50%);box-sizing:border-box}.lph .lclip{height:100%}
+.lph{background:#111b21;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.lclip{position:relative;aspect-ratio:440/956;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
 .lclip iframe{position:absolute;left:0;top:0;width:440px;height:956px;border:0;transform-origin:0 0;pointer-events:none}
 .tryov{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(37,211,102,0);transition:background .3s;text-decoration:none}
-.tryov span{font:600 clamp(13px,1.2cqw,17px)/1 Inter,sans-serif;color:#fff;background:#1daa61;border-radius:999px;padding:.9em 1.4em;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.tryov span{font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:#fff;background:#1daa61;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .tryov:hover{background:rgba(37,211,102,.28)}.tryov:hover span{opacity:1;transform:none}
 @media(hover:none){.tryov span{opacity:1;transform:none;align-self:end;margin-bottom:14px}}
 </style>
-<script>(()=>{const fit=()=>document.querySelectorAll('.lclip').forEach(c=>{const f=c.querySelector('iframe');f.style.transform='scale('+(c.clientHeight/956)+')'});addEventListener('resize',fit);addEventListener('load',fit);new ResizeObserver(fit).observe(document.getElementById('deck'));fit()})()</script></body></html>
+<script>(()=>{const fit=()=>document.querySelectorAll('.lclip').forEach(c=>{const w=c.clientWidth;if(!w)return;const f=c.querySelector('iframe');f.style.transform='scale('+(w/440)+')';const r=w*0.1555;c.style.borderRadius=r+'px';c.parentElement.style.borderRadius=(r+6)+'px'});addEventListener('resize',fit);addEventListener('load',fit);new ResizeObserver(fit).observe(document.body);fit()})()</script></body></html>
