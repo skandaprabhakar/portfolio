@@ -265,6 +265,10 @@ html{scroll-behavior:smooth}
 @media(hover:none){.tryov span{opacity:1;transform:none;font-size:14px;padding:10px 16px;align-self:end;margin-bottom:18px}}
 .proj .pdev .clip::after{content:"";position:absolute;inset:-1px;border-radius:43px;box-shadow:0 0 0 40px #111b21;pointer-events:none;z-index:7}
 .proj .pdev .clip{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
+.proj .go .btn{position:relative;overflow:hidden;isolation:isolate;transition:color .3s ease}
+.proj .go .btn::before{content:"";position:absolute;left:-12%;width:124%;height:260%;top:100%;border-radius:50%;background:#111b21;z-index:-1;transition:transform .42s cubic-bezier(.45,0,.2,1);pointer-events:none}
+@media(hover:hover){.proj .go .btn:hover{color:#fff}.proj .go .btn:hover::before{transform:translateY(-67.5%)}}
+.proj .go .btn:focus-visible{color:#fff}.proj .go .btn:focus-visible::before{transform:translateY(-67.5%)}
 </style>
 </head>
 <body>
@@ -308,14 +312,6 @@ fitCards();addEventListener('resize',fitCards);
 document.querySelectorAll('[data-qr]').forEach(el=>drawQR(el,el.dataset.qr));
 // card buttons: dark dome rises, label cross-fades; on leave the dome exits upward (Skanda's download-button recording, 15 Dec).
 // CSS transitions (not stacked animations) so a quick in/out reverses from wherever it is and can't get stuck half-rolled.
-(()=>{document.querySelectorAll('.proj .go .btn').forEach(b=>{const t=b.innerHTML;b.innerHTML=`<span class="dome" aria-hidden="true"></span><span class="rl"><span class="tr"><i>${t}</i><i aria-hidden="true">${t}</i></span></span>`;
- const into=()=>{clearTimeout(b._lv);if(b.classList.contains('lv')){b.classList.remove('lv');b.classList.add('rs');void b.offsetWidth;b.classList.remove('rs')}b.classList.add('hov')};
- const out=()=>{if(!b.classList.contains('hov'))return;b.classList.remove('hov');b.classList.add('lv');clearTimeout(b._lv);b._lv=setTimeout(()=>{b.classList.add('rs');b.classList.remove('lv');void b.offsetWidth;b.classList.remove('rs')},400)};
- b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')into()});b.addEventListener('pointerleave',out);
- b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')into()});b.addEventListener('pointercancel',out);
- b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))into()});b.addEventListener('blur',out);
- addEventListener('pageshow',()=>{b.classList.remove('hov','rs','lv')})})})();
-
 window.introStop=()=>{}; // kept so the build-log snapshot script still runs
 })();
 </script>
