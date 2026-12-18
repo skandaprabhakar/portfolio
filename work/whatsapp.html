@@ -187,19 +187,11 @@ html{scroll-behavior:smooth}
  </div></div>
 </section>
 
-<!-- 3 JOURNEY -->
-<section class="sec cream" id="s5">
- <div class="wrap"><div class="in">
-  <div class="carhead"><h2 style="margin:0">Planning Sunday football, step by step</h2><div class="arrows"><button aria-label="Back" data-d="-1">‹</button><button aria-label="Next" data-d="1">›</button></div></div>
- </div>
- <div class="in"><div class="car" id="car"></div></div></div>
-</section>
-
 <!-- 4 DECISIONS -->
 <section class="sec mint" id="s6">
  <div class="wrap"><div class="in">
   <h2>The decisions behind it</h2>
-  <p>Six of the calls that shaped <b>@where</b>. Each one had a simpler or more obvious option that I turned down.</p>
+  <p>Five of the calls that shaped <b>@where</b>. Each one had a simpler or more obvious option that I turned down.</p>
   <div class="rows" id="rows"></div>
  </div></div>
 </section>
@@ -261,18 +253,6 @@ html{scroll-behavior:smooth}
 </section>
 
 <script>
-const S=[['Start it','Type @where in the group, or tap Where in the + tray next to Poll and Event.'],
-['Say what it’s for','Search or tap a chip: football turf, dinner, coffee. A name is optional; it fills itself in, like “Football on Sunday”.'],
-['Choose who’s in','The whole group or a few people. Invite someone outside the group in a private chat.'],
-['Set when it closes','Required before Send: after the arrive-by time, after the place is picked, or on a set date. That’s when locations are deleted.'],
-['Share a starting point','Home, College, where you are now, or a pin on the map. One point, never live tracking. Or decline.'],
-['Watch it fill up','The card shows “4 out of 7 locations shared” with faces, like a poll. Places update as more people share.'],
-['See the fairest places','Ranked by the smallest gap between everyone’s trip times or distances. Each place shows every trip on a timeline.'],
-['Give priority','The starter can put someone first, like a friend coming from furthest away, and everyone sees who got priority.'],
-['Pick, and leave on time','The starter picks. The card shows “Leave by 6:25 AM · 34 min” for each person.'],
-['It closes itself','At the close time the @where shuts and every shared location is deleted.']];
-document.getElementById('car').innerHTML=S.map(([t,c],i)=>`<article class="tile"><div class="top" style="height:150px"><span style="font:400 64px/1 var(--fd);color:var(--ink)">${String(i+1).padStart(2,'0')}</span></div><div class="bot"><b>${t}</b>${c}</div></article>`).join('');
-document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{const c=document.getElementById('car');c.scrollBy({left:+b.dataset.d*c.firstElementChild.offsetWidth*1.05,behavior:'smooth'})});
 const C=[
 ['Share a starting point, not a live location',
  'Live location shows exactly where you are, all the time, to everyone. Friends won’t switch that on just to choose a café.',
@@ -293,11 +273,7 @@ const C=[
 ['After the pick, changes need the starter’s OK',
  'Once a place is picked, a late joiner or someone changing their starting point could quietly make it unfair. Before the pick, the same change is harmless: the ranking just updates.',
  'Let anything change at any time · lock everything after the pick · ask the starter only after the pick',
- 'Before the pick, joining and changing location apply at once. After it, they become a request: “Asked to change location: trip to the turf 22 → 41 min”, without showing where they moved. The starter taps Approve or Not now. My next step is to approve automatically when nobody’s trip gets worse.'],
-['One prototype, seen from three sides',
- 'A group feature is different for each person. A starter-only prototype hides what a friend, or someone outside the group, actually sees.',
- 'Separate prototypes per person · a video · one prototype with a switch',
- 'A switch between Skanda (starts it), Aarav (in the group, dark mode) and Elton (invited from outside). The switch uses WhatsApp’s own splash screen so it feels like opening the app on another phone. On phones it’s a “Viewing as” pill.']];
+ 'Before the pick, joining and changing location apply at once. After it, they become a request: “Asked to change location: trip to the turf 22 → 41 min”, without showing where they moved. The starter taps Approve or Not now. My next step is to approve automatically when nobody’s trip gets worse.']];
 document.getElementById('rows').innerHTML=C.map(([t,p,o,d],i)=>`<details${i===0?' open':''}><summary>${t}</summary><div class="body"><p><b style="color:var(--ink)">The problem.</b> ${p}</p><p><b style="color:var(--ink)">Options.</b> ${o}</p><p style="margin:0"><b style="color:var(--ink)">What I chose, and why.</b> ${d}</p></div></details>`).join('');
 
 </script>
