@@ -188,9 +188,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .proj .scan p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
 .proj .vis{position:relative;overflow:hidden;display:grid;place-items:center;padding:44px 24px}
 .proj .pdev{display:block;width:max-content;margin:0 auto}
-.proj .pdev .bez{padding:6px;border-radius:41px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.proj .pdev .bez{padding:6px;border-radius:48px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .proj .pdev .clip{border-radius:35px;clip-path:inset(0 round 35px);isolation:isolate}
-.proj .pdev .bez{overflow:hidden;clip-path:inset(0 round 41px)}
+.proj .pdev .bez{overflow:hidden;clip-path:inset(0 round 48px)}
 .ribbon{position:absolute;top:53px;left:-52px;width:240px;height:30px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transform:rotate(-45deg);background:#e5484d;color:#fff;text-align:center;font:800 12px/1 "Geist","Inter",sans-serif;letter-spacing:0;text-indent:0;text-transform:none;padding:9px 0;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);z-index:2;pointer-events:none}
 @media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr);min-height:0}.proj .vis{order:-1;padding:56px 20px 40px}.proj .txt{gap:24px;padding-top:28px}}
 @media(max-width:480px){.proj .go{grid-template-columns:minmax(0,1fr)}.proj .scan{display:none}.ribbon{top:47px;left:-50px;width:220px;height:26px;font-size:11px;padding:0}.proj .vis{padding-top:104px}}
@@ -258,11 +258,13 @@ html{scroll-behavior:smooth}
 @media(max-width:380px){nav.top .links{gap:10px;font-size:12px}nav.top .me{font-size:14px}}
 @media(min-width:861px){.contactbar{grid-template-columns:minmax(0,1fr);gap:20px}.contactbar .ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.contactbar .ways{grid-template-columns:minmax(0,1fr)}}
-.pdev .clip{position:relative}.pdev iframe{pointer-events:none}
-.tryov{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(37,211,102,0);transition:background .3s;text-decoration:none}
-.tryov span{font:600 17px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:#111b21;background:#25d366;border-radius:999px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pdev .clip{position:relative;overflow:hidden;isolation:isolate}.proj .pdev .clip,.proj .pdev .clip .tryov{border-radius:42px;clip-path:inset(0 round 42px)}.pdev iframe{pointer-events:none}
+.tryov{position:absolute;inset:0;border-radius:35px;z-index:5;display:grid;place-items:center;background:rgba(37,211,102,0);transition:background .3s;text-decoration:none}
+.tryov span{font:600 17px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:#fff;background:#1daa61;border-radius:999px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .tryov:hover,.tryov:focus-visible{background:rgba(37,211,102,.28)}.tryov:hover span,.tryov:focus-visible span{opacity:1;transform:none}
 @media(hover:none){.tryov span{opacity:1;transform:none;font-size:14px;padding:10px 16px;align-self:end;margin-bottom:18px}}
+.proj .pdev .clip::after{content:"";position:absolute;inset:-1px;border-radius:43px;box-shadow:0 0 0 40px #111b21;pointer-events:none;z-index:7}
+.proj .pdev .clip{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
 </style>
 </head>
 <body>
@@ -298,7 +300,7 @@ document.getElementById('workList').innerHTML=O.map(k=>{const p=S[k];return `<ar
   <div><div class="go"><a class="btn btn-primary" href="${p.work}">Read the case study</a><a class="btn btn-ghost" href="${p.proto}">Try ${p.name.includes('@where')?'<b>@where</b>':p.name}</a><a class="btn btn-ghost" href="work/${k}-deck.html">Skim the highlights</a></div>
   <div class="scan"><div class="q" data-qr="${p.proto}" data-qr-light="transparent"></div><p>Scan to try ${p.name.includes('@where')?'<b>@where</b>':p.name}<br>on your phone</p></div></div></div>
  <div class="vis"><div class="pdev"><div class="bez"><div class="clip"><iframe src="${p.proto}?demo=1" title="${p.name}: prototype playing by itself" loading="lazy" tabindex="-1"></iframe><a class="tryov" href="${p.proto}" aria-label="Try ${p.name}"><span>Try <b>@where</b> ↗</span></a></div></div></div></div></article>`}).join('');
-function fitCards(){document.querySelectorAll('.pdev .clip').forEach(c=>{const f=c.querySelector('iframe');const big=/proto\/where\//.test(f.getAttribute('src')||''),FW=big?440:390,FH=big?956:844;const w=Math.min(270,c.closest('.vis').clientWidth-48);const sc=w/FW;f.style.width=FW+'px';f.style.height=FH+'px';f.style.transform=`scale(${sc})`;c.style.width=FW*sc+'px';c.style.height=Math.round(FH*sc)+'px'})}
+function fitCards(){document.querySelectorAll('.pdev .clip').forEach(c=>{const f=c.querySelector('iframe');const big=/proto\/where\//.test(f.getAttribute('src')||''),FW=big?440:390,FH=big?956:844;const w=Math.min(270,c.closest('.vis').clientWidth-48);const sc=w/FW;f.style.width=FW+'px';f.style.height=FH+'px';f.style.transform=`scale(${sc})`;f.style.borderRadius=(42/sc)+'px';c.style.width=FW*sc+'px';c.style.height=Math.round(FH*sc)+'px'})}
 // inside the card the phone has its own Concept tag, so hide the prototype's text banner there
 document.querySelectorAll('.pdev iframe').forEach(f=>f.addEventListener('load',()=>{try{f.contentDocument.documentElement.classList.add('embed');f.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}}));
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.copy;const done=()=>{b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1400)};const pick=()=>{const r=document.createRange();r.selectNodeContents(b.querySelector('small'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,pick);else pick()}));
