@@ -74,10 +74,10 @@ h1{margin-top:40px}
 <script>(()=>{const L=[...document.querySelectorAll("#deck .sl")],D=document.getElementById("dots");let i=0;D.innerHTML=L.map(()=>"<i></i>").join("");const ds=[...D.children];const show=()=>{const rb=document.querySelector(".rib");if(rb)rb.style.opacity=i===0?1:0;L.forEach((s,j)=>s.classList.toggle("on",j===i));ds.forEach((d,j)=>d.classList.toggle("on",j===i));pv.disabled=i===0;nx.textContent=i===L.length-1?"Start again ›":"Next ›"};const go=d=>{i=i+d>=L.length?0:Math.max(0,i+d);show()};pv.onclick=()=>go(-1);nx.onclick=()=>go(1);ds.forEach((d,j)=>d.onclick=()=>{i=j;show()});addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});show()})()</script>
 
 </div><style>
-:root{--W:min(1640px,calc((100svh - 270px)*16/9 + 40px),100vw)}
+:root{--W:min(1440px,calc((100svh - 360px)*16/9 + 40px),100vw)}
 .wrap{max-width:var(--W)!important}
 nav.hd{padding-inline:max(20px,calc(50vw - var(--W)/2 + 20px))!important}
-h1{font-size:clamp(28px,3.2vw,60px)!important}
+h1{font-size:clamp(28px,2.6vw,48px)!important}
 .deck{container-type:inline-size}
 .deck .sl h2{font-size:4.3cqw!important}
 .deck .sl.noimg h2{font-size:5.2cqw!important}
