@@ -63,7 +63,7 @@ p{max-width:62ch;margin:0 0 12px;text-wrap:pretty}
 .facts b{display:block;font:600 11.5px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin-bottom:8px}
 .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
 .proof div{background:#fff;border-radius:24px;padding:22px 24px;font-size:15px}
-.proof b{display:block;font:500 20px/1.25 var(--fd);margin-bottom:8px;color:var(--ink)}
+.proof b:first-child{display:block;font:500 20px/1.25 var(--fd);margin-bottom:8px;color:var(--ink)}
 /* journey carousel, like "Keep the conversation going" cards */
 .carhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .arrows{display:flex;gap:10px}.arrows button{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:16px;cursor:pointer;color:var(--ink)}
@@ -141,6 +141,25 @@ html{scroll-behavior:smooth}
 .tryov span{font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:#fff;background:#1daa61;border-radius:999px;padding:13px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .tryov:hover{background:rgba(37,211,102,.28)}.tryov:hover span{opacity:1;transform:none}
 @media(hover:none){.tryov span{opacity:1;transform:none;align-self:end;margin-bottom:14px}}
+</style><style>
+.hook{font-size:17px;line-height:1.45;max-width:46ch;border-left:3px solid var(--g);padding-left:14px;margin:0 0 16px;color:var(--ink2)}
+.shot{position:relative;margin:0;width:300px;flex:none;border:6px solid #111b21;border-radius:44px;overflow:hidden;background:#111b21;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.shot img{display:block;width:100%;height:auto;border-radius:38px}
+.shot.sm{width:240px;border-radius:36px}.shot.sm img{border-radius:30px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#e5484d;color:#fff;font:700 14px/28px var(--f);font-style:normal;text-align:center;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.3)}
+.pin.s{position:static;transform:none;display:inline-block;flex:none;width:24px;height:24px;line-height:24px;font-size:12.5px;box-shadow:none;margin-right:10px}
+.jr{display:flex;gap:48px;align-items:center;padding:40px 0;border-top:1px solid var(--hair)}
+.jr:nth-of-type(even){flex-direction:row-reverse}
+.jt .st{font:600 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:#128c4b}
+.jt h3{font-size:clamp(24px,2.4vw,32px);margin:10px 0 10px}
+.th{font-size:18px;font-style:italic;color:#3b4a54;margin:0 0 18px}
+.nt{list-style:none;padding:0;margin:0;max-width:52ch}.nt li{display:flex;align-items:flex-start;margin:0 0 12px;font-size:15.5px}
+.ds{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start;padding:40px 0;border-top:1px solid var(--ink)}
+.ds h3{font-size:clamp(22px,2.2vw,30px);margin:0 0 8px}.ds .dh{font-size:17px;font-style:italic;color:#3b4a54;margin:0 0 18px}
+.ds dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 18px;margin:0;font-size:15px}.ds dt{font:600 12px/1.6 var(--f);letter-spacing:.06em;text-transform:uppercase;color:#128c4b}.ds dd{margin:0;max-width:62ch}
+.ri{display:block;width:150px;border-radius:18px;border:4px solid #111b21;margin:0 0 12px}
+.ui .wide{grid-column:span 2}.pair{display:flex;gap:10px;margin:0 0 12px}.pair img{width:calc(50% - 5px);border-radius:16px;border:4px solid #111b21}
+@media(max-width:860px){.jr,.jr:nth-of-type(even){flex-direction:column;align-items:flex-start;gap:20px}.ds{grid-template-columns:minmax(0,1fr)}.ds dl{grid-template-columns:minmax(0,1fr)}.shot{width:min(300px,100%)}}
 </style></head><body>
 
 
@@ -155,8 +174,9 @@ html{scroll-behavior:smooth}
   <div class="hero"><div>
    <div class="kick">New feature concept</div>
    <h1>WhatsApp <b>@where</b></h1>
-   <p class="sub" style="font-size:clamp(19px,2vw,24px);line-height:1.35;margin:10px 0 18px;max-width:26ch">To help find a fair place to meet for the whole group.</p>
-   <p class="lead">Type <b>@where</b> in a group. Everyone shares only a starting point. Meta AI ranks places so nobody gets the long trip. The person who started it picks one, the card says when to leave, and every shared location is deleted when the <b>@where</b> closes.</p>
+   <p class="sub" style="font-size:clamp(19px,2vw,24px);line-height:1.35;margin:10px 0 18px;max-width:28ch">Helping WhatsApp groups pick a place where nobody gets the long trip.</p>
+   <p class="hook">Saturday, 12:28 PM. Turf Boys has spent half an hour on “so where we playing”. Then Chirag types: <b>“@Skanda you decide off this time.”</b></p>
+   <p class="lead">Type <b>@where</b> in the group. Everyone shares one starting point, Meta AI ranks places by how evenly the trips are spread, the person who started it picks, and every location is deleted when the <b>@where</b> closes.</p>
    <div class="cta"><a class="btn p" href="../proto/where/index.html">Try @where ↗</a><a class="btn o" href="#s6">Read the decisions</a></div>
   </div>
   <div><div class="dev"><div class="lph"><div class="lclip"><iframe src="../proto/where/index.html?demo=1" title="WhatsApp @where prototype playing by itself" tabindex="-1"></iframe><a class="tryov" href="../proto/where/index.html" aria-label="Try @where"><span>Try <b>@where</b> ↗</span></a></div></div></div></div>
@@ -173,7 +193,7 @@ html{scroll-behavior:smooth}
   <div class="facts">
    <div><b>Product</b>WhatsApp, one new feature</div>
    <div><b>Duration</b>7–17 Dec 2026</div>
-   <div><b>Platform</b>iOS, in WhatsApp’s own UI</div>
+   <div><b>Scope</b>One new feature inside an existing app, iOS</div>
    <div><b>Role</b>Solo designer. I made every decision; Claude (AI) built the prototype from them</div>
    <div><b>Constraints</b>No WhatsApp data, no partner deals, no real users yet</div>
   </div>
@@ -182,8 +202,17 @@ html{scroll-behavior:smooth}
    <div style="background:var(--cream)"><b>Events leaves “where” blank</b>WhatsApp Events covers who and when, with RSVPs and reminders. Its location is an optional box the host types by hand (WhatsApp iOS 2.26.48, Dec 2026).</div>
    <div style="background:var(--cream)"><b>People already look for this</b>“Meet in the middle” apps exist: midPoint, Meet Between, Let’s Tango, Somewhere in the Middle. Each needs every friend to install an app and type an address. The group is already in WhatsApp.</div>
    <div style="background:var(--cream)"><b>Location is sensitive</b>Live location is all or nothing, and it shows exactly where you are. People will share a rough starting point for one plan; they won’t hand over a live dot.</div>
-   <div style="background:var(--cream)"><b>Why Meta would build it</b>Plans get decided and kept inside the group instead of leaking to other apps, and Meta AI does something people can feel: it settles an argument fairly.</div>
+   <div style="background:var(--cream)"><b>Why Meta would build it, and how to measure it</b>Plans stay inside the group instead of leaking to other apps, and Meta AI settles an argument fairly. The metric: the share of “where?” threads that end in a picked place, and the time from the first “where?” to a decision.</div>
   </div>
+ </div></div>
+</section>
+
+<!-- 3 SOLUTION JOURNEY -->
+<section class="sec cream" id="s5">
+ <div class="wrap"><div class="in">
+  <h2>Skanda plans Sunday football</h2>
+  <p>One person, one plan, start to finish. The numbers on each screen match the notes beside it.</p>
+  <div class="jr"><figure class="shot"><img src="img/cs-j1-chat.jpg" alt="Half an hour of “where?”" loading="lazy"><i class="pin" style="left:30%;top:68%">1</i><i class="pin" style="left:40%;top:86%">2</i></figure><div class="jt"><span class="st">Step 1</span><h3>Half an hour of “where?”</h3><p class="th">“Everyone wants the middle. Nobody knows where the middle is.”</p><ul class="nt"><li><i class="pin s">1</i>Everyone asks for “somewhere in the middle”, but nobody knows anyone else’s starting point.</li><li><i class="pin s">2</i>The decision gets dumped on one person.</li></ul></div></div><div class="jr"><figure class="shot"><img src="img/cs-j2-at.jpg" alt="Type @" loading="lazy"><i class="pin" style="left:28%;top:68%">1</i></figure><div class="jt"><span class="st">Step 2</span><h3>Type @</h3><p class="th">“Fine. I’ll settle it.”</p><ul class="nt"><li><i class="pin s">1</i>@where sits right under @all, where WhatsApp already keeps commands. Nothing new to learn.</li></ul></div></div><div class="jr"><figure class="shot"><img src="img/cs-j3-create.jpg" alt="Say what it’s for, and when it closes" loading="lazy"><i class="pin" style="left:30%;top:35%">1</i><i class="pin" style="left:50%;top:60%">2</i></figure><div class="jt"><span class="st">Step 3</span><h3>Say what it’s for, and when it closes</h3><p class="th">“Football, Sunday morning. That’s all I want to type.”</p><ul class="nt"><li><i class="pin s">1</i>One tap picks the kind of place. The name fills itself in.</li><li><i class="pin s">2</i>A close time is required. It decides when everyone’s locations are deleted.</li></ul></div></div><div class="jr"><figure class="shot"><img src="img/cs-j4-close.jpg" alt="Share a starting point" loading="lazy"><i class="pin" style="left:45%;top:61%">1</i><i class="pin" style="left:50%;top:93%">2</i></figure><div class="jt"><span class="st">Step 4</span><h3>Share a starting point</h3><p class="th">“I don’t want ten people seeing my address.”</p><ul class="nt"><li><i class="pin s">1</i>One point: current location, a saved place or a pin. Never live tracking.</li><li><i class="pin s">2</i>The privacy promise is written right where you share.</li></ul></div></div><div class="jr"><figure class="shot"><img src="img/cs-j5-card.jpg" alt="Watch it fill up" loading="lazy"><i class="pin" style="left:67%;top:74%">1</i><i class="pin" style="left:55%;top:82%">2</i></figure><div class="jt"><span class="st">Step 5</span><h3>Watch it fill up</h3><p class="th">“7 of 10 are in. I don’t have to chase anyone.”</p><ul class="nt"><li><i class="pin s">1</i>Faces and a count, like a WhatsApp poll.</li><li><i class="pin s">2</i>Places can be checked before everyone has shared.</li></ul></div></div><div class="jr"><figure class="shot"><img src="img/cs-j6-places.jpg" alt="See what’s fair" loading="lazy"><i class="pin" style="left:40%;top:24%">1</i><i class="pin" style="left:45%;top:60%">2</i></figure><div class="jt"><span class="st">Step 6</span><h3>See what’s fair</h3><p class="th">“Now I have a reason I can show the group.”</p><ul class="nt"><li><i class="pin s">1</i>Ranked by the smallest gap between everyone’s trip times.</li><li><i class="pin s">2</i>Every friend’s trip on one line, so the fairness is visible.</li></ul></div></div><div class="jr"><figure class="shot"><img src="img/cs-j8-picked.jpg" alt="Pick, and leave on time" loading="lazy"><i class="pin" style="left:24%;top:74%">1</i><i class="pin" style="left:40%;top:81%">2</i></figure><div class="jt"><span class="st">Step 7</span><h3>Pick, and leave on time</h3><p class="th">“Done. Leave by 6:30.”</p><ul class="nt"><li><i class="pin s">1</i>Each person sees their own leave-by time.</li><li><i class="pin s">2</i>The card says when every location will be deleted.</li></ul></div></div>
  </div></div>
 </section>
 
@@ -191,8 +220,13 @@ html{scroll-behavior:smooth}
 <section class="sec mint" id="s6">
  <div class="wrap"><div class="in">
   <h2>The decisions behind it</h2>
-  <p>Five of the calls that shaped <b>@where</b>. Each one had a simpler or more obvious option that I turned down.</p>
-  <div class="rows" id="rows"></div>
+  <p>Five calls that shaped <b>@where</b>. Each had a simpler or more obvious option that I turned down.</p>
+  <article class="ds"><figure class="shot sm"><img src="img/cs-j4-close.jpg" alt="" loading="lazy"></figure><div><h3>Share a starting point, never a live location</h3><p class="dh">Would you send your home address to ten people just to choose a café?</p>
+<dl><dt>Before</dt><dd>Round 2 put every friend on a shared map as a neighbourhood circle. Even a circle tells the group roughly where you live.</dd><dt>Turning point</dt><dd>Three options: live location (too much, and always on), circles on a shared map (still reveals the area), or one point that only the ranking sees. I chose the last. The trade-off I accepted: everyone sees everyone’s exact trip time, so with enough places someone could still guess an area. Ranges would hide it but make picking much harder.</dd><dt>What changed</dt><dd>The share sheet offers Home, College, where you are now or a pin. Others only see a tick. The promise sits under the options, and points are deleted when the @where closes.</dd><dt>Result</dt><dd>I predict more people share when it costs less to share. To test: the share rate in a real group, with and without the promise line.</dd></dl></div></article><article class="ds"><figure class="shot sm"><img src="img/cs-j6-places.jpg" alt="" loading="lazy"></figure><div><h3>Fair means the smallest gap, not the shortest total</h3><p class="dh">“Shortest total travel” happily sends one friend on a 60-minute trip if five others save a few minutes.</p>
+<dl><dt>Before</dt><dd>Round 3 defined fair as “the longest trip as short as possible”. It still picked places where one person’s trip was far longer than everyone else’s.</dd><dt>Turning point</dt><dd>Options: shortest total, shortest longest trip, or the smallest gap between trips. I chose the smallest gap, with ties broken by the shortest longest trip. I also kept far-away friends in the ranking. Dropping them makes the “fair” place unfair for exactly the person who needed it.</dd><dt>What changed</dt><dd>Places where someone is far worse off than their best option drop out first. Each place shows every trip on one line, and a Time / Distance switch covers traffic.</dd><dt>Result</dt><dd>I predict fewer “that’s too far for me” replies after a pick. To test: count them in a group’s chat before and after.</dd></dl></div></article><article class="ds"><figure class="shot sm"><img src="img/cs-j7-confirm.jpg" alt="" loading="lazy"></figure><div><h3>I removed the group poll and the WhatsApp Event</h3><p class="dh">Round 3 ended in a poll, then an Event. That’s three rounds of tapping to agree on one place.</p>
+<dl><dt>Before</dt><dd>The winner of a poll became a WhatsApp Event, which mostly repeated what the card already said.</dd><dt>Turning point</dt><dd>Options: poll then Event, poll only, or let the starter pick with everyone’s trips in view. I chose the starter picks. Everyone sees the same ranked list and can still argue in the chat, but the decision takes one tap.</dd><dt>What changed</dt><dd>One confirm (“Everyone in the @where is informed”), and the card turns into the plan: the place, your leave-by time, and everyone’s trip range.</dd><dt>Result</dt><dd>I predict the time from “where?” to a decision drops sharply. To test: time it in a real group, with and without @where.</dd></dl></div></article><article class="ds"><figure class="shot sm"><img src="img/cs-j9-request.jpg" alt="" loading="lazy"></figure><div><h3>Closing is required, and closing deletes everything</h3><p class="dh">A privacy promise is worthless if it depends on someone remembering to press “end”.</p>
+<dl><dt>Before</dt><dd>Early versions had an optional end button. If nobody pressed it, everyone’s starting points stayed in the chat.</dd><dt>Turning point</dt><dd>Options: an optional end button, auto-close after a fixed time, or a close time you must choose before sending. I chose required: after the arrive-by time, after the pick, or on a set date. Fixed times don’t fit both a dinner tonight and a trip next week.</dd><dt>What changed</dt><dd>You can’t send an @where without a close time. Details always says when locations will be deleted, and the closed card confirms it.</dd><dt>Result</dt><dd>I predict people trust sharing more when the deletion time is written down. To test: ask testers when they think their location is deleted.</dd></dl></div></article><article class="ds"><figure class="shot sm"><img src="img/cs-j9a-card.jpg" alt="" loading="lazy"></figure><div><h3>After the pick, changes need the starter’s OK</h3><p class="dh">Once a place is picked, one late change can quietly make it unfair.</p>
+<dl><dt>Before</dt><dd>At first, anyone could join or change their starting point at any time, even after the place was picked.</dd><dt>Turning point</dt><dd>Options: let anything change, lock everything after the pick, or ask the starter only after the pick. I chose the last. Before the pick, changes apply at once and the ranking updates. After it, a change becomes a request that shows only its effect on trip time, never the new location. Running an @where must not feel like a job, so my next step is to approve automatically when nobody’s trip gets worse.</dd><dt>What changed</dt><dd>The card shows “1 location change to approve”. The starter taps Approve or Not now.</dd><dt>Result</dt><dd>I predict very few requests, because most people share before the pick. To test: count requests per @where.</dd></dl></div></article>
  </div></div>
 </section>
 
@@ -203,15 +237,15 @@ html{scroll-behavior:smooth}
   <div class="rounds">
    <div><span class="rt">Round 1</span><small>7 Dec · an AI-suggested version, built so I had something to react to</small>
     <ul><li class="k">An AI chip that spots “football” and offers to plan</li><li class="k">Book the turf through its WhatsApp Business account</li><li class="k">One person pays, then UPI split requests</li><li>Area only, never an exact pin</li><li class="k">Sports turfs only</li></ul>
-    <a class="u" href="../proto/whatsapp-plans-round1.html">Round 1 prototype</a></div>
+    <img class="ri" src="img/cs-r1.jpg" alt="Round 1: an AI chip under the message" loading="lazy"><a class="u" href="../proto/whatsapp-plans-round1.html">Round 1 prototype</a></div>
    <div><span class="rt">Round 2</span><small>8 Dec · my own decisions, 23 logged</small>
     <ul><li>Type it like an @mention (then called @plan)</li><li class="k">7 of 8 people plus a deadline, not “wait for everyone”</li><li class="k">Neighbourhood circles on a shared map</li><li>Balance travel time and distance</li><li class="k">Book on a sports app, then a pay-back tracker</li></ul>
-    <a class="u" href="../proto/whatsapp-plans.html">Round 2 prototype</a></div>
+    <img class="ri" src="img/cs-r2.jpg" alt="Round 2: @plan in the @ list" loading="lazy"><a class="u" href="../proto/whatsapp-plans.html">Round 2 prototype</a></div>
    <div><span class="rt">Round 3</span><small>8–13 Dec · stress-tested against WhatsApp Events and my own phone</small>
     <ul><li>Renamed <b>@where</b>: it names the gap Events leaves</li><li>Only people who say they’re in count</li><li class="k">Fair = the longest trip is as short as possible</li><li class="k">Booking: needed partner deals</li><li>Any place to eat, play or meet</li></ul></div>
    <div><span class="rt">Rounds 4–5</span><small>13–17 Dec · the prototype you can try</small>
     <ul><li>Nobody sees anyone’s location, only that they shared</li><li>Fair = the smallest gap between everyone’s trips</li><li class="k">A group poll, then a WhatsApp Event</li><li>The starter picks; the card says when to leave</li><li>A close time is required; locations are deleted then</li><li>Late joins and changes after the pick need approval</li><li>Seen from 3 sides: starter, member, outsider</li></ul>
-    <a class="u" href="../proto/where/index.html">Current prototype</a></div>
+    <img class="ri" src="img/cs-j5-card.jpg" alt="Current: the @where card" loading="lazy"><a class="u" href="../proto/where/index.html">Current prototype</a></div>
   </div>
  </div></div>
 </section>
@@ -225,7 +259,7 @@ html{scroll-behavior:smooth}
    <div><b>Type</b>SF Pro, the iOS system font WhatsApp uses in chats, in the prototype and on this page.</div>
    <div><b>Colour</b>Chat wallpaper, white incoming, green outgoing, WhatsApp green, plus a dark mode tuned to my phone’s real dark screenshots.<div class="sw"><i style="background:#efeae2"></i><i style="background:#fff"></i><i style="background:#d9fdd3"></i><i style="background:#25d366"></i><i style="background:#0a0a0a"></i></div></div>
    <div><b>Patterns reused</b>The + tray tile, the @ list, poll-style faces and sent times, iOS sheets and dialogs, the real press animation on Send.</div>
-   <div><b>One card, every state</b>Invite → “4 out of 7 locations shared” → places ready → picked, with “Leave by” → closed, locations deleted.</div>
+   <div class="wide"><figure class="pair"><img src="img/cs-j5-card.jpg" alt="Card while people share" loading="lazy"><img src="img/cs-j8-picked.jpg" alt="Card after the pick" loading="lazy"></figure><b>One card, every state</b>Invite → “4 out of 7 locations shared” → places ready → picked, with “Leave by” → closed, locations deleted.</div>
   </div>
  </div></div>
 </section>
@@ -235,7 +269,7 @@ html{scroll-behavior:smooth}
  <div class="wrap"><div class="in">
   <h2>What’s still open, and what I’d do next</h2>
   <div class="proof">
-   <div style="background:#fff"><b>Test it with real groups</b>Nothing here has been tested with real users yet. Next: run a real plan with my own friends’ group, time how long they take to agree, and count how many messages it saves.</div>
+   <div style="background:#fff"><b>How I’ll test it</b>Nothing here has been tested with real users yet. The plan: 3 friend groups plan one real outing, once in the chat as usual and once with the prototype. I’ll measure time from the first “where?” to a decision, the share rate, and “too far for me” replies afterwards, and write up what changes.</div>
    <div style="background:#fff"><b>Exact times can reveal a home</b>Everyone sees everyone’s exact trip time. With enough places, someone could work out roughly where a friend lives. I chose exact times for now because ranges make picking harder, and I’m tracking it as a known risk.</div>
    <div style="background:#fff"><b>Approvals vs keeping it simple</b>Approvals stop a picked place quietly becoming unfair, but they add work for the starter. Running an <b>@where</b> must never feel like a job, so the next step is approving automatically when a change hurts nobody.</div>
    <div style="background:#fff"><b>Questions I haven’t settled</b>“Not coming” vs “coming but not sharing”. Several <b>@wheres</b> open in one group. What “current location” means for a plan on Sunday. What happens if the starter goes quiet.</div>
@@ -253,28 +287,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <script>
-const C=[
-['Share a starting point, not a live location',
- 'Live location shows exactly where you are, all the time, to everyone. Friends won’t switch that on just to choose a café.',
- 'A shared map with neighbourhood circles (round 2) · live location · one starting point that only the system sees',
- 'One starting point per person: Home, College, where I am now, or a pin. Others only see that you’ve shared, plus your trip time to each place. The point goes to Maps to work out routes and is deleted when the @where closes. People invited from outside the group see no names at all.'],
-['Fair means the smallest gap, not the shortest total',
- 'The obvious ranking, “shortest total travel”, happily sends one person on a 60-minute trip if five others save a little. That’s exactly the argument @where should end.',
- 'Shortest total · the longest trip as short as possible (round 3) · the smallest gap between everyone’s trips',
- 'Places where someone’s trip is far worse than their best option drop out first. The rest are ranked by the smallest gap between trip times, then the shortest longest trip. Friends who live far away still count; leaving them out would make the “fair” place unfair for them. Time or Distance is one toggle, because traffic makes the two disagree.'],
-['I removed the group poll and the WhatsApp Event',
- 'Round 3 ended in a poll and then an Event. That’s three rounds of tapping for one plan, and the Event copied what the card already said.',
- 'Poll then Event · poll only · the starter picks, with everyone’s trips in view',
- 'The person who started it picks. Everyone can see the same ranked list and say what they think in the chat. The card then becomes the plan: where, “Leave by” for you, and how long everyone’s trip is.'],
-['Closing is required, and closing deletes everything',
- 'If an @where never closes, everyone’s starting points sit in the chat forever. A privacy promise is worthless if it depends on someone remembering to tap “end”.',
- 'An optional end button · auto-close after a fixed time · a required close time',
- 'You can’t send an @where without choosing when it closes: after the arrive-by time, after the place is picked, or on a set date. The card says when locations will be deleted, and the closed card says “Shared locations deleted.”'],
-['After the pick, changes need the starter’s OK',
- 'Once a place is picked, a late joiner or someone changing their starting point could quietly make it unfair. Before the pick, the same change is harmless: the ranking just updates.',
- 'Let anything change at any time · lock everything after the pick · ask the starter only after the pick',
- 'Before the pick, joining and changing location apply at once. After it, they become a request: “Asked to change location: trip to the turf 22 → 41 min”, without showing where they moved. The starter taps Approve or Not now. My next step is to approve automatically when nobody’s trip gets worse.']];
-document.getElementById('rows').innerHTML=C.map(([t,p,o,d],i)=>`<details${i===0?' open':''}><summary>${t}</summary><div class="body"><p><b style="color:var(--ink)">The problem.</b> ${p}</p><p><b style="color:var(--ink)">Options.</b> ${o}</p><p style="margin:0"><b style="color:var(--ink)">What I chose, and why.</b> ${d}</p></div></details>`).join('');
+
 
 </script>
 <script>(()=>{const fit=()=>document.querySelectorAll('.lclip').forEach(c=>{const w=c.clientWidth;if(!w)return;const f=c.querySelector('iframe');f.style.transform='scale('+(w/440)+')';const r=w*0.1555;c.style.borderRadius=r+'px';c.parentElement.style.borderRadius=(r+6)+'px'});addEventListener('resize',fit);addEventListener('load',fit);new ResizeObserver(fit).observe(document.body);fit()})()</script></body></html>
